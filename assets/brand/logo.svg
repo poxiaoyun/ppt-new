@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xl="http://www.w3.org/1999/xlink" version="1.1" xmlns:dc="http://purl.org/dc/elements/1.1/" viewBox="181 242 103 160" width="103" height="160">
+  <defs/>
+  <metadata> Produced by OmniGraffle 7.16 
+    <dc:date>2023-12-22 05:48:35 +0000</dc:date>
+  </metadata>
+  <g id="Canvas_1" fill-opacity="1" stroke-dasharray="none" fill="none" stroke-opacity="1" stroke="none">
+    <title>Canvas 1</title>
+    <g id="Canvas_1: Layer 1">
+      <title>Layer 1</title>
+      <g id="Group_17">
+        <g id="Graphic_19">
+          <path d="M 228 265.5 L 228 377.77 C 228 390.7487 217.4787 401.27 204.5 401.27 C 191.5213 401.27 181 390.7487 181 377.77 L 181 265.5 C 181 252.5213 191.5213 242 204.5 242 C 217.4787 242 228 252.5213 228 265.5 Z" fill="#46d9eb"/>
+        </g>
+        <g id="Graphic_18">
+          <path d="M 283.76 265.74 L 283.76 296.74 C 283.76 309.7187 273.2387 320.24 260.26 320.24 C 247.2813 320.24 236.76 309.7187 236.76 296.74 L 236.76 265.74 C 236.76 252.7613 247.2813 242.24 260.26 242.24 C 273.2387 242.24 283.76 252.7613 283.76 265.74 Z" fill="#615dff"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

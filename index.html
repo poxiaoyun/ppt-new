@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>晓石 Rune AI 企业级智算平台 2.0 | 产品 PPT 与白皮书彩页</title>
+  <link rel="icon" href="assets/brand/logo.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="css/tokens.css?v=20261219-7"/>
+  <link rel="stylesheet" href="css/workspace.css?v=20261219-7"/>
+  <link rel="stylesheet" href="css/slides.css?v=20261219-7"/>
+  <link rel="stylesheet" href="css/brochure.css?v=20261219-7"/>
+  <style id="dynamic-print-style"></style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部统一操作栏（同行控件严格同高 34px、同字号、同边框） -->
+    <header class="workspace-topbar">
+      <div class="topbar-group">
+        <div class="topbar-brand">
+          <img id="topbar-logo" src="assets/brand/logo.svg" alt="晓石 Logo"/>
+          <span id="topbar-brand-name" class="topbar-brand-title">晓石 RUNE AI</span>
+        </div>
+
+        <button type="button" id="btn-toggle-outline" class="ws-btn" aria-pressed="true" title="展开或收起左侧目录">
+          目录
+        </button>
+
+        <div class="segmented-control" role="tablist" aria-label="展示形态切换">
+          <button type="button" id="btn-mode-ppt" class="segmented-btn" role="tab" aria-selected="true">
+            PPT 演示 (16:9)
+          </button>
+          <button type="button" id="btn-mode-brochure" class="segmented-btn" role="tab" aria-selected="false">
+            白皮书彩页 (A4)
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-group">
+        <select id="chapter-jump" class="ws-select" aria-label="按章节快速跳转"></select>
+        <button type="button" id="btn-prev-page" class="ws-btn ws-icon-btn" aria-label="上一页" title="上一页 (←)">←</button>
+        <span id="page-counter" class="page-counter-badge">1 / 24</span>
+        <button type="button" id="btn-next-page" class="ws-btn ws-icon-btn" aria-label="下一页" title="下一页 (→)">→</button>
+      </div>
+
+      <div class="topbar-group">
+        <button type="button" id="btn-undo" class="ws-btn ws-icon-btn edit-only-ctrl" title="撤销 (Cmd/Ctrl+Z)" disabled>↶</button>
+        <button type="button" id="btn-redo" class="ws-btn ws-icon-btn edit-only-ctrl" title="重做 (Cmd/Ctrl+Shift+Z)" disabled>↷</button>
+
+        <button type="button" id="btn-toggle-edit" class="ws-btn edit-only-ctrl" aria-pressed="false">
+          编辑页面
+        </button>
+
+        <button type="button" id="btn-global-config" class="ws-btn edit-only-ctrl">
+          全局品牌配置
+        </button>
+
+        <button type="button" id="btn-fullscreen" class="ws-btn">
+          全屏放映
+        </button>
+
+        <div id="export-dropdown" class="dropdown-wrap">
+          <button type="button" id="btn-export-menu" class="ws-btn ws-btn-primary">
+            保存与导出 ▾
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <button type="button" class="dropdown-item edit-only-ctrl" data-export-cmd="save-now">
+              <span>立即保存进度 (Cmd/Ctrl+S)</span>
+              <span class="dropdown-item-desc">写入浏览器本地大容量存储或已关联文件</span>
+            </button>
+            <button type="button" class="dropdown-item edit-only-ctrl" data-export-cmd="export-json">
+              <span>保存工程文件 (.json)</span>
+              <span class="dropdown-item-desc">完整保存全部页面文案、布局与上传图片</span>
+            </button>
+            <button type="button" class="dropdown-item edit-only-ctrl" data-export-cmd="import-json">
+              <span>导入工程文件 (.json)</span>
+              <span class="dropdown-item-desc">读取历史工程文件继续编辑</span>
+            </button>
+            <div class="dropdown-divider edit-only-ctrl"></div>
+            <button type="button" class="dropdown-item edit-only-ctrl" data-export-cmd="export-html">
+              <span>导出独立展示版 HTML</span>
+              <span class="dropdown-item-desc">内嵌全部图片与样式，单文件直接发给客户</span>
+            </button>
+            <button type="button" class="dropdown-item" data-export-cmd="print-pdf">
+              <span>打印 / 导出高清矢量 PDF</span>
+              <span class="dropdown-item-desc">自动适配当前模式（16:9 横版或 A4 竖版）</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主工作区：左侧目录大纲 + 中央画布 + 右侧单页元素与布局抽屉 -->
+    <main class="workspace-main">
+      <aside id="outline-rail" class="outline-rail" aria-label="页面大纲导航">
+        <div class="outline-rail-header">
+          <span id="outline-header-count">PPT 共 24 页</span>
+        </div>
+        <div id="outline-list" class="outline-list"></div>
+      </aside>
+
+      <section id="canvas-area" class="canvas-area" data-mode="ppt" aria-label="演示与白皮书画布"></section>
+
+      <aside class="inspector-drawer" aria-label="单页元素与布局编辑器">
+        <div class="inspector-header">
+          <span class="inspector-title">单页元素与布局管理</span>
+          <button type="button" id="btn-close-inspector" class="mini-btn">完成编辑</button>
+        </div>
+        <div class="inspector-tabs" role="tablist">
+          <button type="button" class="inspector-tab" role="tab" data-tab="content" aria-selected="true">版式与内容</button>
+          <button type="button" class="inspector-tab" role="tab" data-tab="media" aria-selected="false">图片与布局</button>
+          <button type="button" class="inspector-tab" role="tab" data-tab="page" aria-selected="false">页面管理</button>
+        </div>
+        <div id="inspector-body" class="inspector-body"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 全局品牌配置中心弹窗 -->
+  <div id="global-config-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="global-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="global-modal-title" class="modal-title">全局品牌与视觉规范配置</h2>
+        <button type="button" id="btn-close-global-modal" class="mini-btn">关闭</button>
+      </div>
+      <div id="global-modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="btn-reset-all-factory" class="mini-btn mini-btn-danger">恢复全套出厂初始内容</button>
+        <button type="button" id="btn-done-global-modal" class="ws-btn ws-btn-primary">应用并完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 隐藏的工程导入控件、打印挂载点与轻提示 -->
+  <input type="file" id="file-input-project" accept=".json,application/json" style="display:none;"/>
+  <div id="print-mount" aria-hidden="true"></div>
+  <div id="ws-toast" class="ws-toast" role="status" aria-live="polite"></div>
+
+  <script defer src="js/diagrams.js?v=20261219-7"></script>
+  <script defer src="js/default-data.js?v=20261219-7"></script>
+  <script defer src="js/store.js?v=20261219-7"></script>
+  <script defer src="js/renderer.js?v=20261219-7"></script>
+  <script defer src="js/studio.js?v=20261219-7"></script>
+</body>
+</html>

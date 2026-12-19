@@ -1,0 +1,537 @@
+/* ==========================================================================
+   饱满书籍级 A4 产品白皮书彩页全局样式 (brochure.css)
+   全局比例：紧凑版心 · 柔和底纹视觉舞台 · 截图零白边贴合 · 矢量图紧致全幅撑满
+   ========================================================================== */
+
+.brochure-deck-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+}
+
+.brochure-page {
+  position: relative;
+  width: var(--a4-width);
+  min-height: var(--a4-height);
+  height: var(--a4-height);
+  background: var(--surface-canvas);
+  border-radius: 4px;
+  box-shadow: var(--shadow-stage);
+  padding: 36px 46px 28px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+body.is-editing .brochure-page.is-selected-page {
+  box-shadow: 0 0 0 2px var(--brand-primary), var(--shadow-stage);
+}
+
+.brochure-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 书籍级极简眉线 */
+.wp-header {
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--rule-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.wp-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wp-header-brand img {
+  height: 18px;
+  width: auto;
+}
+
+.wp-header-brand-text {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink-strong);
+}
+
+.wp-header-doc {
+  font-size: 10.5px;
+  color: var(--ink-faint);
+  margin-left: 6px;
+  padding-left: 8px;
+  border-left: 1px solid var(--rule-ink);
+}
+
+.wp-header-chapter {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 650;
+  color: var(--brand-primary);
+  letter-spacing: 0.06em;
+}
+
+/* 首屏书刊头 */
+.wp-masthead {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1.8px solid var(--ink-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.wp-masthead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wp-masthead-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wp-masthead-brand img {
+  height: 28px;
+  width: auto;
+}
+
+.wp-masthead-brand-name {
+  font-size: 15px;
+  font-weight: 820;
+  color: var(--ink-strong);
+}
+
+.wp-masthead-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--brand-primary);
+}
+
+.wp-masthead-title {
+  font-size: 29px;
+  font-weight: 850;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ink-strong);
+}
+
+.wp-masthead-subtitle {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.54;
+}
+
+/* 章节核心观点标题 */
+.wp-heading {
+  margin-bottom: 13px;
+  flex-shrink: 0;
+}
+
+.wp-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+  margin-bottom: 4px;
+}
+
+.wp-title {
+  font-size: 22.5px;
+  font-weight: 840;
+  color: var(--ink-strong);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.wp-subtitle {
+  font-size: 12.8px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+/* 围绕核心观点展开的深度白皮书正文段落 */
+.wp-lead {
+  padding: 11px 16px;
+  border-left: 2.5px solid var(--brand-primary);
+  background: linear-gradient(90deg, rgba(241, 246, 255, 0.72) 0%, rgba(248, 250, 252, 0.15) 100%);
+  font-size: 12.6px;
+  color: var(--ink-body);
+  line-height: 1.76;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+/* 彩页主体与媒体分栏 */
+.wp-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.wp-body[data-media-pos="bottom"] {
+  flex-direction: column;
+}
+
+.wp-body[data-media-pos="top"] {
+  flex-direction: column-reverse;
+}
+
+.wp-body[data-media-pos="right"] {
+  flex-direction: row;
+}
+
+.wp-body[data-media-pos="left"] {
+  flex-direction: row-reverse;
+}
+
+.wp-content-pane {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wp-body[data-media-pos="bottom"] .wp-content-pane,
+.wp-body[data-media-pos="top"] .wp-content-pane {
+  flex: 0 0 auto;
+}
+
+.wp-media-pane {
+  flex-shrink: 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.wp-body[data-media-pos="bottom"] .wp-media-pane,
+.wp-body[data-media-pos="top"] .wp-media-pane {
+  flex: 1 1 auto;
+  min-height: 220px;
+  width: 100%;
+}
+
+.wp-body[data-media-pos="right"] .wp-media-pane,
+.wp-body[data-media-pos="left"] .wp-media-pane {
+  width: var(--media-ratio, 48%);
+}
+
+.wp-body[data-media-pos="full"] .wp-content-pane {
+  display: none;
+}
+
+.wp-body[data-media-pos="full"] .wp-media-pane {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+}
+
+.wp-body[data-media-pos="none"] .wp-media-pane {
+  display: none;
+}
+
+.wp-media-pane .media-slot-box {
+  padding: 14px 18px;
+  border-radius: 16px;
+}
+
+.wp-media-pane .media-caption {
+  font-size: 10.5px;
+  margin-top: 6px;
+}
+
+/* 彩页纪念碑数字 */
+.wp-metrics {
+  display: grid;
+  grid-template-columns: repeat(var(--metric-cols, 2), minmax(0, 1fr));
+  gap: 20px;
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--column-tonal-bg);
+  border-top: 1.5px solid rgba(30, 94, 255, 0.2);
+}
+
+.wp-metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wp-metric-val {
+  font-size: 29px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  background: linear-gradient(125deg, #090E1A 15%, var(--brand-primary) 75%, var(--brand-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.15;
+}
+
+.wp-metric-label {
+  font-size: 12.2px;
+  font-weight: 750;
+  color: var(--ink-strong);
+}
+
+.wp-metric-note {
+  font-size: 10.8px;
+  color: var(--ink-muted);
+}
+
+/* 无框柔和底纹论点柱 */
+.wp-points {
+  display: grid;
+  grid-template-columns: repeat(var(--card-cols, 2), minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+  flex: 0 0 auto;
+}
+
+.wp-point {
+  position: relative;
+  padding: 14px 16px;
+  border-top: 1.8px solid rgba(15, 23, 42, 0.12);
+  background: var(--column-tonal-bg);
+  border-radius: 0 0 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wp-point::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 36px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
+}
+
+.wp-point-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.8px;
+}
+
+.wp-point-num {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: var(--brand-primary);
+}
+
+.wp-point-tag {
+  font-weight: 650;
+  color: var(--ink-muted);
+}
+
+.wp-point-title {
+  font-size: 14.5px;
+  font-weight: 780;
+  color: var(--ink-strong);
+  line-height: 1.36;
+}
+
+.wp-point-body {
+  font-size: 12px;
+  color: var(--ink-body);
+  line-height: 1.7;
+}
+
+/* 无框三线表 */
+.wp-table-wrap {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.wp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.4px;
+}
+
+.wp-table th,
+.wp-table td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--rule-ink);
+  text-align: left;
+  line-height: 1.48;
+}
+
+.wp-table th {
+  color: var(--ink-muted);
+  font-weight: 750;
+  border-bottom: 1.5px solid var(--ink-strong);
+}
+
+.wp-table td:first-child,
+.wp-table th:first-child {
+  padding-left: 0;
+  color: var(--ink-strong);
+  font-weight: 750;
+}
+
+.wp-table td {
+  color: var(--ink-muted);
+}
+
+.wp-table .is-highlight-col {
+  color: var(--ink-strong);
+  font-weight: 700;
+  background: rgba(30, 94, 255, 0.045);
+}
+
+.wp-table th.is-highlight-col {
+  color: var(--brand-primary);
+  border-bottom: 2px solid var(--brand-primary);
+}
+
+.wp-callout {
+  padding: 8px 14px;
+  border-left: 2.5px solid var(--brand-primary);
+  background: linear-gradient(90deg, rgba(241, 246, 255, 0.7), transparent);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 10px;
+  flex-shrink: 0;
+}
+
+.wp-callout-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--brand-primary);
+  white-space: nowrap;
+}
+
+.wp-callout-text {
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--ink-strong);
+  line-height: 1.52;
+}
+
+.wp-closing-cta {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.wp-closing-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.wp-closing-title {
+  font-size: 13.8px;
+  font-weight: 820;
+  color: var(--ink-strong);
+}
+
+.wp-closing-qr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wp-closing-qr img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.wp-footer {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid var(--rule-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9.8px;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .app-shell,
+  .modal-backdrop,
+  .ws-toast {
+    display: none !important;
+  }
+
+  #print-mount {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  #print-mount .ppt-slide {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 1920px !important;
+    height: 1080px !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    transform: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  #print-mount .brochure-page {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  #print-mount > *:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+}

@@ -1,0 +1,348 @@
+/* ==========================================================================
+   晓石 PXS 全局视觉与媒体舞台比例系统 (tokens.css)
+   全局原则：去卡片边框 · 饱满空间张力 · 柔和底纹舞台托底 · 截图与矢量图精准比例贴合
+   ========================================================================== */
+
+:root {
+  --brand-primary: #1E5EFF;
+  --brand-secondary: #0D9488;
+  --brand-accent: #6344F5;
+  --brand-cyan: #06B6D4;
+
+  --wash-primary: rgba(30, 94, 255, 0.085);
+  --wash-secondary: rgba(13, 148, 136, 0.07);
+  --wash-accent: rgba(99, 68, 245, 0.08);
+  --wash-cyan: rgba(6, 182, 212, 0.09);
+
+  --surface-canvas: #FFFFFF;
+  --surface-subtle: #F8FAFC;
+  --surface-muted: #F1F5F9;
+  --surface-workspace: #EAEFF6;
+  --surface-glass: rgba(255, 255, 255, 0.90);
+
+  /* 柔和建筑色温底垫（非边框卡片，仅用于填充版面空间场感、消除空洞白区） */
+  --stage-tonal-bg: linear-gradient(145deg, rgba(241, 246, 255, 0.86) 0%, rgba(248, 247, 255, 0.72) 52%, rgba(240, 251, 248, 0.78) 100%);
+  --column-tonal-bg: linear-gradient(180deg, rgba(243, 247, 254, 0.88) 0%, rgba(248, 250, 253, 0.24) 100%);
+
+  --rule-ink: rgba(15, 23, 42, 0.11);
+  --rule-strong: rgba(15, 23, 42, 0.20);
+  --border-subtle: #E2E8F0;
+  --border-medium: #CBD5E1;
+
+  --shadow-screen:
+    0 2px 6px rgba(15, 23, 42, 0.05),
+    0 22px 52px -12px rgba(15, 23, 42, 0.15);
+
+  --shadow-stage:
+    0 20px 54px -12px rgba(15, 23, 42, 0.11),
+    0 2px 10px rgba(15, 23, 42, 0.04);
+
+  --shadow-drawer: -8px 0 28px rgba(15, 23, 42, 0.07);
+
+  --ink-strong: #090E1A;
+  --ink-heading: #111827;
+  --ink-body: #2C3A4F;
+  --ink-muted: #55657D;
+  --ink-faint: #8494AA;
+  --ink-inverse: #FFFFFF;
+
+  --font-sans: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Menlo", Consolas, monospace;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  --ctrl-height: 34px;
+  --ctrl-font-size: 13px;
+  --ctrl-font-weight: 500;
+
+  --ppt-width: 1920px;
+  --ppt-height: 1080px;
+  --a4-width: 794px;
+  --a4-height: 1123px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-sans);
+  color: var(--ink-body);
+  background-color: var(--surface-workspace);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+.page-aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(52% 48% at 96% 4%, var(--wash-cyan), transparent 72%),
+    radial-gradient(46% 44% at 4% 98%, var(--wash-accent), transparent 74%),
+    radial-gradient(40% 34% at 70% 18%, var(--wash-primary), transparent 78%),
+    #FFFFFF;
+}
+
+.page-aurora[data-accent="blue"] {
+  background:
+    radial-gradient(54% 48% at 95% 6%, var(--wash-primary), transparent 72%),
+    radial-gradient(44% 40% at 6% 96%, var(--wash-cyan), transparent 74%),
+    #FFFFFF;
+}
+
+.page-aurora[data-accent="emerald"] {
+  background:
+    radial-gradient(54% 48% at 95% 6%, var(--wash-secondary), transparent 72%),
+    radial-gradient(44% 40% at 6% 96%, var(--wash-cyan), transparent 74%),
+    #FFFFFF;
+}
+
+.page-aurora[data-accent="violet"] {
+  background:
+    radial-gradient(54% 48% at 95% 6%, var(--wash-accent), transparent 72%),
+    radial-gradient(44% 40% at 6% 96%, var(--wash-primary), transparent 74%),
+    #FFFFFF;
+}
+
+.page-aurora[data-accent="amber"] {
+  background:
+    radial-gradient(50% 46% at 95% 6%, rgba(217, 119, 6, 0.07), transparent 72%),
+    radial-gradient(44% 40% at 6% 96%, var(--wash-primary), transparent 74%),
+    #FFFFFF;
+}
+
+.page-aurora[data-accent="clean"] {
+  background: #FFFFFF;
+}
+
+/* 无框内联技术注脚 */
+.editorial-spec-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.editorial-spec-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.editorial-spec-key {
+  font-weight: 750;
+  color: var(--brand-primary);
+  letter-spacing: 0.02em;
+}
+
+.editorial-spec-key::after {
+  content: " —";
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+.editorial-spec-val {
+  color: var(--ink-strong);
+  font-weight: 550;
+}
+
+/* ==========================================================================
+   全局媒体与视觉图形舞台（彻底解决“图片太小、比例拉伸变形、周围空洞留白”）
+   ========================================================================== */
+.media-slot-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--radius-xl);
+  background: var(--stage-tonal-bg);
+  padding: 20px 24px;
+}
+
+/* 封面右半区主雕塑直接通透融入全页渐晕，无需底垫色块 */
+.ppt-slide[data-layout="cover-hero"] .media-slot-box {
+  background: transparent;
+  padding: 0;
+}
+
+.media-frame {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 矢量设计图：撑满整个柔和舞台，配合精确裁剪后的 tightViewBox 实现最大化饱满呈现 */
+.media-frame[data-media-kind="diagram"] {
+  flex: 1 1 auto;
+  height: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.diagram-svg-host {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diagram-svg-host svg {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+/* 真实产品界面截图：窗口严格贴合图片原生宽高比，绝不出现窗口内上下大白边！ */
+.media-frame[data-media-kind="image"] {
+  flex: 0 1 auto;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+
+.media-frame[data-frame="browser"] {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 14px;
+  box-shadow: var(--shadow-screen);
+}
+
+.media-browser-bar {
+  height: 28px;
+  padding: 0 12px;
+  background: #F8FAFC;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.media-browser-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.media-browser-dot:nth-child(1) {
+  background: #FDA4AF;
+}
+
+.media-browser-dot:nth-child(2) {
+  background: #FCD34D;
+}
+
+.media-browser-dot:nth-child(3) {
+  background: #6EE7B7;
+}
+
+.media-browser-title {
+  margin-left: 8px;
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.media-viewport {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.media-frame[data-media-kind="diagram"] .media-viewport {
+  flex: 1 1 auto;
+  height: 100%;
+}
+
+.media-frame[data-media-kind="image"] .media-viewport {
+  flex: 0 1 auto;
+  height: auto;
+}
+
+.media-frame[data-media-kind="image"] .media-viewport img {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.media-frame[data-media-kind="image"] .media-viewport img[data-fit="cover"] {
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-caption {
+  margin-top: 10px;
+  width: 100%;
+  font-size: 13px;
+  color: var(--ink-muted);
+  text-align: center;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+/* 画布直编焦点态 */
+body.is-editing [data-edit-path],
+body.is-editing [data-edit-global] {
+  cursor: text;
+  border-radius: 4px;
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+body.is-editing [data-edit-path]:hover,
+body.is-editing [data-edit-global]:hover {
+  box-shadow: 0 0 0 1.5px rgba(30, 94, 255, 0.42);
+  background-color: rgba(30, 94, 255, 0.03);
+}
+
+body.is-editing [data-edit-path]:focus,
+body.is-editing [data-edit-global]:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--brand-primary);
+  background-color: rgba(255, 255, 255, 0.96);
+}
