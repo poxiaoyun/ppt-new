@@ -346,3 +346,44 @@ body.is-editing [data-edit-global]:focus {
   box-shadow: 0 0 0 2px var(--brand-primary);
   background-color: rgba(255, 255, 255, 0.96);
 }
+
+/* ==========================================================================
+   排版细节：避免标题/段落末行孤字，数字与单位不拆行，矢量图标签避让描边
+   ========================================================================== */
+.slide-title,
+.cover-main-title,
+.closing-title,
+.open-point-title,
+.cover-thesis-title,
+.wp-title,
+.wp-masthead-title,
+.wp-closing-title,
+.wp-point-title {
+  text-wrap: balance;
+}
+
+.slide-subtitle,
+.cover-main-subtitle,
+.closing-subtitle,
+.open-point-body,
+.cover-thesis-desc,
+.open-metric-note,
+.open-metric-label,
+.media-caption,
+.wp-subtitle,
+.wp-masthead-subtitle,
+.wp-lead,
+.wp-point-body,
+.wp-metric-note,
+.wp-metric-label,
+.comparison-table td {
+  text-wrap: pretty;
+}
+
+/* 深色底上的浅色文字（白/浅蓝/浅绿/浅紫/浅灰）不加白色描边，其余标签加白色描边以压住穿过的连线 */
+.diagram-svg-host svg text:not([fill="#FFFFFF"]):not([fill="#7DD3FC"]):not([fill="#6EE7B7"]):not([fill="#CBD5E1"]):not([fill="#C4B5FD"]):not([fill="#93C5FD"]) {
+  paint-order: stroke fill;
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}

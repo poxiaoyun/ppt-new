@@ -26,7 +26,7 @@
    - **产品界面截图**：`media-frame[data-media-kind="image"]` 按图片原生宽高比自适应高度（`height: auto; max-height: 100%`），浏览器视窗外壳紧贴截图边缘，杜绝窗口内上下留白或比例拉伸变形。
 
 5. **持久化与导出边界**
-   - 自动草稿优先写入浏览器 `IndexedDB`（当前版本 `pxs_presentation_studio_v7`），规避上传多张高分截图触发 `localStorage` 5MB 配额溢出；不可用时降级到 `localStorage`。
+   - 自动草稿优先写入浏览器 `IndexedDB`（当前版本 `pxs_presentation_studio_v9`），规避上传多张高分截图触发 `localStorage` 5MB 配额溢出；不可用时降级到 `localStorage`。
    - 本地工程文件支持 `File System Access API` 原地覆写保存 `.json` 与传统下载/导入回退。
    - 全部核心 JS 模块采用自注册工厂模式（`NS.__sources`），使「导出独立展示版 HTML」即使在 `file://` 协议下也能离线内联样式、脚本、状态与转嵌为 DataURL 的本地图片，输出只读单文件 HTML（`__PXS_READONLY_EXPORT__ = true`）。
    - 打印导出通过动态注入 `@page` 规格（PPT 模式 `1920px × 1080px` 无边距；白皮书彩页模式 `A4 portrait` 无边距）输出原生矢量 PDF。

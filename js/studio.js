@@ -172,7 +172,7 @@
 
     function commitInlineElement(el) {
       if (!el) return;
-      const newText = el.innerText.replace(/\r/g, "").trim();
+      const newText = el.innerText.replace(/\r/g, "").replace(/\u2060/g, "").replace(/\u00A0/g, " ").trim();
       if (el.hasAttribute("data-edit-global")) {
         const key = el.getAttribute("data-edit-global");
         const curVal = String(store.getState().globalConfig[key] ?? "").trim();
@@ -275,13 +275,14 @@
       els.outlineList.innerHTML = pages
         .map((p, idx) => {
           const titleText = p.useGlobalTitle ? gc.docTitle : p.title;
+          const chapterLabel = p.layout === "wp-masthead-page" ? `封面 · ${p.chapter}` : p.chapter;
           return `
             <button type="button" class="outline-item ${activePage && p.id === activePage.id ? "is-active" : ""} ${
             p.hidden ? "is-hidden-page" : ""
           }" data-jump-id="${esc(p.id)}">
               <span class="outline-num">${String(idx + 1).padStart(2, "0")}</span>
               <span class="outline-meta">
-                <div class="outline-chapter">${esc(p.chapter)}${p.hidden ? " · 已隐藏" : ""}</div>
+                <div class="outline-chapter">${esc(chapterLabel)}${p.hidden ? " · 已隐藏" : ""}</div>
                 <div class="outline-title">${esc(titleText)}</div>
               </span>
             </button>
@@ -817,11 +818,19 @@
     function selectPage(pageId, scrollIntoViewIfBrochure) {
       flushActiveInlineEdit();
       ui.activePageIds[ui.mode] = pageId;
-      renderAll(false);
+      if (ui.mode === "brochure" && els.canvasArea.querySelector(".brochure-deck-stack")) {
+        els.canvasArea.querySelectorAll(".brochure-page").forEach((n) => {
+          n.classList.toggle("is-selected-page", n.getAttribute("data-page-id") === pageId);
+        });
+        renderTopbarAndOutline();
+        renderInspector();
+      } else {
+        renderAll(false);
+      }
       if (ui.mode === "brochure" && scrollIntoViewIfBrochure) {
         const target = els.canvasArea.querySelector(`.brochure-page[data-page-id="${CSS.escape(pageId)}"]`);
         if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          target.scrollIntoView({ behavior: "auto", block: "start" });
         }
       }
     }
@@ -956,6 +965,12 @@
       flushActiveInlineEdit();
       ui.mode = "brochure";
       renderAll(false);
+      /* 整本彩页重建后滚动位置会归零：定位到当前激活页，保持画面与页码/大纲高亮一致 */
+      const active = ensureActivePage("brochure");
+      const target = active
+        ? els.canvasArea.querySelector(`.brochure-page[data-page-id="${CSS.escape(active.id)}"]`)
+        : null;
+      if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
     });
 
     els.btnToggleOutline.addEventListener("click", () => {
@@ -1341,6 +1356,11 @@
     global.addEventListener("resize", () => {
       global.requestAnimationFrame(updatePPTScale);
     });
+
+    /* 画布容器自身尺寸变化（侧栏折叠、编辑抽屉开合、视口仿真）不一定触发 window resize，直接观察容器 */
+    if (typeof global.ResizeObserver === "function") {
+      new global.ResizeObserver(() => global.requestAnimationFrame(updatePPTScale)).observe(els.canvasArea);
+    }
 
     document.addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName) || "";

@@ -25,6 +25,25 @@
       .replace(/"/g, "&quot;");
   }
 
+  /* 正文/标题末尾防孤字：把最后几个字符用不可见的 WORD JOINER（U+2060）粘连、空格换为不换行空格，
+     使末行至少保留 4 个字（含拉丁数字时 7 个字符）。直编回写时由 studio 剥离这两种字符，不污染数据。 */
+  function glueTail(str) {
+    const chars = Array.from(String(str ?? ""));
+    if (chars.length < 8) return chars.join("");
+    let n = 4;
+    if (/[0-9A-Za-z%+]/.test(chars.slice(-n).join(""))) n = 7;
+    const head = chars.slice(0, -n).join("");
+    const tail = chars
+      .slice(-n)
+      .map((ch) => (ch === " " ? "\u00A0" : ch))
+      .join("\u2060");
+    return head + tail;
+  }
+
+  function escT(str) {
+    return esc(glueTail(str));
+  }
+
   function hexToRgba(hex, alpha) {
     const clean = String(hex || "").replace("#", "").trim();
     if (!/^[0-9a-fA-F]{6}$/.test(clean)) {
@@ -83,6 +102,13 @@
     return `<img src="${src}" alt="${esc(globalConfig.brandName)}" ${className ? `class="${esc(className)}"` : ""} onerror="if(this.src!=='${fallback}')this.src='${fallback}'"/>`;
   }
 
+  /* 浏览器壳标题只取图注主语（去掉「Fig xx —」前缀与冒号后的说明），避免与下方图注整句重复 */
+  function browserTitleOf(caption, fallback) {
+    const src = String(caption || fallback || "");
+    const noFig = src.replace(/^Fig\s*\d+\s*[—–-]\s*/i, "");
+    return noFig.split(/[：:]/)[0].trim() || noFig;
+  }
+
   function renderMediaSlot(page, mode, isEditing) {
     const m = page.media || {};
     if (m.position === "none") return "";
@@ -112,7 +138,7 @@
             <span class="media-browser-dot"></span>
             <span class="media-browser-dot"></span>
             <span class="media-browser-dot"></span>
-            <span class="media-browser-title">${esc(m.caption || page.title)}</span>
+            <span class="media-browser-title">${esc(browserTitleOf(m.caption, page.title))}</span>
           </div>`
         : "";
 
@@ -182,7 +208,7 @@
                           mode,
                           pageId,
                           `table.rows.${ri}.${ci}`
-                        )}>${esc(cell)}</td>`
+                        )}>${escT(cell)}</td>`
                     )
                     .join("")}
                 </tr>`
@@ -259,8 +285,8 @@
                 <span class="cover-brand-slogan" ${globalEditAttr(isEditing, "slogan")}>${esc(globalConfig.slogan)}</span>
               </div>
               <div class="cover-eyebrow" ${editAttr(isEditing, mode, page.id, "eyebrow")}>${esc(page.eyebrow)}</div>
-              <h1 class="cover-main-title" ${titleAttr}>${esc(displayTitle)}</h1>
-              <p class="cover-main-subtitle" ${subtitleAttr}>${esc(displaySubtitle)}</p>
+              <h1 class="cover-main-title" ${titleAttr}>${escT(displayTitle)}</h1>
+              <p class="cover-main-subtitle" ${subtitleAttr}>${escT(displaySubtitle)}</p>
               ${
                 page.cards.length > 0
                   ? `<div class="cover-theses-row" style="grid-template-columns:repeat(${Math.min(2, page.cards.length)}, minmax(0,1fr));">
@@ -272,8 +298,8 @@
                               <span class="open-point-num">0${ci + 1}</span>
                               <span class="open-point-tag" ${editAttr(isEditing, mode, page.id, `cards.${ci}.tag`)}>${esc(c.tag)}</span>
                             </div>
-                            <div class="cover-thesis-title" ${editAttr(isEditing, mode, page.id, `cards.${ci}.title`)}>${esc(c.title)}</div>
-                            <div class="cover-thesis-desc" ${editAttr(isEditing, mode, page.id, `cards.${ci}.body`)}>${esc(c.body)}</div>
+                            <div class="cover-thesis-title" ${editAttr(isEditing, mode, page.id, `cards.${ci}.title`)}>${escT(c.title)}</div>
+                            <div class="cover-thesis-desc" ${editAttr(isEditing, mode, page.id, `cards.${ci}.body`)}>${escT(c.body)}</div>
                           </div>`
                         )
                         .join("")}
@@ -310,8 +336,8 @@
                 <span class="cover-brand-name" ${globalEditAttr(isEditing, "companyName")}>${esc(globalConfig.companyName)}</span>
                 <span class="cover-brand-slogan" ${globalEditAttr(isEditing, "slogan")}>${esc(globalConfig.slogan)}</span>
               </div>
-              <h2 class="closing-title" ${titleAttr}>${esc(displayTitle)}</h2>
-              <p class="closing-subtitle" ${subtitleAttr}>${esc(displaySubtitle)}</p>
+              <h2 class="closing-title" ${titleAttr}>${escT(displayTitle)}</h2>
+              <p class="closing-subtitle" ${subtitleAttr}>${escT(displaySubtitle)}</p>
               ${
                 page.cards.length > 0
                   ? `<div class="open-points-grid" style="--card-cols:${Math.min(2, page.cards.length)};margin-top:8px;">
@@ -322,8 +348,8 @@
                               <span class="open-point-num">0${ci + 1}</span>
                               <span class="open-point-tag" ${editAttr(isEditing, mode, page.id, `cards.${ci}.tag`)}>${esc(c.tag)}</span>
                             </div>
-                            <div class="open-point-title" style="font-size:21px;" ${editAttr(isEditing, mode, page.id, `cards.${ci}.title`)}>${esc(c.title)}</div>
-                            <div class="open-point-body" style="font-size:16px;" ${editAttr(isEditing, mode, page.id, `cards.${ci}.body`)}>${esc(c.body)}</div>
+                            <div class="open-point-title" style="font-size:21px;" ${editAttr(isEditing, mode, page.id, `cards.${ci}.title`)}>${escT(c.title)}</div>
+                            <div class="open-point-body" style="font-size:16px;" ${editAttr(isEditing, mode, page.id, `cards.${ci}.body`)}>${escT(c.body)}</div>
                           </div>`
                         )
                         .join("")}
@@ -352,15 +378,15 @@
 
     const headingHtml = `
       <div class="slide-heading">
-        <h2 class="slide-title" ${titleAttr}>${esc(displayTitle)}</h2>
-        ${displaySubtitle || isEditing ? `<p class="slide-subtitle" ${subtitleAttr}>${esc(displaySubtitle)}</p>` : ""}
+        <h2 class="slide-title" ${titleAttr}>${escT(displayTitle)}</h2>
+        ${displaySubtitle || isEditing ? `<p class="slide-subtitle" ${subtitleAttr}>${escT(displaySubtitle)}</p>` : ""}
       </div>
     `;
 
     const calloutHtml = page.callout
       ? `<div class="slide-callout">
           <span class="slide-callout-badge" ${editAttr(isEditing, mode, page.id, "callout.label")}>${esc(page.callout.label)}</span>
-          <span class="slide-callout-text" ${editAttr(isEditing, mode, page.id, "callout.text")}>${esc(page.callout.text)}</span>
+          <span class="slide-callout-text" ${editAttr(isEditing, mode, page.id, "callout.text")}>${escT(page.callout.text)}</span>
         </div>`
       : "";
 
@@ -371,8 +397,8 @@
               .map(
                 (m, mi) => `<div class="open-metric-item">
                   <div class="open-metric-value" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.value`)}>${esc(m.value)}</div>
-                  <div class="open-metric-label" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.label`)}>${esc(m.label)}</div>
-                  <div class="open-metric-note" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.note`)}>${esc(m.note)}</div>
+                  <div class="open-metric-label" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.label`)}>${escT(m.label)}</div>
+                  <div class="open-metric-note" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.note`)}>${escT(m.note)}</div>
                 </div>`
               )
               .join("")}
@@ -396,8 +422,8 @@
                       : ""
                   }
                 </div>
-                <h3 class="open-point-title" ${editAttr(isEditing, mode, page.id, `cards.${ci}.title`)}>${esc(c.title)}</h3>
-                <p class="open-point-body" ${editAttr(isEditing, mode, page.id, `cards.${ci}.body`)}>${esc(c.body)}</p>
+                <h3 class="open-point-title" ${editAttr(isEditing, mode, page.id, `cards.${ci}.title`)}>${escT(c.title)}</h3>
+                <p class="open-point-body" ${editAttr(isEditing, mode, page.id, `cards.${ci}.body`)}>${escT(c.body)}</p>
                 ${
                   Array.isArray(c.kv) && c.kv.length > 0
                     ? renderSpecLine(c.kv, isEditing, mode, page.id, `cards.${ci}.kv`, 14.5)
@@ -467,8 +493,8 @@
               </div>
               <span class="wp-masthead-badge" ${globalEditAttr(isEditing, "versionDate")}>${esc(globalConfig.versionDate)}</span>
             </div>
-            <h1 class="wp-masthead-title" ${titleAttr}>${esc(displayTitle)}</h1>
-            <p class="wp-masthead-subtitle" ${subtitleAttr}>${esc(displaySubtitle)}</p>
+            <h1 class="wp-masthead-title" ${titleAttr}>${escT(displayTitle)}</h1>
+            <p class="wp-masthead-subtitle" ${subtitleAttr}>${escT(displaySubtitle)}</p>
           </div>`
         : `<header class="wp-header">
             <div class="wp-header-brand">
@@ -480,13 +506,13 @@
           </header>
           <div class="wp-heading">
             <div class="wp-eyebrow" ${editAttr(isEditing, mode, page.id, "eyebrow")}>${esc(page.eyebrow)}</div>
-            <h2 class="wp-title" ${titleAttr}>${esc(displayTitle)}</h2>
-            ${displaySubtitle || isEditing ? `<p class="wp-subtitle" ${subtitleAttr}>${esc(displaySubtitle)}</p>` : ""}
+            <h2 class="wp-title" ${titleAttr}>${escT(displayTitle)}</h2>
+            ${displaySubtitle || isEditing ? `<p class="wp-subtitle" ${subtitleAttr}>${escT(displaySubtitle)}</p>` : ""}
           </div>`;
 
     const leadHtml =
       page.lead || isEditing
-        ? `<p class="wp-lead" ${editAttr(isEditing, mode, page.id, "lead")}>${esc(
+        ? `<p class="wp-lead" ${editAttr(isEditing, mode, page.id, "lead")}>${escT(
             page.lead || (isEditing ? "点击输入围绕本页核心观点展开的白皮书深度说明段落..." : "")
           )}</p>`
         : "";
@@ -498,8 +524,8 @@
               .map(
                 (m, mi) => `<div class="wp-metric-item">
                   <div class="wp-metric-val" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.value`)}>${esc(m.value)}</div>
-                  <div class="wp-metric-label" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.label`)}>${esc(m.label)}</div>
-                  <div class="wp-metric-note" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.note`)}>${esc(m.note)}</div>
+                  <div class="wp-metric-label" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.label`)}>${escT(m.label)}</div>
+                  <div class="wp-metric-note" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.note`)}>${escT(m.note)}</div>
                 </div>`
               )
               .join("")}
@@ -522,8 +548,8 @@
                         : ""
                     }
                   </div>
-                  <h3 class="wp-point-title" ${editAttr(isEditing, mode, page.id, `cards.${ci}.title`)}>${esc(c.title)}</h3>
-                  <p class="wp-point-body" ${editAttr(isEditing, mode, page.id, `cards.${ci}.body`)}>${esc(c.body)}</p>
+                  <h3 class="wp-point-title" ${editAttr(isEditing, mode, page.id, `cards.${ci}.title`)}>${escT(c.title)}</h3>
+                  <p class="wp-point-body" ${editAttr(isEditing, mode, page.id, `cards.${ci}.body`)}>${escT(c.body)}</p>
                   ${
                     Array.isArray(c.kv) && c.kv.length > 0
                       ? renderSpecLine(c.kv, isEditing, mode, page.id, `cards.${ci}.kv`, 11)
@@ -540,7 +566,7 @@
     const calloutHtml = page.callout
       ? `<div class="wp-callout">
           <span class="wp-callout-badge" ${editAttr(isEditing, mode, page.id, "callout.label")}>${esc(page.callout.label)}</span>
-          <span class="wp-callout-text" ${editAttr(isEditing, mode, page.id, "callout.text")}>${esc(page.callout.text)}</span>
+          <span class="wp-callout-text" ${editAttr(isEditing, mode, page.id, "callout.text")}>${escT(page.callout.text)}</span>
         </div>`
       : "";
 
