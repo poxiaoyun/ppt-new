@@ -352,7 +352,7 @@
           <circle cx="430" cy="64" r="4.5" fill="#06B6D4" filter="url(#glowSoft)"/>
 
           <!-- 开放式精密折线引注 -->
-          ${leaderNote(558, 130, 636, "left", "#6344F5", "03 · GATEWAY & LEDGER", "AIRouter 流量与复式结算", "零 DB 路由容灾 · 卡时+Token 出账", 112)}
+          ${leaderNote(558, 130, 636, "left", "#6344F5", "03 · GATEWAY & LEDGER", "AIRouter 流量与复式结算", "直通路由容灾 · 卡时+Token 出账", 112)}
           ${leaderNote(282, 266, 214, "right", "#1E5EFF", "02 · ASSET & GOVERNANCE", "魔哈资产仓与统一身份", "模型系谱版本 · 国密 SM4 防拷", 252)}
           ${leaderNote(584, 398, 636, "left", "#0284C7", "01 · HETEROGENEOUS SILICON", "多元异构算力池化底座", "NVIDIA + 昇腾 · PD 分离与 P2P 预热", 412)}
         `);
@@ -487,7 +487,7 @@
               const isRight = Math.cos(rad) > 0.25;
               const tx = isTop ? nx : isRight ? nx + 38 : nx - 38;
               const anchor = isTop ? "middle" : isRight ? "start" : "end";
-              const ty = isTop ? ny - 38 : ny - 2;
+              const ty = isTop ? ny - 50 : ny - 2;
               return `
                 <g filter="url(#artFloat)">
                   <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="24" fill="#FFFFFF" stroke="${c.color}" stroke-width="1.8"/>
@@ -581,7 +581,7 @@
             <line x1="470" y1="338" x2="470" y2="448" stroke="#06B6D4" stroke-width="1" stroke-dasharray="2 3"/>
             <circle cx="470" cy="338" r="7" fill="#06B6D4" fill-opacity="0.22"/>
             <circle cx="470" cy="338" r="3.6" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
-            <text x="470" y="318" text-anchor="middle" fill="#090E1A" font-size="15" font-weight="820">月均 100 亿+ 商业 Token 吞吐  ·  网关健康度 97.4%</text>
+            <text x="470" y="318" text-anchor="middle" fill="#090E1A" font-size="15" font-weight="820">月均 100 亿+ 商业 Token 吞吐  ·  网关健康度 &gt; 97%</text>
           </g>
         `);
       }
@@ -595,38 +595,42 @@
           <ellipse cx="445" cy="286" rx="340" ry="215" fill="url(#ambientPool)"/>
           <ellipse cx="445" cy="502" rx="225" ry="38" fill="#0F172A" fill-opacity="0.048"/>
 
-          <!-- 底层：Rune 异构智算与训推底座（含微缩芯片拓扑蚀刻） -->
+          <!-- 底层：Rune 异构智算与训推底座（柔光衬底避让文字） -->
           ${isoSlab(445, 412, 238, 80, 16, "glassBlue", "#2563EB", 6)}
-          <polygon points="445,374 515,398 445,422 375,398" fill="#1E5EFF" fill-opacity="0.10" stroke="#2563EB" stroke-width="0.9"/>
+          <ellipse cx="445" cy="410" rx="138" ry="36" fill="#FFFFFF" fill-opacity="0.66"/>
           <text x="445" y="403" text-anchor="middle" fill="#1E3A8A" font-size="15.5" font-weight="850">Rune 异构智算与训推引擎</text>
           <text x="445" y="421" text-anchor="middle" fill="#3B659C" font-size="11" font-weight="600">Volcano 调度 · PD 分离 · P2P 预热</text>
 
-          <!-- 层间耦合光纤柱（下→中） -->
-          <line x1="358" y1="302" x2="358" y2="386" stroke="#059669" stroke-width="1.6" stroke-dasharray="3 4"/>
-          <line x1="445" y1="316" x2="445" y2="378" stroke="#1E5EFF" stroke-width="2.6"/>
-          <line x1="532" y1="302" x2="532" y2="386" stroke="#059669" stroke-width="1.6" stroke-dasharray="3 4"/>
+          <!-- 层间耦合光纤柱（下→中：严格置于两翼净空与层尖间隙，不穿透半透明层板与文字区） -->
+          <line x1="292" y1="317" x2="292" y2="390" stroke="#059669" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <circle cx="292" cy="390" r="2.2" fill="#059669"/>
+          <line x1="445" y1="368" x2="445" y2="378" stroke="#1E5EFF" stroke-width="2.4"/>
+          <line x1="598" y1="317" x2="598" y2="390" stroke="#059669" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <circle cx="598" cy="390" r="2.2" fill="#059669"/>
 
-          <!-- 中层：魔哈 Moha 资产与国密中心（含版本系谱环蚀刻） -->
+          <!-- 中层：魔哈 Moha 资产与国密中心（柔光衬底避让文字） -->
           ${isoSlab(445, 272, 238, 80, 16, "glassEmerald", "#059669", 6)}
-          <ellipse cx="445" cy="272" rx="84" ry="27" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-width="0.95"/>
+          <ellipse cx="445" cy="274" rx="138" ry="36" fill="#FFFFFF" fill-opacity="0.66"/>
           <text x="445" y="269" text-anchor="middle" fill="#064E3B" font-size="15.5" font-weight="850">魔哈 Moha 资产与国密中心</text>
           <text x="445" y="287" text-anchor="middle" fill="#047857" font-size="11" font-weight="600">模型/语料/镜像系谱 · 国密 SM4 密文</text>
 
-          <!-- 层间耦合光纤柱（中→上） -->
-          <line x1="358" y1="164" x2="358" y2="246" stroke="#6344F5" stroke-width="1.6" stroke-dasharray="3 4"/>
-          <line x1="445" y1="178" x2="445" y2="240" stroke="#6344F5" stroke-width="2.6"/>
-          <line x1="532" y1="164" x2="532" y2="246" stroke="#6344F5" stroke-width="1.6" stroke-dasharray="3 4"/>
+          <!-- 层间耦合光纤柱（中→上：严格置于两翼净空与层尖间隙） -->
+          <line x1="292" y1="177" x2="292" y2="250" stroke="#6344F5" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <circle cx="292" cy="250" r="2.2" fill="#6344F5"/>
+          <line x1="445" y1="228" x2="445" y2="238" stroke="#6344F5" stroke-width="2.4"/>
+          <line x1="598" y1="177" x2="598" y2="250" stroke="#6344F5" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <circle cx="598" cy="250" r="2.2" fill="#6344F5"/>
 
-          <!-- 顶层：AIRouter 聚合网关与商业计量（含光学波导蚀刻） -->
+          <!-- 顶层：AIRouter 聚合网关与商业计量（柔光衬底避让文字） -->
           ${isoSlab(445, 132, 238, 80, 16, "glassViolet", "#6344F5", 6)}
-          <ellipse cx="445" cy="132" rx="84" ry="27" fill="#6344F5" fill-opacity="0.09" stroke="#6344F5" stroke-width="0.95"/>
+          <ellipse cx="445" cy="134" rx="142" ry="36" fill="#FFFFFF" fill-opacity="0.66"/>
           <text x="445" y="129" text-anchor="middle" fill="#4C1D95" font-size="15.5" font-weight="850">AIRouter 模型网关与商业计量</text>
-          <text x="445" y="147" text-anchor="middle" fill="#5B21B6" font-size="11" font-weight="600">零 DB 选路容灾 · 敏感词护栏 · Token 账簿</text>
+          <text x="445" y="147" text-anchor="middle" fill="#5B21B6" font-size="11" font-weight="600">直通选路容灾 · 敏感词护栏 · Token 账簿</text>
 
           <!-- 左右精准引出标注 -->
           ${leaderNote(616, 120, 668, "left", "#6344F5", "ENGINE 03 · TRAFFIC", "统一流量入口与变现", "双协议兼容 · 工具调用可观测")}
-          ${leaderNote(274, 264, 222, "right", "#059669", "ENGINE 02 · ASSETS", "私域核心资产复利沉淀", "版本冻结 · 授权内存态即时解密")}
-          ${leaderNote(616, 404, 668, "left", "#1E5EFF", "ENGINE 01 · COMPUTE", "异构算力池化与训推", "英伟达+昇腾混部 · 秒级冷启动")}
+          ${leaderNote(274, 264, 190, "right", "#059669", "ENGINE 02 · ASSETS", "私域核心资产复利沉淀", "版本冻结 · 授权内存态即时解密")}
+          ${leaderNote(616, 404, 668, "left", "#1E5EFF", "ENGINE 01 · COMPUTE", "异构算力池化与训推", "英伟达+昇腾混部 · 分钟级冷启动")}
         `);
       }
     },
@@ -696,9 +700,9 @@
       }
     },
 
-    /* 7. 整体架构：四层等轴蚀刻切面与双轨控制/零 DB 直通流 */
+    /* 7. 整体架构：四层等轴蚀刻切面与双轨控制/零数据库直通流 */
     "four-layer-iso": {
-      name: "控制面与零 DB 数据面分离的精密四层等轴切面图",
+      name: "控制面与零数据库直通数据面分离的精密四层等轴切面图",
       render() {
         return wrapArt(`
           <ellipse cx="450" cy="284" rx="355" ry="220" fill="url(#ambientPool)"/>
@@ -706,41 +710,45 @@
 
           <!-- L1：异构硅基与无损网络层 -->
           ${isoSlab(450, 446, 252, 56, 13, "glassBlue", "#2563EB", 6)}
+          <ellipse cx="450" cy="450" rx="184" ry="26" fill="#FFFFFF" fill-opacity="0.60"/>
           <text x="450" y="446" text-anchor="middle" fill="#1E3A8A" font-size="13.8" font-weight="820">L1 · 多元异构芯片池 (NVIDIA / 昇腾) 与 RDMA 网络</text>
           <text x="450" y="463" text-anchor="middle" fill="#3B659C" font-size="10.2" font-weight="600">RoCEv2 / InfiniBand · 本地空闲 NVMe 高速盘</text>
 
           <!-- L2：声明式集群运行与加速层 -->
           ${isoSlab(450, 336, 252, 56, 13, "glassEmerald", "#059669", 6)}
+          <ellipse cx="450" cy="340" rx="184" ry="26" fill="#FFFFFF" fill-opacity="0.60"/>
           <text x="450" y="336" text-anchor="middle" fill="#064E3B" font-size="13.8" font-weight="820">L2 · 受管集群 Operator 调度与 P2P 预热缓存层</text>
           <text x="450" y="353" text-anchor="middle" fill="#047857" font-size="10.2" font-weight="600">Volcano 协同准入 · Dragonfly 节点分发 · 卡级指标归一</text>
 
-          <!-- L3：中心治理微服务与零 DB 数据面 -->
+          <!-- L3：中心治理微服务与零数据库直通数据面 -->
           ${isoSlab(450, 226, 252, 56, 13, "glassViolet", "#6344F5", 6)}
+          <ellipse cx="450" cy="230" rx="184" ry="26" fill="#FFFFFF" fill-opacity="0.60"/>
           <text x="450" y="226" text-anchor="middle" fill="#4C1D95" font-size="13.8" font-weight="820">L3 · 中心治理微服务 &amp; 零数据库高速推理网关</text>
           <text x="450" y="243" text-anchor="middle" fill="#5B21B6" font-size="10.2" font-weight="600">IAM / Cloud / Moha / KMS / Batch / 复式账簿 Billing</text>
 
           <!-- L4：五端门户与开放 SDK -->
           ${isoSlab(450, 116, 252, 56, 13, "glassWhite", "#64748B", 6)}
+          <ellipse cx="450" cy="120" rx="184" ry="26" fill="#FFFFFF" fill-opacity="0.60"/>
           <text x="450" y="116" text-anchor="middle" fill="#090E1A" font-size="13.8" font-weight="820">L4 · 五端独立门户与标准 OpenAI / Python SDK</text>
           <text x="450" y="133" text-anchor="middle" fill="#5B6B82" font-size="10.2" font-weight="600">Portal · Console · BOSS · Billing · 3D 数字孪生</text>
 
-          <!-- 左侧双股控制调和回路 -->
-          <path d="M 272 128 C 208 188, 208 372, 272 436" fill="none" stroke="#1E3A8A" stroke-width="2.8" stroke-linecap="round"/>
-          <path d="M 284 134 C 224 192, 224 368, 284 430" fill="none" stroke="#3B82F6" stroke-width="1.1" stroke-dasharray="3 4"/>
-          <circle cx="272" cy="128" r="4.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
-          <circle cx="226" cy="230" r="4.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
-          <circle cx="226" cy="336" r="4.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
-          <circle cx="272" cy="436" r="4.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+          <!-- 左侧双股控制调和回路（端点外移避开层内文字） -->
+          <path d="M 254 124 C 204 188, 204 372, 254 440" fill="none" stroke="#1E3A8A" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M 266 130 C 218 192, 218 368, 266 434" fill="none" stroke="#3B82F6" stroke-width="1.1" stroke-dasharray="3 4"/>
+          <circle cx="254" cy="124" r="4.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+          <circle cx="218" cy="230" r="4.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+          <circle cx="218" cy="336" r="4.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
+          <circle cx="254" cy="440" r="4.5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2"/>
 
           <!-- 右侧零数据库推理高速激光通道 -->
-          <path d="M 628 128 C 692 192, 692 372, 628 436" fill="none" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="14" stroke-linecap="round"/>
-          <path d="M 628 128 C 692 192, 692 372, 628 436" fill="none" stroke="#06B6D4" stroke-width="3.6" stroke-linecap="round"/>
-          <circle cx="628" cy="128" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
-          <circle cx="676" cy="230" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
-          <circle cx="628" cy="436" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
+          <path d="M 646 124 C 696 192, 696 372, 646 440" fill="none" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="14" stroke-linecap="round"/>
+          <path d="M 646 124 C 696 192, 696 372, 646 440" fill="none" stroke="#06B6D4" stroke-width="3.6" stroke-linecap="round"/>
+          <circle cx="646" cy="124" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
+          <circle cx="682" cy="230" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
+          <circle cx="646" cy="440" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
 
-          ${leaderNote(224, 282, 186, "right", "#1E3A8A", "CONTROL LOOP", "声明式幂等控制流", "统一鉴权审计 · 断网自治")}
-          ${leaderNote(676, 282, 714, "left", "#0284C7", "ZERO-DB FAST PATH", "毫秒级推理直通流", "剥离数据库访问 · 极致吞吐")}
+          ${leaderNote(216, 282, 184, "right", "#1E3A8A", "CONTROL LOOP", "声明式幂等控制流", "统一鉴权审计 · 断网自治")}
+          ${leaderNote(684, 282, 716, "left", "#0284C7", "ZERO-DB FAST PATH", "毫秒级推理直通流", "剥离数据库访问 · 极致吞吐")}
         `);
       }
     },
@@ -775,6 +783,7 @@
             )
             .join("")}
           <text x="96" y="72" fill="#090E1A" font-size="12.5" font-weight="750">累计工程投入与运维总成本 (TCO)</text>
+          <text x="792" y="72" text-anchor="end" fill="#8C9BB0" font-size="11" font-weight="600">趋势示意 · 时间轴非等比</text>
 
           <!-- 两曲线之间的节省阴影区 (>50% TCO 节省) -->
           <path d="M 100 416 C 240 370, 430 250, 800 112 L 800 324 C 520 332, 275 352, 100 416 Z" fill="url(#ribbonMain)" fill-opacity="0.13"/>
@@ -829,8 +838,8 @@
           <circle cx="366" cy="272" r="7" fill="url(#glassCore)"/>
 
           <!-- 右侧：精密百分比刻度标尺与潮汐水位仪 -->
-          <text x="386" y="106" fill="#090E1A" font-size="16.5" font-weight="820">三级资源池“保底独占 + 空闲潮汐借用”精密水位</text>
-          <text x="386" y="128" fill="#5B6B82" font-size="12.2">集群 → 租户 → 工作空间失败关闭强准入，实时感知碎片余量</text>
+          <text x="386" y="106" fill="#090E1A" font-size="16.5" font-weight="820">工作空间配额“保底独占 + 空闲潮汐借用”精密水位</text>
+          <text x="386" y="128" fill="#5B6B82" font-size="12.2">集群 → 租户 → 工作空间默认拒绝式强准入，实时感知碎片余量</text>
 
           <!-- 顶部 0%~100% 刻度尺 -->
           <line x1="386" y1="162" x2="854" y2="162" stroke="#CBD5E1" stroke-width="1.1"/>
@@ -933,7 +942,7 @@
           <path d="M 76 468 L 110 388 L 165 394 L 220 376 L 285 386 L 330 462 L 824 462" fill="none" stroke="#1E5EFF" stroke-width="2.6"/>
           <!-- 休眠阈值虚线 -->
           <line x1="76" y1="438" x2="824" y2="438" stroke="#D97706" stroke-width="1" stroke-dasharray="4 4"/>
-          <text x="820" y="432" text-anchor="end" fill="#B45309" font-size="10.5" font-weight="700">空闲判定阈值线</text>
+          <text x="200" y="432" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="700">空闲判定阈值线</text>
 
           <!-- 夜间释放出的算力自动被 Batch 离线批推理接管面积 -->
           <path d="M 340 468 C 380 390, 460 374, 560 376 C 660 378, 740 392, 790 468 Z" fill="#10B981" fill-opacity="0.18" stroke="#059669" stroke-width="2"/>
@@ -974,7 +983,7 @@
           <!-- 分流光束 -->
           <path d="M 208 250 C 276 220, 302 142, 380 142" fill="none" stroke="#1E5EFF" stroke-width="3" stroke-linecap="round"/>
           <circle cx="288" cy="186" r="4" fill="#1E5EFF"/>
-          <text x="276" y="166" text-anchor="middle" fill="#1E5EFF" font-size="11.5" font-weight="780">长上下文 Prompt 块</text>
+          <text x="268" y="162" text-anchor="end" fill="#1E5EFF" font-size="11.5" font-weight="780">长上下文 Prompt 块</text>
 
           <path d="M 208 302 C 276 332, 302 410, 380 410" fill="none" stroke="#6344F5" stroke-width="2" stroke-dasharray="4 5"/>
 
@@ -1179,9 +1188,9 @@
             ${polarTicks(576, 268, 73, 81, 40, "#6344F5", 0.75)}
             <circle cx="576" cy="268" r="68" fill="url(#glassCore)"/>
             <path d="M 522 228 A 68 68 0 0 1 630 228" fill="none" stroke="#34D399" stroke-width="3.8" stroke-linecap="round"/>
-            <text x="576" y="254" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="850">零 DB 选路核</text>
+            <text x="576" y="254" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="850">直通选路核</text>
             <text x="576" y="276" text-anchor="middle" fill="#7DD3FC" font-size="12" font-weight="700">毫秒级自动 Failover</text>
-            <text x="576" y="297" text-anchor="middle" fill="#6EE7B7" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700">TTFT 186ms · TCM</text>
+            <text x="576" y="297" text-anchor="middle" fill="#6EE7B7" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700">TTFT P95 · TCM</text>
           </g>
           <text x="576" y="384" text-anchor="middle" fill="#059669" font-size="13" font-weight="800">● 生产网关健康度 &gt; 97%</text>
 
@@ -1292,10 +1301,11 @@
           <text x="224" y="86" text-anchor="middle" fill="#090E1A" font-size="16" font-weight="820">政企专有云 · 纯内网三级硬隔离</text>
 
           <circle cx="224" cy="272" r="146" fill="#F5F3FF" fill-opacity="0.45" stroke="#818CF8" stroke-width="1.6" stroke-dasharray="6 4"/>
-          <text x="224" y="146" text-anchor="middle" fill="#4C1D95" font-size="10.8" font-weight="750">第一层边界：纯离线内网制品包 · 集团统一 IAM</text>
+          <text x="224" y="114" text-anchor="middle" fill="#4C1D95" font-size="10.8" font-weight="750">第一层：纯离线内网制品包 · 集团统一 IAM</text>
 
           <circle cx="224" cy="282" r="106" fill="#FFFFFF" fill-opacity="0.82" stroke="#6344F5" stroke-width="1.4"/>
-          <text x="224" y="198" text-anchor="middle" fill="#5B21B6" font-size="10.5" font-weight="700">第二层边界：子公司 / 二级部门专属配额池</text>
+          <text x="224" y="158" text-anchor="middle" fill="#5B21B6" font-size="10" font-weight="700">第二层：二级部门配额池</text>
+          <text x="224" y="214" text-anchor="middle" fill="#6344F5" font-size="10.2" font-weight="700">第三层：项目组私域工作空间</text>
 
           <g filter="url(#artFloat)">
             <circle cx="224" cy="292" r="62" fill="url(#glassCore)"/>
@@ -1319,7 +1329,7 @@
                 <line x1="676" y1="272" x2="${nx}" y2="${ny}" stroke="#10B981" stroke-width="1.4" stroke-opacity="0.55"/>
                 <g filter="url(#artFloat)">
                   <circle cx="${nx}" cy="${ny}" r="24" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
-                  <text x="${nx}" y="${Number(ny) + 4}" text-anchor="middle" fill="#065F46" font-size="10.2" font-weight="800">课题组 0${
+                  <text x="${nx}" y="${Number(ny) + 3.5}" text-anchor="middle" fill="#065F46" font-size="9.2" font-weight="800">课题组 0${
                 idx + 1
               }</text>
                 </g>`;
@@ -1400,9 +1410,9 @@
   const TIGHT_VIEWBOX = {
     "hero-prism": "37 30 812 520",
     "chasm-ribbon": "66 18 786 455",
-    "xinchuang-ecosystem-orbit": "85 34 721 458",
+    "xinchuang-ecosystem-orbit": "85 24 721 468",
     "dual-cluster-pulse": "59 80 778 413",
-    "three-engines-iso": "42 40 800 512",
+    "three-engines-iso": "18 40 824 512",
     "five-portals-arc": "103 12 694 502",
     "four-layer-iso": "42 48 828 506",
     "architecture-tco-curve": "65 46 775 436",

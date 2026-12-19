@@ -110,10 +110,12 @@ test("全局品牌配置单向同步至 PPT 与白皮书彩页", () => {
   });
 
   const st = store.getState();
-  const pptCoverHtml = PXS.renderPPTSlide(st.pptPages[0], 1, 18, st.globalConfig, { isEditing: false });
-  const pptInnerHtml = PXS.renderPPTSlide(st.pptPages[3], 4, 18, st.globalConfig, { isEditing: false });
-  const wpFirstHtml = PXS.renderBrochurePage(st.brochurePages[0], 1, 8, st.globalConfig, { isEditing: false });
-  const wpInnerHtml = PXS.renderBrochurePage(st.brochurePages[2], 3, 8, st.globalConfig, { isEditing: false });
+  /* 渲染层对文末插入 U+2060 / U+00A0 防孤字，比较可见文本时先还原 */
+  const visible = (html) => html.replace(/\u2060/g, "").replace(/\u00A0/g, " ");
+  const pptCoverHtml = visible(PXS.renderPPTSlide(st.pptPages[0], 1, 18, st.globalConfig, { isEditing: false }));
+  const pptInnerHtml = visible(PXS.renderPPTSlide(st.pptPages[3], 4, 18, st.globalConfig, { isEditing: false }));
+  const wpFirstHtml = visible(PXS.renderBrochurePage(st.brochurePages[0], 1, 8, st.globalConfig, { isEditing: false }));
+  const wpInnerHtml = visible(PXS.renderBrochurePage(st.brochurePages[2], 3, 8, st.globalConfig, { isEditing: false }));
 
   assert.ok(pptCoverHtml.includes("ACME 企业智算底座白皮书"));
   assert.ok(pptCoverHtml.includes("私有化异构算力与模型网关一体化平台"));
@@ -121,6 +123,20 @@ test("全局品牌配置单向同步至 PPT 与白皮书彩页", () => {
   assert.ok(pptInnerHtml.includes("某某智算运营有限公司"));
   assert.ok(wpFirstHtml.includes("ACME 企业智算底座白皮书"));
   assert.ok(wpInnerHtml.includes("定制品牌 ACME AI"));
+});
+
+test("标题与正文末尾防孤字：末 4 字（含拉丁数字时 7 字符）以 WORD JOINER 粘连且不改变数据", () => {
+  const PXS = loadRuntime();
+  const store = PXS.createStore();
+  store.updatePageField("ppt", "ppt-24", "subtitle", "最快 1~3 个工作日即可在贵方内网实测全栈能力。");
+  store.updatePageField("ppt", "ppt-20", "metrics.0.note", "区别于全局集群利用率 40%+");
+  const st = store.getState();
+  const closing = PXS.renderPPTSlide(st.pptPages[23], 24, 24, st.globalConfig, { isEditing: false });
+  const solution = PXS.renderPPTSlide(st.pptPages[19], 20, 24, st.globalConfig, { isEditing: false });
+
+  assert.ok(closing.includes("栈\u2060能\u2060力\u2060。"));
+  assert.ok(solution.includes("用\u2060率\u2060\u00A0\u20604\u20600\u2060%\u2060+"));
+  assert.equal(store.getPage("ppt", "ppt-24").subtitle, "最快 1~3 个工作日即可在贵方内网实测全栈能力。");
 });
 
 test("单页版式热切换与图片方位/比例/焦点调控无损保留数据", () => {
