@@ -91,7 +91,7 @@
       outlineCollapsed: false,
       activePageIds: {
         ppt: "ppt-01",
-        brochure: "wp-01"
+        brochure: "wp-00"
       },
       fileHandle: null
     };
@@ -275,7 +275,12 @@
       els.outlineList.innerHTML = pages
         .map((p, idx) => {
           const titleText = p.useGlobalTitle ? gc.docTitle : p.title;
-          const chapterLabel = p.layout === "wp-masthead-page" ? `封面 · ${p.chapter}` : p.chapter;
+          const chapterLabel =
+            p.layout === "wp-cover-page"
+              ? "封面"
+              : p.layout === "wp-masthead-page"
+              ? `封面 · ${p.chapter}`
+              : p.chapter;
           return `
             <button type="button" class="outline-item ${activePage && p.id === activePage.id ? "is-active" : ""} ${
             p.hidden ? "is-hidden-page" : ""
@@ -435,13 +440,13 @@
 
           <div class="form-section">
             <div class="form-section-title">
-              <span>支撑论点 (${page.cards.length} · 建议每页 ≤ 2 个)</span>
-              <button type="button" class="mini-btn" data-action="add-card">+ 创建论点</button>
+              <span>${page.layout === "product-cards" ? `产品能力卡片 (${page.cards.length})` : `支撑论点 (${page.cards.length} · 建议每页 ≤ 2 个)`}</span>
+              <button type="button" class="mini-btn" data-action="add-card">+ 创建${page.layout === "product-cards" ? "卡片" : "论点"}</button>
             </div>
             <div class="field-row">
-              <label class="field-label">论点排布列数（无框细线排版）</label>
+              <label class="field-label">${page.layout === "product-cards" ? "卡片矩阵列数" : "论点排布列数（无框细线排版）"}</label>
               <div class="mini-btn-group">
-                ${[1, 2]
+                ${(page.layout === "product-cards" ? [2, 3] : [1, 2])
                   .map(
                     (col) =>
                       `<button type="button" class="mini-btn ${page.columns === col ? "is-selected" : ""}" data-set-cols="${col}">${col} 列</button>`
@@ -454,7 +459,7 @@
                 (c, ci) => `
                 <div class="editor-card-item">
                   <div class="editor-card-head">
-                    <span>论点 0${ci + 1}</span>
+                    <span>${page.layout === "product-cards" ? "卡片" : "论点"} 0${ci + 1}</span>
                     <div class="mini-btn-group">
                       <button type="button" class="mini-btn" data-action="move-card" data-index="${ci}" data-delta="-1" ${ci === 0 ? "disabled" : ""}>↑</button>
                       <button type="button" class="mini-btn" data-action="move-card" data-index="${ci}" data-delta="1" ${ci === page.cards.length - 1 ? "disabled" : ""}>↓</button>
@@ -464,6 +469,13 @@
                   <input type="text" class="field-input" aria-label="论点维度名" data-page-field="cards.${ci}.tag" value="${esc(c.tag)}"/>
                   <input type="text" class="field-input" aria-label="论点标题" data-page-field="cards.${ci}.title" value="${esc(c.title)}"/>
                   <textarea class="field-textarea" aria-label="论点阐述正文" data-page-field="cards.${ci}.body">${esc(c.body)}</textarea>
+                  ${
+                    page.layout === "product-cards" || (Array.isArray(c.bullets) && c.bullets.length > 0)
+                      ? `<textarea class="field-textarea" style="min-height:54px;" aria-label="核心特色要点（每行一条）" data-card-bullets="${ci}">${esc(
+                          (c.bullets || []).join("\n")
+                        )}</textarea>`
+                      : ""
+                  }
                   <div class="field-grid-2">
                     <input type="text" class="field-input" aria-label="补充指标名" data-card-kv-k="${ci}" value="${esc((c.kv && c.kv[0] && c.kv[0].k) || "")}" placeholder="指标名"/>
                     <input type="text" class="field-input" aria-label="补充指标值" data-card-kv-v="${ci}" value="${esc((c.kv && c.kv[0] && c.kv[0].v) || "")}" placeholder="指标说明"/>
@@ -508,6 +520,7 @@
                   { id: "bottom", label: "居下 (上文下图)" },
                   { id: "top", label: "居上 (上图下文)" },
                   { id: "full", label: "全幅铺满" },
+                  { id: "background", label: "背景铺满 (封面)" },
                   { id: "none", label: "隐藏媒体区" }
                 ]
                   .map(
@@ -519,7 +532,7 @@
             </div>
 
             ${
-              m.position !== "none" && m.position !== "full"
+              m.position !== "none" && m.position !== "full" && m.position !== "background"
                 ? `<div class="field-row">
                     <label class="field-label"><span>媒体区空间占比</span><strong>${m.ratio}%</strong></label>
                     <input type="range" min="28" max="68" step="1" value="${m.ratio}" data-media-range="ratio"/>
@@ -887,6 +900,13 @@
           if (p.media && p.media.imageUrl) {
             p.media.imageUrl = await imageUrlToDataUrl(p.media.imageUrl);
           }
+          if (Array.isArray(p.cards)) {
+            for (const c of p.cards) {
+              if (c && c.logoUrl) {
+                c.logoUrl = await imageUrlToDataUrl(c.logoUrl);
+              }
+            }
+          }
         }
       };
       await embedPages(snapshot.pptPages);
@@ -1094,6 +1114,15 @@
       }
       if (t.hasAttribute("data-toggle-callout")) {
         store.toggleCallout(ui.mode, page.id, Boolean(t.checked));
+        return;
+      }
+      if (t.hasAttribute("data-card-bullets")) {
+        const ci = Number(t.getAttribute("data-card-bullets"));
+        const nextBullets = t.value
+          .split(/\r?\n/)
+          .map((line) => line.trim())
+          .filter(Boolean);
+        store.updatePageField(ui.mode, page.id, `cards.${ci}.bullets`, nextBullets);
         return;
       }
       if (t.hasAttribute("data-card-kv-k") || t.hasAttribute("data-card-kv-v")) {

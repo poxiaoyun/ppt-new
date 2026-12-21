@@ -12,10 +12,10 @@
 
   const NS = (global.PXSPresentation = global.PXSPresentation || {});
 
-  const DB_NAME = "pxs_presentation_studio_v12";
+  const DB_NAME = "pxs_presentation_studio_v27";
   const DB_STORE = "workspace";
-  const DRAFT_KEY = "active_workspace_v12";
-  const LS_FALLBACK_KEY = "pxs_presentation_draft_v12";
+  const DRAFT_KEY = "active_workspace_v27";
+  const LS_FALLBACK_KEY = "pxs_presentation_draft_v27";
   const MAX_HISTORY = 40;
 
   function deepClone(value) {
@@ -28,7 +28,7 @@
 
   function normalizeMedia(rawMedia) {
     const m = rawMedia && typeof rawMedia === "object" ? rawMedia : {};
-    const validPositions = ["right", "left", "bottom", "top", "full", "none"];
+    const validPositions = ["right", "left", "bottom", "top", "full", "background", "none"];
     const validFrames = ["browser", "card", "soft", "clean"];
     const ratioNum = Number(m.ratio);
     const zoomNum = Number(m.zoom);
@@ -84,6 +84,8 @@
             tone: ["blue", "emerald", "violet", "amber", "rose", "slate"].includes(c && c.tone)
               ? c.tone
               : "blue",
+            logoUrl: String((c && c.logoUrl) ?? ""),
+            logoFit: (c && c.logoFit) === "contain" ? "contain" : "full",
             title: String((c && c.title) ?? ""),
             body: String((c && c.body) ?? ""),
             kv: Array.isArray(c && c.kv)

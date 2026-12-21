@@ -75,7 +75,13 @@
     "异构",
     "私有化",
     "专有云",
-    "工程"
+    "工程",
+    "RuneBox",
+    "魔空间",
+    "资源池",
+    "订阅计划",
+    "充值券",
+    "持久化"
   ];
 
   /* 正文/标题防孤字与防拆词：直编回写时由 studio 统一剥离 U+2060 与 U+00A0，零污染底层数据 */
@@ -161,7 +167,7 @@
       rest = raw.slice(colonIdx + 1);
     }
 
-    const numTokenRe = /([+-]?<\s*\d+%|\d+(?:\s*[~～-]\s*\d+)?\s*(?:%\+|%|倍|卡|周|亿\+|亿|分钟|个?月|\+))/g;
+    const numTokenRe = /([+-]?<\s*\d+(?:\.\d+)?%|\d+(?:\.\d+)?(?:\s*[~～-]\s*\d+(?:\.\d+)?)?\s*(?:%\+|%|倍|卡|天|周|亿\+|亿|分钟|个?月|\+))/g;
     const parts = rest.split(numTokenRe);
     if (parts.length === 1) {
       return prefixHtml + escT(rest);
@@ -236,6 +242,23 @@
     return noFig.split(/[：:（(]/)[0].trim() || noFig;
   }
 
+  function renderCoverBackground(page, classPrefix) {
+    const m = page && page.media;
+    if (!m || m.position !== "background" || m.sourceType !== "image" || !m.imageUrl) {
+      return "";
+    }
+    const zoomScale = (Number(m.zoom) || 100) / 100;
+    const fx = Number.isFinite(Number(m.focalX)) ? Number(m.focalX) : 50;
+    const fy = Number.isFinite(Number(m.focalY)) ? Number(m.focalY) : 50;
+    const fit = m.fit === "contain" ? "contain" : "cover";
+    return `
+      <div class="${classPrefix}-bg-layer" aria-hidden="true">
+        <img src="${esc(m.imageUrl)}" alt="" style="object-fit:${fit};object-position:${fx}% ${fy}%;transform:scale(${zoomScale});transform-origin:${fx}% ${fy}%;"/>
+        <div class="${classPrefix}-bg-scrim"></div>
+      </div>
+    `;
+  }
+
   function renderMediaSlot(page, mode, isEditing) {
     const m = page.media || {};
     if (m.position === "none") return "";
@@ -286,6 +309,100 @@
       </div>
     `;
   }
+
+  /* 六大核心产品专属 App Store 级品牌 Logo（基于晓石官方双胶囊与 AIRouter 渐变视觉体系，支持全局主题色联动） */
+  const PRODUCT_APP_LOGOS = [
+    /* 01. Rune Compute 智算调度引擎：破晓双胶囊 + 精密算力芯片阵列 */
+    `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="plog-compute" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:var(--brand-primary, #3B4EFF)"/>
+          <stop offset="100%" style="stop-color:var(--brand-cyan, #14B8D4)"/>
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="16" fill="url(#plog-compute)"/>
+      <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.2"/>
+      <rect x="14" y="14" width="36" height="36" rx="9" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.4"/>
+      <path d="M24 10v4M32 10v4M40 10v4M24 50v4M32 50v4M40 50v4M10 24h4M10 32h4M10 40h4M50 24h4M50 32h4M50 40h4" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="2" stroke-linecap="round"/>
+      <rect x="23" y="21" width="7.2" height="22" rx="3.6" fill="#FFFFFF"/>
+      <rect x="33.8" y="21" width="7.2" height="12.5" rx="3.6" fill="#A5F3FC"/>
+    </svg>`,
+    /* 02. RuneBox 云原生开发机：SSH 终端舱 + 持久快照脉冲点 */
+    `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="plog-runebox" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#0F766E"/>
+          <stop offset="100%" style="stop-color:var(--brand-cyan, #14B8D4)"/>
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="16" fill="url(#plog-runebox)"/>
+      <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.2"/>
+      <rect x="12" y="15" width="40" height="30" rx="7" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="2"/>
+      <path d="M20 26l6 4.5-6 4.5M30 35h11" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="20" y="49" width="24" height="3.2" rx="1.6" fill="#A5F3FC"/>
+      <circle cx="44" cy="22" r="2.6" fill="#A5F3FC"/>
+    </svg>`,
+    /* 03. 魔哈 Moha 模型社区与资产仓：四维资产星群与中枢光核 */
+    `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="plog-moha" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:var(--brand-accent, #615DFF)"/>
+          <stop offset="100%" style="stop-color:#8B5CF6"/>
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="16" fill="url(#plog-moha)"/>
+      <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.2"/>
+      <circle cx="32" cy="32" r="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <path d="M32 16L47 32L32 48L17 32Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="32" cy="16" r="4" fill="#FFFFFF"/>
+      <circle cx="47" cy="32" r="4" fill="#C4B5FD"/>
+      <circle cx="32" cy="48" r="4" fill="#FFFFFF"/>
+      <circle cx="17" cy="32" r="4" fill="#A5F3FC"/>
+      <circle cx="32" cy="32" r="5.5" fill="#FFFFFF"/>
+    </svg>`,
+    /* 04. AIRouter 大模型安全网关：延续官方 AIRouter 路由三光轨标识 */
+    `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="plog-airouter" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#4F46E5"/>
+          <stop offset="100%" style="stop-color:#06B6D4"/>
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="16" fill="url(#plog-airouter)"/>
+      <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.2"/>
+      <path d="M18 22h28M18 32h28M18 42h18" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round"/>
+      <circle cx="44" cy="42" r="4.2" fill="#A5F3FC"/>
+    </svg>`,
+    /* 05. Billing 独立计量结算中心：深墨蓝复式账簿与破晓结算流 */
+    `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="plog-billing" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#0F172A"/>
+          <stop offset="100%" style="stop-color:var(--brand-primary, #3B4EFF)"/>
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="16" fill="url(#plog-billing)"/>
+      <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2"/>
+      <rect x="13" y="17" width="38" height="30" rx="7" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="1.8"/>
+      <path d="M13 26h38" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.8"/>
+      <path d="M20 35h13M20 40.5h8" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="42" cy="37.5" r="4.8" fill="#46D9EB"/>
+    </svg>`,
+    /* 06. 3D 机房数字孪生运维：钛墨青三维立体机柜晶体与遥测光核 */
+    `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="plog-twin" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#1E293B"/>
+          <stop offset="100%" style="stop-color:var(--brand-secondary, #0E9F9A)"/>
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="16" fill="url(#plog-twin)"/>
+      <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.2"/>
+      <path d="M32 13L49 22.5V41.5L32 51L15 41.5V22.5Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M32 32L49 22.5M32 32L15 22.5M32 32V51" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.8"/>
+      <circle cx="32" cy="32" r="4.5" fill="#46D9EB"/>
+    </svg>`
+  ];
 
   function renderSpecLine(kvArr, isEditing, mode, pageId, basePath, fontSizePx) {
     if (!Array.isArray(kvArr) || kvArr.length === 0) return "";
@@ -394,7 +511,12 @@
         ? `<footer class="slide-footbar">
             <span>${
               globalConfig.showFooterMeta
-                ? `${esc(globalConfig.companyName)}  ·  ${esc(globalConfig.slogan)}  |  ${esc(globalConfig.confidentialTag)}`
+                ? [
+                    [globalConfig.companyName, globalConfig.slogan].filter(Boolean).map(esc).join("  ·  "),
+                    globalConfig.confidentialTag ? esc(globalConfig.confidentialTag) : ""
+                  ]
+                    .filter(Boolean)
+                    .join("  |  ")
                 : ""
             }</span>
             <span class="slide-footbar-num">${
@@ -405,10 +527,12 @@
 
     /* 1. 极简画廊封面 (cover-hero) */
     if (page.layout === "cover-hero") {
-      const hasCoverMedia = page.media && page.media.position !== "none";
+      const coverBgHtml = renderCoverBackground(page, "cover");
+      const hasCoverMedia =
+        page.media && page.media.position !== "none" && page.media.position !== "background";
       return `
-        <section class="ppt-slide" data-layout="cover-hero" data-page-id="${esc(page.id)}">
-          ${auroraHtml}
+        <section class="ppt-slide" data-layout="cover-hero" ${coverBgHtml ? 'data-has-bg="1"' : ""} data-page-id="${esc(page.id)}">
+          ${coverBgHtml || auroraHtml}
           <div class="cover-hero-wrap" style="${page.media && page.media.position === "left" ? "flex-direction:row-reverse;" : ""}">
             <div class="cover-hero-left">
               <div class="cover-brand-bar">
@@ -524,9 +648,16 @@
         </div>`
       : "";
 
+    const isCompactPhraseMetrics =
+      Array.isArray(page.metrics) &&
+      page.metrics.length > 0 &&
+      page.metrics.every((m) => !/^[+-]?\d/.test(String((m && m.value) || "").trim()));
+
     const metricsHtml =
       page.metrics && page.metrics.length > 0
-        ? `<div class="open-metrics-row" style="--metric-cols:${Math.min(3, page.metrics.length)};">
+        ? `<div class="open-metrics-row" style="--metric-cols:${Math.min(3, page.metrics.length)};"${
+            isCompactPhraseMetrics ? ' data-metric-scale="compact"' : ""
+          }>
             ${page.metrics
               .map(
                 (m, mi) => `<div class="open-metric-item">
@@ -594,6 +725,82 @@
       `;
     }
 
+    /* 4. 产品能力卡片矩阵 (product-cards) —— App Store 精选卡样式 × 破晓双脉画廊视觉 */
+    if (page.layout === "product-cards") {
+      const cardCols = [2, 3, 4].includes(Number(page.columns)) ? Number(page.columns) : 3;
+      const cardsHtml = (page.cards || [])
+        .map((c, ci) => {
+          const fallbackLogoSvg = PRODUCT_APP_LOGOS[ci % PRODUCT_APP_LOGOS.length];
+          const logoFit = c.logoFit === "contain" ? "contain" : "full";
+          const logoInnerHtml =
+            c.logoUrl && String(c.logoUrl).trim()
+              ? `<img src="${esc(c.logoUrl)}" alt="${esc(c.title || "产品 Logo")}" class="appstore-logo-img"/>`
+              : fallbackLogoSvg;
+          const cleanTag = String(c.tag || "").replace(/^\d+\s*[·•-]\s*/, "").trim() || `核心产品 0${ci + 1}`;
+          const bullets = Array.isArray(c.bullets) ? c.bullets.filter((b) => isEditing || String(b || "").trim()) : [];
+          const bulletsHtml =
+            bullets.length > 0
+              ? `<ul class="product-feature-list">
+                  ${bullets
+                    .map(
+                      (b, bi) => `<li class="product-feature-item">
+                        <span class="product-feature-check" aria-hidden="true"></span>
+                        <span ${editAttr(isEditing, mode, page.id, `cards.${ci}.bullets.${bi}`)}>${escT(b)}</span>
+                      </li>`
+                    )
+                    .join("")}
+                </ul>`
+              : "";
+          const firstKv = Array.isArray(c.kv) && c.kv.length > 0 ? c.kv[0] : null;
+          const footerStripHtml =
+            firstKv && (firstKv.k || firstKv.v || isEditing)
+              ? `<div class="appstore-footer-strip">
+                  <span class="appstore-footer-key" ${editAttr(isEditing, mode, page.id, `cards.${ci}.kv.0.k`)}>${esc(
+                    firstKv.k || "核心亮点"
+                  )}</span>
+                  <span class="appstore-footer-val" ${editAttr(isEditing, mode, page.id, `cards.${ci}.kv.0.v`)}>${esc(
+                    firstKv.v || ""
+                  )}</span>
+                </div>`
+              : "";
+          return `
+            <article class="product-module-card" data-tone="${esc(c.tone || "blue")}">
+              <div class="appstore-card-header">
+                <div class="appstore-logo" data-logo-fit="${esc(logoFit)}" aria-hidden="true">${logoInnerHtml}</div>
+                <div class="appstore-title-group">
+                  <div class="appstore-meta-row">
+                    <span class="appstore-cat-badge" ${editAttr(isEditing, mode, page.id, `cards.${ci}.tag`)}>${esc(
+                      isEditing ? c.tag || cleanTag : cleanTag
+                    )}</span>
+                    <span class="product-card-num">${String(ci + 1).padStart(2, "0")}</span>
+                  </div>
+                  <h3 class="product-card-title" ${editAttr(isEditing, mode, page.id, `cards.${ci}.title`)}>${escT(c.title)}</h3>
+                </div>
+              </div>
+              <p class="product-card-body" ${editAttr(isEditing, mode, page.id, `cards.${ci}.body`)}>${escT(c.body)}</p>
+              ${bulletsHtml}
+              ${footerStripHtml}
+            </article>
+          `;
+        })
+        .join("");
+
+      return `
+        <section class="ppt-slide" data-layout="product-cards" data-page-id="${esc(page.id)}">
+          ${auroraHtml}
+          ${watermarkHtml}
+          ${topbarHtml}
+          ${headingHtml}
+          <div class="product-cards-stage">
+            ${metricsHtml}
+            <div class="product-cards-grid" style="--card-cols:${cardCols};">${cardsHtml}</div>
+          </div>
+          ${calloutHtml ? `<div style="margin-top:16px;">${calloutHtml}</div>` : ""}
+          ${footbarHtml}
+        </section>
+      `;
+    }
+
     const renderPointsHtml = (colsOverride) => {
       if (!page.cards || page.cards.length === 0) return "";
       const cols = colsOverride || page.columns || 1;
@@ -646,6 +853,50 @@
 
     const auroraHtml = `<div class="page-aurora" data-accent="${esc(page.accentTone || "auto")}"></div>`;
     const numStr = String(pageNumber).padStart(2, "0");
+
+    /* 白皮书独立出版封面 (wp-cover-page)：仅保留品牌标识、标题、副标题、简短说明与全出血背景图 */
+    if (page.layout === "wp-cover-page") {
+      const coverBgHtml = renderCoverBackground(page, "wp-cover");
+      return `
+        <article class="brochure-page ${isSelected ? "is-selected-page" : ""}" data-layout="wp-cover-page" ${
+          coverBgHtml ? 'data-has-bg="1"' : ""
+        } data-page-id="${esc(page.id)}">
+          ${coverBgHtml || auroraHtml}
+          <header class="wp-cover-topbar">
+            <div class="wp-cover-brand">
+              ${renderLogoImg(globalConfig)}
+              <span class="wp-cover-brand-name" ${globalEditAttr(isEditing, "brandName")}>${esc(globalConfig.brandName)}</span>
+              <span class="wp-cover-brand-slogan" ${globalEditAttr(isEditing, "slogan")}>${esc(globalConfig.slogan)}</span>
+            </div>
+            <span class="wp-cover-badge" ${globalEditAttr(isEditing, "versionDate")}>${esc(globalConfig.versionDate)}</span>
+          </header>
+          <div class="wp-cover-hero">
+            <div class="wp-cover-eyebrow-row">
+              <span class="dawn-pulse-mark" aria-hidden="true"></span>
+              <span class="wp-cover-eyebrow" ${editAttr(isEditing, mode, page.id, "eyebrow")}>${esc(page.eyebrow)}</span>
+            </div>
+            <h1 class="wp-cover-title" ${titleAttr}>${escT(displayTitle)}</h1>
+            <div class="wp-cover-rule" aria-hidden="true"></div>
+            <p class="wp-cover-subtitle" ${subtitleAttr}>${escT(displaySubtitle)}</p>
+            ${
+              page.lead || isEditing
+                ? `<p class="wp-cover-desc" ${editAttr(isEditing, mode, page.id, "lead")}>${escT(
+                    page.lead || (isEditing ? "点击输入白皮书简介说明（2~3 句概括文档定位与核心价值）..." : "")
+                  )}</p>`
+                : ""
+            }
+          </div>
+          <footer class="wp-cover-footer">
+            <span class="wp-cover-company" ${globalEditAttr(isEditing, "companyName")}>${esc(globalConfig.companyName)}</span>
+            <span><span ${globalEditAttr(isEditing, "website")}>${esc(globalConfig.website)}</span>${
+              globalConfig.confidentialTag || isEditing
+                ? `  ·  <span ${globalEditAttr(isEditing, "confidentialTag")}>${esc(globalConfig.confidentialTag)}</span>`
+                : ""
+            }</span>
+          </footer>
+        </article>
+      `;
+    }
 
     const runningHeader =
       page.layout === "wp-masthead-page"
@@ -766,7 +1017,12 @@
         ? `<footer class="wp-footer">
             <span>${
               globalConfig.showFooterMeta
-                ? `${esc(globalConfig.companyName)}  |  ${esc(globalConfig.website)}  ·  ${esc(globalConfig.confidentialTag)}`
+                ? [
+                    globalConfig.companyName ? esc(globalConfig.companyName) : "",
+                    [globalConfig.website, globalConfig.confidentialTag].filter(Boolean).map(esc).join("  ·  ")
+                  ]
+                    .filter(Boolean)
+                    .join("  |  ")
                 : ""
             }</span>
             <span style="font-family:var(--font-mono);font-weight:600;">${

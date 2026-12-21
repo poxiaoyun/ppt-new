@@ -426,7 +426,7 @@
 
           <line x1="647" y1="150" x2="647" y2="350" stroke="${C_PRI}" stroke-width="2.2"/>
           ${leaderNote(647, 186, 684, "left", C_PRI, "OUTCOME 01", "异构算力利用率 +40%", "多芯池化与潮汐借用")}
-          ${leaderNote(647, 250, 684, "left", C_CYN, "OUTCOME 02", "2~4 周私有化极速上线", "P2P 预热与国密防拷")}
+          ${leaderNote(647, 250, 684, "left", C_CYN, "OUTCOME 02", "最快 0.5 天私有化极速交付", "P2P 预热与国密防拷")}
           ${leaderNote(647, 314, 684, "left", C_ACC, "OUTCOME 03", "卡时 + Token 自动出账", "安全网关与独立账簿")}
         `);
       }
@@ -662,45 +662,138 @@
       }
     },
 
-    /* 7. 整体架构：纯粹四层等轴光学切面 + 明确方向箭头双轨流（去 2D 白椭圆贴纸，层名外置对齐） */
+    /* 7. 整体架构：传统横向四层平面精密架构图 + 左右双纵贯体系（极简高阶灰蓝双色收敛，凸显能力且防透方案） */
     "four-layer-iso": {
-      name: "控制面与零数据库直通数据面分离的精密四层等轴切面图",
+      name: "晓石 2.0 传统横向四层平面架构与双纵贯保障图",
       render() {
+        const layers = [
+          {
+            y: 54, h: 84, bar: C_SLATE, dark: false,
+            code: "L4 · 门户生态", name: "五端与开放生态", sub: "机构级 OEM 定制",
+            items: [
+              ["对外服务门户", "模型广场 · 套餐选购"],
+              ["研发工作台", "一站式训推协作"],
+              ["全局运营中心", "多集群资源治理"],
+              ["结算与 3D 孪生", "账务与机房可视"]
+            ]
+          },
+          {
+            y: 168, h: 88, bar: C_CYN, dark: true,
+            code: "L3 · 核心引擎", name: "三大引擎与商业化", sub: "晓石核心差异能力",
+            items: [
+              ["RuneBox 开发机", "SSH 直连 · 持久快照"],
+              ["魔哈 AI 社区", "四维资产 · 魔空间"],
+              ["AIRouter 网关", "套餐限速 · 充值券"],
+              ["独立结算中心", "卡时+Token 自动出账"]
+            ]
+          },
+          {
+            y: 286, h: 84, bar: C_CYN, dark: false,
+            code: "L2 · 池化加速", name: "资源池与推理加速", sub: "高利用率 · 低延迟",
+            items: [
+              ["多资源池治理", "独占 · 分片 · 潮汐"],
+              ["多卡协同调度", "齐步拉起 · 闲时回填"],
+              ["PD 分池加速", "双生态长文提速"],
+              ["百 GB 极速预热", "高速分发 · 秒级起服"]
+            ]
+          },
+          {
+            y: 400, h: 84, bar: C_PRI, dark: false,
+            code: "L1 · 异构底座", name: "多元智算基础设施", sub: "不绑芯片 · 统一纳管",
+            items: [
+              ["NVIDIA 全系 GPU 集群", "整卡与虚拟切分原生支持"],
+              ["华为昇腾与国产加速卡", "昇腾 · 海光 · 沐曦统一池化"],
+              ["高速互联与持久化存储", "无损互联 · 共享盘与快照存储"]
+            ]
+          }
+        ];
+
+        const renderDeck = (ly) => {
+          const x = 142;
+          const w = 614;
+          const n = ly.items.length;
+          const gap = 8;
+          const startX = x + 136;
+          const availW = w - 148;
+          const cardW = (availW - gap * (n - 1)) / n;
+          const cards = ly.items
+            .map(([t, s], idx) => {
+              const cx = startX + idx * (cardW + gap);
+              const cy = ly.y + 13;
+              const ch = ly.h - 26;
+              return `
+                <rect x="${cx.toFixed(1)}" y="${cy}" width="${cardW.toFixed(1)}" height="${ch}" rx="8" fill="#FFFFFF" fill-opacity="${
+                  ly.dark ? "0.10" : "1"
+                }" stroke="${ly.dark ? "#FFFFFF" : "#E2E8F0"}" stroke-opacity="${ly.dark ? "0.24" : "1"}" stroke-width="1"/>
+                <text x="${(cx + cardW / 2).toFixed(1)}" y="${cy + ch * 0.44}" text-anchor="middle" fill="${
+                  ly.dark ? "#FFFFFF" : C_INK
+                }" font-size="12.4" font-weight="700">${esc(t)}</text>
+                <text x="${(cx + cardW / 2).toFixed(1)}" y="${cy + ch * 0.78}" text-anchor="middle" fill="${
+                  ly.dark ? "#CBD5E1" : C_MUTED
+                }" font-size="10.2">${esc(s)}</text>`;
+            })
+            .join("");
+
+          return `
+            <g filter="url(#artFloat)">
+              <rect x="${x}" y="${ly.y}" width="${w}" height="${ly.h}" rx="12" fill="${
+                ly.dark ? "url(#glassCore)" : "#F8FAFC"
+              }" stroke="${ly.dark ? C_PRI : "#CBD5E1"}" stroke-opacity="${ly.dark ? "0.55" : "0.9"}" stroke-width="1.2"/>
+              ${
+                ly.dark
+                  ? `<rect x="${x + 5}" y="${ly.y + 5}" width="${w - 10}" height="${ly.h - 10}" rx="8" fill="none" stroke="${C_CYN}" stroke-opacity="0.26" stroke-width="1"/>`
+                  : `<rect x="${x}" y="${ly.y + 14}" width="3" height="${ly.h - 28}" rx="1.5" fill="${ly.bar}"/>`
+              }
+            </g>
+            <text x="${x + 16}" y="${ly.y + 24}" fill="${ly.dark ? C_CYN : ly.bar}" font-size="9.8" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.06em">${esc(ly.code)}</text>
+            <text x="${x + 16}" y="${ly.y + 47}" fill="${ly.dark ? "#FFFFFF" : C_INK}" font-size="13.4" font-weight="700">${esc(ly.name)}</text>
+            <text x="${x + 16}" y="${ly.y + 67}" fill="${ly.dark ? "#94A3B8" : C_MUTED}" font-size="10.2">${esc(ly.sub)}</text>
+            ${cards}
+          `;
+        };
+
+        const renderPillar = (x, accent, tag, title, bullets) => `
+          <g filter="url(#artFloat)">
+            <rect x="${x}" y="54" width="96" height="430" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-opacity="0.9" stroke-width="1.2"/>
+            <line x1="${x + 20}" y1="54" x2="${x + 76}" y2="54" stroke="${accent}" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <text x="${x + 48}" y="78" text-anchor="middle" fill="${accent}" font-size="9.2" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.06em">${esc(tag)}</text>
+          <text x="${x + 48}" y="102" text-anchor="middle" fill="${C_INK}" font-size="13.2" font-weight="700">${esc(title)}</text>
+          <line x1="${x + 16}" y1="116" x2="${x + 80}" y2="116" stroke="#E2E8F0" stroke-width="1"/>
+          ${bullets
+            .map(
+              ([bt, bs], i) => `
+              <rect x="${x + 10}" y="${132 + i * 86}" width="76" height="70" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+              <text x="${x + 48}" y="${162 + i * 86}" text-anchor="middle" fill="${C_INK}" font-size="11.6" font-weight="700">${esc(bt)}</text>
+              <text x="${x + 48}" y="${184 + i * 86}" text-anchor="middle" fill="${C_MUTED}" font-size="9.8">${esc(bs)}</text>`
+            )
+            .join("")}
+        `;
+
         return wrapArt(`
-          <ellipse cx="450" cy="504" rx="205" ry="28" fill="#0F172A" fill-opacity="0.04"/>
+          ${renderPillar(28, C_PRI, "SECURITY", "全域安全", [
+            ["多租户隔离", "三级配额边界"],
+            ["模型防拷", "国密防外泄"],
+            ["统一鉴权", "全链路审计"],
+            ["专有合规", "纯内网离线"]
+          ])}
+          ${renderPillar(774, C_CYN, "RELIABILITY", "全景运维", [
+            ["3D 孪生", "机房实时可视"],
+            ["健康巡检", "故障秒级隔离"],
+            ["断网自治", "集群本地闭环"],
+            ["高优保障", "SLA 稳态交付"]
+          ])}
 
-          <!-- L1：异构硅基与 RDMA 网络层 -->
-          ${isoSlab(450, 438, 198, 48, 12, "glassBlue", C_PRI, 6)}
-          <polygon points="450,418 508,438 450,458 392,438" fill="${C_PRI}" fill-opacity="0.18" stroke="${C_PRI}" stroke-width="1"/>
+          ${layers.map(renderDeck).join("")}
 
-          <!-- L2：受管集群自治与 P2P 预热层 -->
-          ${isoSlab(450, 332, 198, 48, 12, "glassEmerald", C_CYN, 6)}
-          <polygon points="450,312 508,332 450,352 392,332" fill="${C_CYN}" fill-opacity="0.18" stroke="${C_SEC}" stroke-width="1"/>
-
-          <!-- L3：中心治理微服务与高速网关层 -->
-          ${isoSlab(450, 226, 198, 48, 12, "glassCore", C_ACC, 5)}
-          <ellipse cx="450" cy="226" rx="58" ry="16" fill="none" stroke="${C_CYN}" stroke-width="1.2" stroke-dasharray="3 3"/>
-
-          <!-- L4：五端独立门户与标准 SDK 层 -->
-          ${isoSlab(450, 120, 198, 48, 12, "glassWhite", C_SLATE, 5)}
-          <ellipse cx="450" cy="120" rx="52" ry="15" fill="${C_PRI}" fill-opacity="0.08" stroke="${C_PRI}" stroke-width="1.1"/>
-
-          <!-- 左侧：带明确下行箭头标识的声明式控制流 -->
-          <path d="M 272 126 C 226 196, 226 364, 268 430" fill="none" stroke="${C_SLATE}" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrowSlate)"/>
-          <path d="M 284 132 C 240 200, 240 360, 280 424" fill="none" stroke="${C_PRI}" stroke-width="1.1" stroke-dasharray="3 4"/>
-
-          <!-- 右侧：带明确直通箭头的零数据库高速推理流 -->
-          <path d="M 628 126 C 674 196, 674 364, 632 430" fill="none" stroke="${C_CYN}" stroke-opacity="0.18" stroke-width="11" stroke-linecap="round"/>
-          <path d="M 628 126 C 674 196, 674 364, 632 430" fill="none" stroke="${C_CYN}" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowCyn)"/>
-
-          <!-- 左右对称建筑引注（清晰展示四层职责与左右双流差异，宽裕垂直间距） -->
-          ${leaderNote(298, 114, 214, "right", C_SLATE, "L4 · PORTALS & SDK", "五端门户与开放 SDK", "Portal · Console · BOSS · Billing · 3D", 110)}
-          ${leaderNote(236, 262, 200, "right", C_PRI, "CONTROL PLANE ↓", "跨集群断网自治控制流", "统一认证审计 · 集群内本地闭环", 232)}
-          ${leaderNote(298, 336, 214, "right", C_SEC, "L2 · CLUSTER AUTONOMY", "Volcano 调度与 P2P 预热", "多卡齐步准入 · 本地 NVMe 缓存", 358)}
-
-          ${leaderNote(602, 220, 686, "left", C_ACC, "L3 · CORE & GATEWAY", "中心治理与高速网关", "IAM / Moha / KMS / 独立账簿", 196)}
-          ${leaderNote(664, 292, 700, "left", C_CYN, "ZERO-DB DATA PATH ↓", "零数据库推理直通流", "内存快照鉴权 · 毫秒级无阻转发", 316)}
-          ${leaderNote(602, 442, 686, "left", C_PRI, "L1 · SILICON & RDMA", "英伟达 + 国产异构芯片池", "昇腾 / 海光 / 沐曦 · RoCEv2 网络", 442)}
+          <!-- 层间垂直双向协同通道（克制灰蓝） -->
+          ${[138, 256, 370]
+            .map(
+              (cy) => `
+              <line x1="449" y1="${cy + 3}" x2="449" y2="${cy + 25}" stroke="${C_SLATE}" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#arrowSlate)"/>
+              <line x1="569" y1="${cy + 27}" x2="569" y2="${cy + 5}" stroke="${C_PRI}" stroke-opacity="0.72" stroke-width="1.6" marker-end="url(#arrowPri)"/>`
+            )
+            .join("")}
         `);
       }
     },
@@ -726,7 +819,7 @@
             .join("")}
           ${[
             [104, "立项启动"],
-            [278, "2~4 周"],
+            [278, "最快 0.5 天"],
             [456, "第 6 个月"],
             [634, "第 12 个月"],
             [808, "第 24 个月"]
@@ -755,7 +848,7 @@
           <line x1="278" y1="352" x2="278" y2="440" stroke="${C_PRI}" stroke-width="1.2" stroke-dasharray="3 3"/>
           <circle cx="278" cy="352" r="6" fill="${C_CYN}" fill-opacity="0.22"/>
           <circle cx="278" cy="352" r="3.6" fill="#FFFFFF" stroke="${C_PRI}" stroke-width="2"/>
-          <text x="290" y="374" fill="${C_INK}" font-size="13" font-weight="700">2~4 周全栈私有化投产就绪</text>
+          <text x="290" y="374" fill="${C_INK}" font-size="13" font-weight="700">最快 0.5 天全栈私有化交付就绪</text>
           <text x="290" y="392" fill="${C_MUTED}" font-size="11.2">离线包开箱即用：调度 + 资产仓 + 网关 + 账簿</text>
           <text x="800" y="350" text-anchor="end" fill="${C_PRI}" font-size="13.2" font-weight="700">晓石 2.0 四位一体底座</text>
 
@@ -768,72 +861,123 @@
       }
     },
 
-    /* 9. 异构算力池化：精密 BGA 晶圆封装体与刻度化潮汐水位仪 */
+    /* 9. 异构算力池化：异构晶圆 → 多算力资源池管理 ⇄ 协同调度棱镜 → 工作空间配额水位（纯平面无框风格） */
     "silicon-tidal-pool": {
-      name: "精密 BGA 异构晶圆汇聚与三级潮汐配额光谱仪",
+      name: "多元异构芯片、多算力资源池管理与调度双向协同图",
       render() {
+        const pools = [
+          { y: 112, clr: C_PRI, name: "整卡独占训推池", sub: "大参数训练 · 物理拓扑亲和", pct: "78% 在用", w: 138 },
+          { y: 222, clr: C_CYN, name: "vGPU / vNPU 分片池", sub: "1/2 ~ 1/8 算力显存硬隔离", pct: "64 份就绪", w: 108 },
+          { y: 332, clr: C_ACC, name: "跨池潮汐共享池", sub: "波谷空闲回填 · 高优秒级抢占", pct: "弹性借用", w: 124 }
+        ];
+
         return wrapArt(`
-          ${precisionWaferDie(118, 106, 64, C_PRI, "NVIDIA GPU", "整卡 / vGPU 切分")}
-          ${precisionWaferDie(118, 272, 64, C_CYN, "华为昇腾 NPU", "910 / 310 原生 vNPU")}
-          ${precisionWaferDie(118, 438, 64, C_ACC, "海光 / 沐曦国产芯", "标准插件统一纳管")}
+          <!-- 顶部三段建筑基准标尺 -->
+          <line x1="32" y1="54" x2="866" y2="54" stroke="${C_LINE}" stroke-width="1"/>
+          <text x="32" y="42" text-anchor="start" fill="${C_PRI}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">01 · HETEROGENEOUS SILICON</text>
+          <text x="348" y="42" text-anchor="middle" fill="${C_CYN}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">02 · MULTI-POOL &amp; SCHEDULER SYNERGY</text>
+          <text x="720" y="42" text-anchor="middle" fill="${C_ACC}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">03 · WORKSPACE QUOTA &amp; FLAVOR</text>
 
-          <path d="M 168 106 C 262 106, 282 244, 358 256" fill="none" stroke="${C_PRI}" stroke-width="2.2" marker-end="url(#arrowPri)"/>
-          <path d="M 168 272 L 356 272" fill="none" stroke="${C_CYN}" stroke-width="2.2" marker-end="url(#arrowCyn)"/>
-          <path d="M 168 438 C 262 438, 282 300, 358 288" fill="none" stroke="${C_ACC}" stroke-width="2.2" marker-end="url(#arrowAcc)"/>
-          <circle cx="366" cy="272" r="6.5" fill="url(#glassCore)"/>
+          <!-- 区块 1：异构芯片晶圆封装 -->
+          ${precisionWaferDie(86, 132, 48, C_PRI, "NVIDIA GPU", "整卡 / vGPU")}
+          ${precisionWaferDie(86, 260, 48, C_CYN, "华为昇腾 NPU", "910 / 310 vNPU")}
+          ${precisionWaferDie(86, 388, 48, C_ACC, "海光 / 沐曦", "标准插件纳管")}
 
-          <text x="388" y="104" fill="${C_INK}" font-size="16" font-weight="700">工作空间配额“保底独占 + 空闲潮汐借用”精密水位</text>
-          <text x="388" y="126" fill="${C_MUTED}" font-size="12">集群 → 租户 → 工作空间三级硬隔离准入，实时感知碎片余量</text>
+          <path d="M 122 132 C 152 132, 160 144, 184 144" fill="none" stroke="${C_PRI}" stroke-width="1.8" marker-end="url(#arrowPri)"/>
+          <path d="M 122 260 L 184 256" fill="none" stroke="${C_CYN}" stroke-width="1.8" marker-end="url(#arrowCyn)"/>
+          <path d="M 122 388 C 152 388, 160 366, 184 366" fill="none" stroke="${C_ACC}" stroke-width="1.8" marker-end="url(#arrowAcc)"/>
 
-          <line x1="388" y1="162" x2="854" y2="162" stroke="${C_LINE}" stroke-width="1.1"/>
+          <!-- 区块 2：无框建筑细线多算力资源池管理 -->
+          ${pools
+            .map(
+              (p) => `
+              <g transform="translate(192, ${p.y})">
+                <line x1="0" y1="0" x2="184" y2="0" stroke="${p.clr}" stroke-width="2.2"/>
+                <text x="0" y="22" fill="${C_INK}" font-size="13" font-weight="700">${esc(p.name)}</text>
+                <text x="0" y="41" fill="${C_MUTED}" font-size="10.4">${esc(p.sub)}</text>
+                <rect x="0" y="51" width="184" height="6" rx="3" fill="#F1F5F9"/>
+                <rect x="0" y="51" width="${p.w}" height="6" rx="3" fill="${p.clr}" fill-opacity="0.82"/>
+                <text x="184" y="21" text-anchor="end" fill="${p.clr}" font-size="10.2" font-weight="600">${esc(p.pct)}</text>
+              </g>`
+            )
+            .join("")}
+
+          <!-- 资源池 ⇄ 协同调度中枢 双向闭环光路 -->
+          <path d="M 384 146 C 414 146, 422 204, 442 224" fill="none" stroke="${C_PRI}" stroke-width="1.6" marker-end="url(#arrowPri)"/>
+          <path d="M 384 254 L 424 254" fill="none" stroke="${C_CYN}" stroke-width="1.8" marker-end="url(#arrowCyn)"/>
+          <path d="M 384 364 C 414 364, 422 304, 442 284" fill="none" stroke="${C_ACC}" stroke-width="1.6" marker-end="url(#arrowAcc)"/>
+
+          <!-- 上下双向反馈弧线 -->
+          <path d="M 284 102 C 338 72, 434 78, 480 184" fill="none" stroke="${C_CYN}" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowCyn)"/>
+          <text x="398" y="96" text-anchor="middle" fill="${C_SEC}" font-size="10.2" font-weight="600">余量与碎片实时上报</text>
+
+          <path d="M 480 326 C 434 434, 338 442, 284 406" fill="none" stroke="${C_PRI}" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrowPri)"/>
+          <text x="396" y="440" text-anchor="middle" fill="${C_PRI}" font-size="10.2" font-weight="600">按需选池 · 跨池借卡 · 高优回收</text>
+
+          <!-- 中央平面几何协同调度六角晶核 -->
+          <g filter="url(#artFloat)">
+            <polygon points="482,190 532,218 532,290 482,318 432,290 432,218" fill="#FFFFFF" stroke="${C_PRI}" stroke-width="1.4"/>
+            <polygon points="482,200 524,224 524,284 482,308 440,284 440,224" fill="url(#glassCore)"/>
+            <polygon points="482,210 515,229 515,279 482,298 449,279 449,229" fill="none" stroke="${C_CYN}" stroke-opacity="0.45" stroke-width="1"/>
+            <text x="482" y="250" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">协同调度</text>
+            <text x="482" y="268" text-anchor="middle" fill="${C_CYN}" font-size="9.8" font-weight="600">多池联动</text>
+            <text x="482" y="284" text-anchor="middle" fill="#CBD5E1" font-size="8.8">准入 / 借用 / 抢占</text>
+          </g>
+
+          <line x1="534" y1="254" x2="562" y2="254" stroke="${C_PRI}" stroke-width="2" marker-end="url(#arrowPri)"/>
+
+          <!-- 区块 3：工作空间配额水位与 Flavor 余量探测 -->
+          <text x="572" y="84" fill="${C_INK}" font-size="14.2" font-weight="700">保底独占 + 空闲潮汐借用精密水位</text>
+          <text x="572" y="104" fill="${C_MUTED}" font-size="10.8">集群 → 租户 → 工作空间三级硬隔离准入</text>
+
+          <line x1="572" y1="136" x2="866" y2="136" stroke="${C_LINE}" stroke-width="1"/>
           ${[0, 25, 50, 75, 100]
             .map((pct) => {
-              const x = (388 + (pct / 100) * 466).toFixed(1);
-              return `<line x1="${x}" y1="156" x2="${x}" y2="166" stroke="${C_MUTED}" stroke-width="1.1"/>
-                      <text x="${x}" y="150" text-anchor="middle" fill="${C_MUTED}" font-size="10" font-family="JetBrains Mono, monospace">${pct}%</text>`;
+              const x = (572 + (pct / 100) * 294).toFixed(1);
+              return `<line x1="${x}" y1="131" x2="${x}" y2="140" stroke="${C_MUTED}" stroke-width="1"/>
+                      <text x="${x}" y="125" text-anchor="middle" fill="${C_MUTED}" font-size="9.5" font-family="JetBrains Mono, monospace">${pct}%</text>`;
             })
             .join("")}
 
-          <text x="388" y="198" fill="${C_INK}" font-size="13.5" font-weight="700">高优生产推理空间（SLA 强保障）</text>
-          <text x="854" y="198" text-anchor="end" fill="${C_PRI}" font-size="12.2" font-weight="700">Guaranteed 65% + 峰值弹性 20%</text>
           <defs>
-            <clipPath id="tidalTrack1"><rect x="388" y="210" width="466" height="22" rx="11"/></clipPath>
-            <clipPath id="tidalTrack2"><rect x="388" y="296" width="466" height="22" rx="11"/></clipPath>
+            <clipPath id="tidalTrack1"><rect x="572" y="180" width="294" height="20" rx="10"/></clipPath>
+            <clipPath id="tidalTrack2"><rect x="572" y="260" width="294" height="20" rx="10"/></clipPath>
           </defs>
-          <rect x="388" y="210" width="466" height="22" rx="11" fill="#F1F5F9"/>
+
+          <text x="572" y="170" fill="${C_INK}" font-size="12" font-weight="700">高优生产推理空间（SLA 保障）</text>
+          <text x="866" y="170" text-anchor="end" fill="${C_PRI}" font-size="10.6" font-weight="700">保底 65% + 弹性 20%</text>
+          <rect x="572" y="180" width="294" height="20" rx="10" fill="#F1F5F9"/>
           <g clip-path="url(#tidalTrack1)">
-            <rect x="388" y="210" width="303" height="22" fill="url(#glassCore)"/>
-            <rect x="691" y="210" width="93" height="22" fill="${C_CYN}" fill-opacity="0.85"/>
+            <rect x="572" y="180" width="191" height="20" fill="url(#glassCore)"/>
+            <rect x="763" y="180" width="59" height="20" fill="${C_CYN}" fill-opacity="0.88"/>
           </g>
-          <line x1="691" y1="204" x2="691" y2="238" stroke="${C_INK}" stroke-width="1.4" stroke-dasharray="2 2"/>
+          <line x1="763" y1="175" x2="763" y2="205" stroke="${C_INK}" stroke-width="1.3" stroke-dasharray="2 2"/>
 
-          <text x="388" y="284" fill="${C_INK}" font-size="13.5" font-weight="700">算法微调与批推理空间（波谷潮汐回填）</text>
-          <text x="854" y="284" text-anchor="end" fill="${C_SEC}" font-size="12.2" font-weight="700">基础保底 30% + 闲时跨池借用 55%</text>
-          <rect x="388" y="296" width="466" height="22" rx="11" fill="#F1F5F9"/>
+          <text x="572" y="250" fill="${C_INK}" font-size="12" font-weight="700">微调与批推理空间（波谷回填）</text>
+          <text x="866" y="250" text-anchor="end" fill="${C_SEC}" font-size="10.6" font-weight="700">保底 30% + 借用 55%</text>
+          <rect x="572" y="260" width="294" height="20" rx="10" fill="#F1F5F9"/>
           <g clip-path="url(#tidalTrack2)">
-            <rect x="388" y="296" width="140" height="22" fill="${C_ACC}"/>
-            <rect x="528" y="296" width="256" height="22" fill="url(#ribbonMain)" fill-opacity="0.84"/>
+            <rect x="572" y="260" width="88" height="20" fill="${C_ACC}"/>
+            <rect x="660" y="260" width="162" height="20" fill="url(#ribbonMain)" fill-opacity="0.86"/>
           </g>
-          <line x1="528" y1="290" x2="528" y2="324" stroke="${C_INK}" stroke-width="1.4" stroke-dasharray="2 2"/>
+          <line x1="660" y1="255" x2="660" y2="285" stroke="${C_INK}" stroke-width="1.3" stroke-dasharray="2 2"/>
 
-          <line x1="388" y1="358" x2="854" y2="358" stroke="#E2E8F0" stroke-width="1"/>
-          <text x="388" y="386" fill="${C_INK}" font-size="14" font-weight="700">Flavor 规格可调度余量实时探测与实例级卡时归因</text>
-          <g transform="translate(388, 404)">
-            ${[
-              ["8×Ascend 910B", "可调度 · 12 组就绪", C_CYN],
-              ["4×NVIDIA H800", "可调度 · 6 组就绪", C_PRI],
-              ["1/4 vNPU 教学分片", "可调度 · 64 份余量", C_ACC]
-            ]
-              .map(
-                ([spec, status, clr], idx) => `
-                <g transform="translate(${idx * 158}, 0)">
-                  <line x1="0" y1="0" x2="144" y2="0" stroke="${clr}" stroke-width="2"/>
-                  <text x="0" y="20" fill="${C_INK}" font-size="12.5" font-weight="700">${esc(spec)}</text>
-                  <text x="0" y="37" fill="${C_SLATE}" font-size="11" font-weight="600">● ${esc(status)}</text>
-                </g>`
-              )
-              .join("")}
-          </g>
+          <line x1="572" y1="312" x2="866" y2="312" stroke="#E2E8F0" stroke-width="1"/>
+          <text x="572" y="336" fill="${C_INK}" font-size="12.6" font-weight="700">Flavor 规格可调度余量实时探测</text>
+          ${[
+            ["8×Ascend 910B 整卡池", "12 组就绪", C_CYN],
+            ["4×NVIDIA H800 整卡池", "6 组就绪", C_PRI],
+            ["1/4 vNPU / vGPU 分片池", "64 份余量", C_ACC]
+          ]
+            .map(
+              ([spec, st, clr], idx) => `
+              <g transform="translate(572, ${352 + idx * 34})">
+                <line x1="0" y1="0" x2="0" y2="22" stroke="${clr}" stroke-width="2.6"/>
+                <text x="10" y="15" fill="${C_INK}" font-size="11.6" font-weight="600">${esc(spec)}</text>
+                <text x="294" y="15" text-anchor="end" fill="${clr}" font-size="11" font-weight="700">● ${esc(st)}</text>
+              </g>`
+            )
+            .join("")}
         `);
       }
     },
@@ -891,66 +1035,83 @@
       }
     },
 
-    /* 11. 原生 PD 分离推理：分光棱镜与无框并行张量/流式双光轨（去圆表盘、去圆角大框） */
+    /* 11. 原生 PD 分离推理：NVIDIA GPU 与华为昇腾 NPU 双生态对称支撑的分光双轨光路图 */
     "pd-optical-split": {
-      name: "Prefill 脉动张量阵列与 Decode 流式生成无框双轨光路图",
+      name: "NVIDIA GPU 与华为昇腾双生态原生 PD 分池解耦光路图",
       render() {
         const tensorCells = [];
         for (let r = 0; r < 2; r += 1) {
-          for (let c = 0; c < 8; c += 1) {
+          const rowClr = r === 0 ? C_PRI : C_CYN;
+          for (let c = 0; c < 7; c += 1) {
             tensorCells.push(
-              `<rect x="${384 + c * 52}" y="${126 + r * 30}" width="40" height="20" rx="4" fill="#FFFFFF" stroke="${C_PRI}" stroke-width="1.2"/>`,
-              `<rect x="${390 + c * 52}" y="${133 + r * 30}" width="${16 + ((c + r) % 3) * 5}" height="6" rx="3" fill="${C_PRI}"/>`
+              `<rect x="${452 + c * 52}" y="${152 + r * 30}" width="42" height="20" rx="4" fill="#FFFFFF" stroke="${rowClr}" stroke-width="1.2"/>`,
+              `<rect x="${458 + c * 52}" y="${159 + r * 30}" width="${16 + ((c + r) % 3) * 5}" height="6" rx="3" fill="${rowClr}"/>`
             );
           }
         }
 
         return wrapArt(`
-          <line x1="48" y1="268" x2="100" y2="268" stroke="${C_INK}" stroke-width="2.2" marker-end="url(#arrowSlate)"/>
-          <text x="48" y="250" fill="${C_MUTED}" font-size="11" font-weight="600">请求流入</text>
+          <!-- 顶部双生态同构原生支撑轨 -->
+          <text x="48" y="34" fill="${C_PRI}" font-size="10.2" font-weight="600" letter-spacing="0.1em">DUAL-ECOSYSTEM NATIVE · 异构双生态同等原生支持</text>
+          <line x1="48" y1="46" x2="432" y2="46" stroke="${C_PRI}" stroke-width="2.4"/>
+          <text x="48" y="66" fill="${C_INK}" font-size="13.2" font-weight="700">NVIDIA GPU 全系集群</text>
+          <text x="432" y="66" text-anchor="end" fill="${C_PRI}" font-size="10.8" font-weight="600">vLLM · SGLang · TensorRT-LLM</text>
+
+          <line x1="458" y1="46" x2="842" y2="46" stroke="${C_CYN}" stroke-width="2.4"/>
+          <text x="458" y="66" fill="${C_INK}" font-size="13.2" font-weight="700">华为昇腾 NPU 全系集群</text>
+          <text x="842" y="66" text-anchor="end" fill="${C_SEC}" font-size="10.8" font-weight="600">MindIE · vLLM-Ascend</text>
+
+          <!-- 请求流入与智能请求分流节点 -->
+          <line x1="48" y1="292" x2="100" y2="292" stroke="${C_INK}" stroke-width="2.2" marker-end="url(#arrowSlate)"/>
+          <text x="48" y="274" fill="${C_MUTED}" font-size="11" font-weight="600">请求流入</text>
           <g filter="url(#artFloat)">
-            <polygon points="168,200 232,268 168,336 104,268" fill="url(#glassCore)"/>
-            <polygon points="168,214 218,268 168,322 118,268" fill="none" stroke="${C_CYN}" stroke-opacity="0.5" stroke-width="1"/>
-            <text x="168" y="264" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">前缀亲和分光</text>
-            <text x="168" y="282" text-anchor="middle" fill="${C_CYN}" font-size="10" font-family="JetBrains Mono, monospace">Prefix Router</text>
+            <polygon points="168,224 232,292 168,360 104,292" fill="url(#glassCore)"/>
+            <polygon points="168,238 218,292 168,346 118,292" fill="none" stroke="${C_CYN}" stroke-opacity="0.5" stroke-width="1"/>
+            <text x="168" y="288" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">智能请求分流</text>
+            <text x="168" y="306" text-anchor="middle" fill="${C_CYN}" font-size="10" font-weight="600">缓存优先复用</text>
           </g>
 
-          <path d="M 212 242 C 272 204, 304 138, 368 138" fill="none" stroke="${C_PRI}" stroke-width="2.6" marker-end="url(#arrowPri)"/>
-          <text x="288" y="164" text-anchor="end" fill="${C_PRI}" font-size="11.4" font-weight="700">长文档输入块</text>
-          <path d="M 212 294 C 272 332, 304 406, 368 406" fill="none" stroke="${C_ACC}" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arrowAcc)"/>
+          <path d="M 212 266 C 272 228, 304 164, 368 164" fill="none" stroke="${C_PRI}" stroke-width="2.6" marker-end="url(#arrowPri)"/>
+          <text x="290" y="190" text-anchor="end" fill="${C_PRI}" font-size="11.4" font-weight="700">长文档输入块</text>
+          <path d="M 212 318 C 272 356, 304 430, 368 430" fill="none" stroke="${C_ACC}" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arrowAcc)"/>
 
-          <line x1="384" y1="68" x2="824" y2="68" stroke="${C_PRI}" stroke-width="2.2"/>
-          <text x="384" y="94" fill="${C_INK}" font-size="15.8" font-weight="700">Prefill 预填充池（长文档并行阅读 · 计算密集）</text>
-          <text x="824" y="93" text-anchor="end" fill="${C_PRI}" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="600">COMPUTE POOL</text>
-          <text x="384" y="114" fill="${C_MUTED}" font-size="11.6">16~32 卡张量并行高吞吐消化海量上下文，独立扩缩不阻塞生成</text>
+          <!-- 上轨：Prefill 预填充池（NVIDIA + 昇腾双行并行张量） -->
+          <line x1="384" y1="96" x2="842" y2="96" stroke="${C_PRI}" stroke-width="2.2"/>
+          <text x="384" y="120" fill="${C_INK}" font-size="15.2" font-weight="700">Prefill 预填充池（长文档并行阅读 · 计算密集）</text>
+          <text x="842" y="119" text-anchor="end" fill="${C_PRI}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">GPU / NPU POOL</text>
+          <text x="384" y="139" fill="${C_MUTED}" font-size="11.4">英伟达与昇腾各自按需弹性组池，高吞吐消化海量上下文不阻塞生成</text>
+          <text x="384" y="166" fill="${C_PRI}" font-size="10.4" font-weight="700">NVIDIA</text>
+          <text x="384" y="196" fill="${C_SEC}" font-size="10.4" font-weight="700">昇腾 NPU</text>
           ${tensorCells.join("")}
 
-          <rect x="546" y="202" width="64" height="122" fill="url(#beamVert)" fill-opacity="0.48"/>
+          <!-- 中间高速 KV-Cache 传输桥 -->
+          <rect x="520" y="224" width="64" height="114" fill="url(#beamVert)" fill-opacity="0.48"/>
           ${[-20, -12, -4, 4, 12, 20]
             .map(
               (dx, idx) => `
-              <line x1="${578 + dx}" y1="204" x2="${578 + dx}" y2="320" stroke="${
+              <line x1="${552 + dx}" y1="226" x2="${552 + dx}" y2="334" stroke="${
                 idx % 2 === 0 ? C_CYN : C_PRI
               }" stroke-width="1.5" stroke-dasharray="${idx % 2 === 0 ? "none" : "4 3"}" ${
                 idx === 2 ? 'marker-end="url(#arrowCyn)"' : ""
               }/>`
             )
             .join("")}
-          <text x="628" y="258" fill="${C_PRI}" font-size="13.5" font-weight="700">RDMA 高速 KV-Cache 直传 ↓</text>
-          <text x="628" y="278" fill="${C_MUTED}" font-size="11.4">微秒级跨池传输注意力缓存 · 零重复计算</text>
+          <text x="600" y="274" fill="${C_PRI}" font-size="13.2" font-weight="700">RDMA / HCCS 高速 KV-Cache 直传 ↓</text>
+          <text x="600" y="294" fill="${C_MUTED}" font-size="11.2">NVLink / IB 与昇腾高速互联统一适配 · 零重复计算</text>
 
-          <line x1="384" y1="342" x2="824" y2="342" stroke="${C_ACC}" stroke-width="2.2"/>
-          <text x="384" y="368" fill="${C_INK}" font-size="15.8" font-weight="700">Decode 解码池（逐字流式输出 · 显存带宽密集）</text>
-          <text x="824" y="367" text-anchor="end" fill="${C_ACC}" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="600">BANDWIDTH POOL</text>
-          <text x="384" y="388" fill="${C_MUTED}" font-size="11.6">稳态连续批处理流式吐字，支持 LoRA 适配器动态热挂载</text>
+          <!-- 下轨：Decode 解码池 -->
+          <line x1="384" y1="358" x2="842" y2="358" stroke="${C_ACC}" stroke-width="2.2"/>
+          <text x="384" y="382" fill="${C_INK}" font-size="15.2" font-weight="700">Decode 解码池（逐字流式输出 · 显存带宽密集）</text>
+          <text x="842" y="381" text-anchor="end" fill="${C_ACC}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">STREAMING POOL</text>
+          <text x="384" y="401" fill="${C_MUTED}" font-size="11.4">英伟达与昇腾同享稳态连续批处理流式吐字，支持 LoRA 动态热挂载</text>
 
-          <line x1="388" y1="436" x2="814" y2="436" stroke="#E2E8F0" stroke-width="1.2" marker-end="url(#arrowAcc)"/>
-          <path d="M 388 436 Q 418 408 448 436 T 508 436 T 568 436 T 628 436 T 688 436 T 748 436" fill="none" stroke="url(#ribbonViolet)" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="388" y1="450" x2="834" y2="450" stroke="#E2E8F0" stroke-width="1.2" marker-end="url(#arrowAcc)"/>
+          <path d="M 388 450 Q 418 422 448 450 T 508 450 T 568 450 T 628 450 T 688 450 T 748 450" fill="none" stroke="url(#ribbonViolet)" stroke-width="2.6" stroke-linecap="round"/>
           ${[418, 478, 538, 598, 658, 718]
             .map(
               (tx, ti) => `
-              <circle cx="${tx}" cy="${ti % 2 === 0 ? 422 : 450}" r="3.8" fill="#FFFFFF" stroke="${C_ACC}" stroke-width="2"/>
-              <text x="${tx}" y="${ti % 2 === 0 ? 462 : 472}" text-anchor="middle" fill="${C_ACC}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="600">t${
+              <circle cx="${tx}" cy="${ti % 2 === 0 ? 436 : 464}" r="3.8" fill="#FFFFFF" stroke="${C_ACC}" stroke-width="2"/>
+              <text x="${tx}" y="${ti % 2 === 0 ? 476 : 486}" text-anchor="middle" fill="${C_ACC}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="600">t${
                 ti + 1
               }</text>`
             )
@@ -959,9 +1120,9 @@
       }
     },
 
-    /* 12. 节点级 P2P 数据预热：六边形星群并发互传 + 左右建筑引注（对齐全站 830+ 光学视口宽度） */
+    /* 12. 节点级 P2P 数据预热：六边形星群并发互传 + 左右建筑引注（全局公约：隐藏底层分发技术栈名） */
     "p2p-constellation": {
-      name: "Dragonfly 六边形星群分片互传与完整性校验本地直挂图",
+      name: "节点级 P2P 六边形星群分片互传与完整性校验本地直挂图",
       render() {
         const pts = [
           [450, 146, "Node 01"],
@@ -977,7 +1138,7 @@
         ];
 
         return wrapArt(`
-          <text x="450" y="38" text-anchor="middle" fill="${C_INK}" font-size="15" font-weight="700">魔哈源端百 GB 模型权重（国密 SM4 / AES-256 密文分片）</text>
+          <text x="450" y="38" text-anchor="middle" fill="${C_INK}" font-size="15" font-weight="700">魔哈源端百 GB 模型权重（全链路密文分片）</text>
           <line x1="450" y1="54" x2="450" y2="104" stroke="${C_PRI}" stroke-width="2.2" marker-end="url(#arrowPri)"/>
 
           <circle cx="450" cy="264" r="142" fill="none" stroke="${C_LINE}" stroke-width="1" stroke-dasharray="3 5"/>
@@ -1008,8 +1169,8 @@
 
           <g filter="url(#artFloat)">
             <circle cx="450" cy="264" r="44" fill="url(#glassCore)"/>
-            <text x="450" y="261" text-anchor="middle" fill="#FFFFFF" font-size="12.8" font-weight="700">Dragonfly</text>
-            <text x="450" y="278" text-anchor="middle" fill="${C_CYN}" font-size="10" font-weight="600">P2P 预热核</text>
+            <text x="450" y="261" text-anchor="middle" fill="#FFFFFF" font-size="12.8" font-weight="700">P2P 星群</text>
+            <text x="450" y="278" text-anchor="middle" fill="${C_CYN}" font-size="10" font-weight="600">并发预热核</text>
           </g>
 
           ${leaderNote(294, 206, 234, "right", C_PRI, "SINGLE SEED READ", "源端仅 1 次读取", "消除对象存储并发拥塞")}
@@ -1031,7 +1192,7 @@
           <line x1="28" y1="38" x2="862" y2="38" stroke="${C_LINE}" stroke-width="1"/>
           <text x="108" y="24" text-anchor="middle" fill="${C_MUTED}" font-size="10.8" font-family="JetBrains Mono, monospace" font-weight="600">01 · CALLERS</text>
           <text x="366" y="24" text-anchor="middle" fill="${C_PRI}" font-size="10.8" font-family="JetBrains Mono, monospace" font-weight="600">02 · DUAL SECURITY LENSES</text>
-          <text x="576" y="24" text-anchor="middle" fill="${C_ACC}" font-size="10.8" font-family="JetBrains Mono, monospace" font-weight="600">03 · ZERO-DB PRISM</text>
+          <text x="576" y="24" text-anchor="middle" fill="${C_ACC}" font-size="10.8" font-family="JetBrains Mono, monospace" font-weight="600">03 · SMART ROUTING HUB</text>
           <text x="786" y="24" text-anchor="middle" fill="${C_CYN}" font-size="10.8" font-family="JetBrains Mono, monospace" font-weight="600">04 · MODEL POOLS</text>
 
           <line x1="184" y1="268" x2="708" y2="268" stroke="${C_LINE}" stroke-width="1" stroke-dasharray="3 4"/>
@@ -1080,9 +1241,9 @@
           <g filter="url(#artFloat)">
             <polygon points="576,184 656,268 576,352 496,268" fill="url(#glassCore)"/>
             <polygon points="576,198 642,268 576,338 510,268" fill="none" stroke="${C_CYN}" stroke-opacity="0.48" stroke-width="1.1"/>
-            <text x="576" y="258" text-anchor="middle" fill="#FFFFFF" font-size="15.5" font-weight="700">零数据库分光核</text>
-            <text x="576" y="278" text-anchor="middle" fill="${C_CYN}" font-size="11.2" font-weight="600">毫秒级自动 Failover</text>
-            <text x="576" y="296" text-anchor="middle" fill="#CBD5E1" font-size="9.8">TTFT P95 · 工具调用观测</text>
+            <text x="576" y="258" text-anchor="middle" fill="#FFFFFF" font-size="15.2" font-weight="700">智能路由</text>
+            <text x="576" y="278" text-anchor="middle" fill="${C_CYN}" font-size="11.2" font-weight="600">毫秒级无感故障切换</text>
+            <text x="576" y="296" text-anchor="middle" fill="#CBD5E1" font-size="9.8">高吞吐转发 · 实时健康探测</text>
           </g>
           <text x="576" y="382" text-anchor="middle" fill="${C_PRI}" font-size="12.5" font-weight="700">● 生产网关健康度 &gt; 97%</text>
 
@@ -1256,14 +1417,14 @@
       }
     },
 
-    /* 17. 魔哈私域资产仓：DAG 血缘图谱与双六角国密信封门锁（去黄色圆表盘同质化） */
+    /* 17. 魔哈私域资产仓：DAG 血缘图谱与全链路密文防拷门锁（不写具体加密算法与实现细节） */
     "moha-vault-lineage": {
-      name: "魔哈私域资产血缘谱系与国密 SM4“可用不可拷”信封加密光路图",
+      name: "魔哈私域资产血缘谱系与“可用不可拷”全链路密文保护图",
       render() {
         return wrapArt(`
           <line x1="36" y1="40" x2="864" y2="40" stroke="${C_LINE}" stroke-width="1"/>
           <text x="172" y="26" text-anchor="middle" fill="${C_PRI}" font-size="10.8" font-family="JetBrains Mono, monospace" font-weight="600">01 · ASSET LINEAGE DAG</text>
-          <text x="518" y="26" text-anchor="middle" fill="${C_ACC}" font-size="10.8" font-family="JetBrains Mono, monospace" font-weight="600">02 · KMS SM4 CRYPTO GATE</text>
+          <text x="518" y="26" text-anchor="middle" fill="${C_ACC}" font-size="10.8" font-family="JetBrains Mono, monospace" font-weight="600">02 · MODEL PROTECTION GATE</text>
           <text x="772" y="26" text-anchor="middle" fill="${C_CYN}" font-size="10.8" font-family="JetBrains Mono, monospace" font-weight="600">03 · IN-MEMORY UNLOCK</text>
 
           <line x1="68" y1="126" x2="68" y2="412" stroke="${C_PRI}" stroke-width="2" stroke-dasharray="4 4"/>
@@ -1295,8 +1456,8 @@
             <polygon points="518,168 604,218 604,318 518,368 432,318 432,218" fill="#FFFFFF" stroke="${C_PRI}" stroke-width="1.6"/>
             <polygon points="518,182 590,225 590,311 518,354 446,311 446,225" fill="url(#glassCore)"/>
             <polygon points="518,198 574,232 574,304 518,338 462,304 462,232" fill="none" stroke="${C_CYN}" stroke-opacity="0.45" stroke-width="1"/>
-            <text x="518" y="250" text-anchor="middle" fill="${C_CYN}" font-size="9.8" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.08em">KMS ENVELOPE</text>
-            <text x="518" y="272" text-anchor="middle" fill="#FFFFFF" font-size="15.8" font-weight="700">国密 SM4 / AES</text>
+            <text x="518" y="250" text-anchor="middle" fill="${C_CYN}" font-size="9.8" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.08em">MODEL GUARD</text>
+            <text x="518" y="272" text-anchor="middle" fill="#FFFFFF" font-size="15.8" font-weight="700">全链路密文防拷</text>
             <text x="518" y="292" text-anchor="middle" fill="#CBD5E1" font-size="11">落盘与分发全程密文</text>
           </g>
 
@@ -1465,6 +1626,349 @@
             .join("")}
         `);
       }
+    },
+
+    /* 21. RuneBox 云原生开发机：SSH 直连、VM 级隔离舱、全盘持久化底座与环境快照时间轴（纯平面无框风格） */
+    "runebox-workspace": {
+      name: "RuneBox SSH 直连、虚拟机级体验、数据持久化与环境快照架构图",
+      render() {
+        const clients = [
+          ["VSCode / Cursor", "Remote-SSH 原生插件直连", C_PRI],
+          ["JetBrains / PyCharm", "远程解释器与断点联调", C_ACC],
+          ["本地终端 / WebShell", "零配置密钥免密登录", C_CYN]
+        ];
+        const caps = [
+          ["独立系统环境与 Root 权限", "自由 apt / pip / conda 装包 · 租户隔离"],
+          ["虚拟机级常驻守护体验", "后台服务与多任务长跑不随会话断开"],
+          ["算力规格按需热切换", "CPU 写码调试 ⇄ GPU/NPU 训推无缝升配"]
+        ];
+        const snaps = [
+          ["v1.0 基础框架基线", "CUDA / CANN 驱动预装", C_PRI],
+          ["v1.2 依赖固化快照", "调试完成一键冻结状态", C_CYN],
+          ["v2.0 团队共享复刻", "新人秒级克隆一致环境", C_ACC]
+        ];
+
+        return wrapArt(`
+          <!-- 顶部三段建筑基准标尺 -->
+          <line x1="34" y1="54" x2="866" y2="54" stroke="${C_LINE}" stroke-width="1"/>
+          <text x="114" y="42" text-anchor="middle" fill="${C_PRI}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">01 · NATIVE SSH ACCESS</text>
+          <text x="425" y="42" text-anchor="middle" fill="${C_ACC}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">02 · RUNEBOX WORKSPACE &amp; PERSISTENCE</text>
+          <text x="760" y="42" text-anchor="middle" fill="${C_CYN}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">03 · ENV SNAPSHOTS</text>
+
+          <!-- 左侧：本地 IDE 与终端 SSH 直连入口 -->
+          <text x="34" y="84" fill="${C_INK}" font-size="14.6" font-weight="700">主流 IDE 与终端直连</text>
+          ${clients
+            .map(
+              ([name, sub, clr], idx) => `
+              <g transform="translate(34, ${110 + idx * 80})">
+                <line x1="0" y1="0" x2="156" y2="0" stroke="${clr}" stroke-width="2.2"/>
+                <text x="0" y="23" fill="${C_INK}" font-size="13.2" font-weight="700">${esc(name)}</text>
+                <text x="0" y="42" fill="${C_MUTED}" font-size="10.8">${esc(sub)}</text>
+              </g>
+              <path d="M 196 ${132 + idx * 80} C 228 ${132 + idx * 80}, 230 206, 264 206" fill="none" stroke="${clr}" stroke-width="1.8" marker-end="url(#arrowPri)"/>`
+            )
+            .join("")}
+          <text x="228" y="166" text-anchor="middle" fill="${C_PRI}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">OpenSSH</text>
+          <text x="228" y="180" text-anchor="middle" fill="${C_MUTED}" font-size="9.6">加密直通</text>
+
+          <!-- 中央：RuneBox 平面精工隔离舱（与 sbp/gateway 同款 glassCore 晶碑） -->
+          <g filter="url(#artFloat)">
+            <rect x="272" y="76" width="306" height="236" rx="16" fill="url(#glassCore)"/>
+            <rect x="280" y="84" width="290" height="220" rx="12" fill="none" stroke="${C_CYN}" stroke-opacity="0.32" stroke-width="1"/>
+          </g>
+          ${dawnCapsules(304, 108, 20)}
+          <text x="324" y="108" fill="#FFFFFF" font-size="15.5" font-weight="700">RuneBox 云原生开发机</text>
+          <text x="324" y="127" fill="${C_CYN}" font-size="10.6" font-weight="600">容器级秒启弹性  ·  虚拟机级完整体验</text>
+          ${caps
+            .map(
+              ([t, s], i) => `
+              <line x1="292" y1="${146 + i * 52}" x2="558" y2="${146 + i * 52}" stroke="${C_CYN}" stroke-opacity="0.22" stroke-width="1"/>
+              <circle cx="298" cy="${163 + i * 52}" r="3" fill="${C_CYN}"/>
+              <text x="309" y="${167 + i * 52}" fill="#FFFFFF" font-size="12.2" font-weight="700">${esc(t)}</text>
+              <text x="309" y="${184 + i * 52}" fill="#CBD5E1" font-size="10.2">${esc(s)}</text>`
+            )
+            .join("")}
+
+          <!-- 双向持久化光束 -->
+          <rect x="380" y="314" width="90" height="58" fill="url(#beamVert)" fill-opacity="0.35"/>
+          <line x1="398" y1="316" x2="398" y2="368" stroke="${C_SEC}" stroke-width="2" marker-end="url(#arrowCyn)"/>
+          <line x1="452" y1="370" x2="452" y2="318" stroke="${C_PRI}" stroke-width="2" marker-end="url(#arrowPri)"/>
+          <text x="486" y="341" fill="${C_SEC}" font-size="10.4" font-weight="700">全盘实时落盘</text>
+          <text x="486" y="357" fill="${C_MUTED}" font-size="9.6">系统盘 + 数据卷挂载</text>
+
+          <!-- 底部：无框建筑细线持久化底座 -->
+          <line x1="272" y1="382" x2="578" y2="382" stroke="${C_SEC}" stroke-width="2.6"/>
+          <text x="272" y="405" fill="${C_SEC}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.08em">PERSISTENT STORAGE · 重启 0 丢失</text>
+          <text x="272" y="429" fill="${C_INK}" font-size="14.5" font-weight="700">全盘数据持久化（重启 / 休眠不丢环境）</text>
+          <text x="272" y="450" fill="${C_MUTED}" font-size="10.8">关机释放算力、改配重建或跨节点漂移，系统包与代码完整留存</text>
+
+          <!-- 右侧：环境快照时间轴 -->
+          <path d="M 584 164 C 612 164, 616 164, 642 164" fill="none" stroke="${C_CYN}" stroke-width="2" marker-end="url(#arrowCyn)"/>
+          <path d="M 644 234 C 616 234, 612 234, 586 234" fill="none" stroke="${C_ACC}" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowAcc)"/>
+          <text x="614" y="153" text-anchor="middle" fill="${C_SEC}" font-size="9.8" font-weight="700">固化快照</text>
+          <text x="614" y="252" text-anchor="middle" fill="${C_ACC}" font-size="9.8" font-weight="700">回滚复刻</text>
+
+          <text x="656" y="84" fill="${C_INK}" font-size="14.6" font-weight="700">环境快照与团队复刻</text>
+          <line x1="666" y1="112" x2="666" y2="394" stroke="${C_LINE}" stroke-width="1.6" stroke-dasharray="4 4"/>
+          ${snaps
+            .map(
+              ([ver, desc, clr], i) => `
+              <g transform="translate(656, ${120 + i * 116})">
+                <circle cx="10" cy="18" r="6" fill="#FFFFFF" stroke="${clr}" stroke-width="2.4"/>
+                <line x1="22" y1="18" x2="206" y2="18" stroke="${clr}" stroke-width="1.8"/>
+                <text x="24" y="42" fill="${C_INK}" font-size="13" font-weight="700">${esc(ver)}</text>
+                <text x="24" y="62" fill="${C_MUTED}" font-size="10.8">${esc(desc)}</text>
+              </g>`
+            )
+            .join("")}
+        `);
+      }
+    },
+
+    /* 22. AIRouter 商业化运营：订阅计划、套餐包、充值券、分级限速与多维 Token 计量计费闭环（纯平面无框风格） */
+    "gateway-monetization-loop": {
+      name: "AIRouter 计量计费、订阅计划、套餐包、分级限速与充值券全链路图",
+      render() {
+        const plans = [
+          ["Pro 周期订阅", "月度额度 · 满额平滑降级", C_PRI],
+          ["Team 团队套餐包", "多成员共享 · 弹性加油包", C_CYN],
+          ["Enterprise 专属版", "自定义费率 · 阶梯折扣", C_ACC]
+        ];
+        const rates = [
+          ["企业专属级", "10,000 RPM · 20M TPM", 224, C_PRI],
+          ["标准订阅级", "2,000 RPM · 4M TPM", 156, C_CYN],
+          ["体验 / 券码级", "300 RPM · 500K TPM", 88, C_ACC]
+        ];
+
+        return wrapArt(`
+          <!-- 顶部三段建筑基准标尺 -->
+          <line x1="34" y1="52" x2="866" y2="52" stroke="${C_LINE}" stroke-width="1"/>
+          <text x="148" y="40" text-anchor="middle" fill="${C_PRI}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">01 · PLANS &amp; VOUCHERS</text>
+          <text x="445" y="40" text-anchor="middle" fill="${C_ACC}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">02 · METERING &amp; BILLING CORE</text>
+          <text x="748" y="40" text-anchor="middle" fill="${C_CYN}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">03 · RATE LIMIT &amp; LEDGER</text>
+
+          <!-- 左侧上：周期订阅计划与流量套餐包 -->
+          <text x="34" y="82" fill="${C_INK}" font-size="14.6" font-weight="700">订阅计划与阶梯套餐包</text>
+          ${plans
+            .map(
+              ([name, sub, clr], idx) => `
+              <g transform="translate(34, ${102 + idx * 58})">
+                <line x1="0" y1="0" x2="226" y2="0" stroke="${clr}" stroke-width="2"/>
+                <text x="0" y="21" fill="${C_INK}" font-size="12.6" font-weight="700">${esc(name)}</text>
+                <text x="0" y="39" fill="${C_MUTED}" font-size="10.4">${esc(sub)}</text>
+              </g>`
+            )
+            .join("")}
+
+          <!-- 左侧下：充值券与兑换码中心（极简票券轮廓） -->
+          <text x="34" y="306" fill="${C_SEC}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">VOUCHERS &amp; COUPONS</text>
+          <g filter="url(#artFloat)">
+            <path d="M 34 322 L 260 322 L 260 374 A 9 9 0 0 0 260 392 L 260 448 L 34 448 L 34 392 A 9 9 0 0 0 34 374 Z" fill="#FFFFFF" stroke="${C_SEC}" stroke-width="1.4"/>
+            <line x1="50" y1="383" x2="244" y2="383" stroke="${C_SEC}" stroke-opacity="0.45" stroke-width="1.1" stroke-dasharray="4 4"/>
+            <text x="50" y="348" fill="${C_INK}" font-size="13.5" font-weight="700">充值券 / 兑换码 / 体验券</text>
+            <text x="50" y="368" fill="${C_MUTED}" font-size="10.4">批量签发 · 效期与模型范围管控</text>
+            <text x="50" y="408" fill="${C_SEC}" font-size="11.2" font-weight="700">● 一键核销入账 · 渠道拉新促活</text>
+            <text x="50" y="428" fill="${C_MUTED}" font-size="10.2">自动抵扣优先于账户现金余额</text>
+          </g>
+
+          <!-- 左侧汇聚箭头 -->
+          <path d="M 268 182 C 292 182, 294 222, 316 222" fill="none" stroke="${C_PRI}" stroke-width="2" marker-end="url(#arrowPri)"/>
+          <path d="M 268 386 C 292 386, 294 318, 316 318" fill="none" stroke="${C_SEC}" stroke-width="2" marker-end="url(#arrowCyn)"/>
+
+          <!-- 中央：AIRouter 平面精工计费治理核心 -->
+          <g filter="url(#artFloat)">
+            <rect x="322" y="122" width="246" height="264" rx="16" fill="url(#glassCore)"/>
+            <rect x="330" y="130" width="230" height="248" rx="12" fill="none" stroke="${C_CYN}" stroke-opacity="0.32" stroke-width="1"/>
+          </g>
+          ${dawnCapsules(352, 158, 20)}
+          <text x="372" y="158" fill="#FFFFFF" font-size="15" font-weight="700">AIRouter 计费治理中枢</text>
+          <text x="372" y="177" fill="${C_CYN}" font-size="10.2" font-weight="600">多维计量 · 阶梯定价 · 防透支熔断</text>
+          ${[
+            ["多维 Token 精细计量", "输入 / 输出 / 思维链 / 缓存命中分别计价"],
+            ["智能扣费抵扣顺序", "体验券 → 套餐包 → 订阅额度 → 余额"],
+            ["实时额度校验与出账", "按模型 / 租户 / 密钥独立生成对账单"]
+          ]
+            .map(
+              ([t, s], i) => `
+              <line x1="342" y1="${196 + i * 58}" x2="548" y2="${196 + i * 58}" stroke="${C_CYN}" stroke-opacity="0.22" stroke-width="1"/>
+              <circle cx="348" cy="${215 + i * 58}" r="3" fill="${C_CYN}"/>
+              <text x="358" y="${219 + i * 58}" fill="#FFFFFF" font-size="11.8" font-weight="700">${esc(t)}</text>
+              <text x="358" y="${237 + i * 58}" fill="#CBD5E1" font-size="9.6">${esc(s)}</text>`
+            )
+            .join("")}
+
+          <!-- 右侧输出箭头 -->
+          <path d="M 574 222 C 598 222, 602 182, 622 182" fill="none" stroke="${C_PRI}" stroke-width="2" marker-end="url(#arrowPri)"/>
+          <path d="M 574 318 C 598 318, 602 376, 622 376" fill="none" stroke="${C_ACC}" stroke-width="2" marker-end="url(#arrowAcc)"/>
+
+          <!-- 右侧上：按订阅等级联动的分级限速阀门 -->
+          <text x="630" y="82" fill="${C_INK}" font-size="14.6" font-weight="700">分级动态限速与并发配额</text>
+          <text x="630" y="102" fill="${C_MUTED}" font-size="10.4">按租户 / 套餐等级自动联动 RPM、TPM 与并发阈值</text>
+          ${rates
+            .map(
+              ([lvl, spec, w, clr], i) => `
+              <g transform="translate(630, ${122 + i * 60})">
+                <text x="0" y="14" fill="${C_INK}" font-size="12.2" font-weight="700">${esc(lvl)}</text>
+                <text x="236" y="14" text-anchor="end" fill="${clr}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">${esc(spec)}</text>
+                <rect x="0" y="24" width="236" height="14" rx="7" fill="#F1F5F9"/>
+                <rect x="0" y="24" width="${w}" height="14" rx="7" fill="${clr}" fill-opacity="0.86"/>
+              </g>`
+            )
+            .join("")}
+
+          <!-- 右侧下：商业化运营报表闭环 -->
+          <line x1="630" y1="318" x2="866" y2="318" stroke="${C_PRI}" stroke-width="2"/>
+          <text x="630" y="340" fill="${C_PRI}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">REVENUE LEDGER</text>
+          <text x="630" y="366" fill="${C_INK}" font-size="14.2" font-weight="700">全周期商业变现与财务对账</text>
+          <text x="630" y="390" fill="${C_MUTED}" font-size="10.8">● 订阅续费 / 套餐消耗 / 券码核销率一目了然</text>
+          <text x="630" y="414" fill="${C_MUTED}" font-size="10.8">● 余额不足自动预警与温和限流，零坏账风险</text>
+          <text x="630" y="438" fill="${C_MUTED}" font-size="10.8">● 原始 Token 用量可追溯，支持企业级月结对账</text>
+        `);
+      }
+    },
+
+    /* 23. 魔哈 Moha 私域 AI 开发者社区：四维资产托管（含魔空间）、Moha SDK 工具链与社区共创（纯平面无框风格） */
+    "moha-community-hub": {
+      name: "魔哈 Moha 四维资产管理（含魔空间）、SDK 工具链与社区交流全景图",
+      render() {
+        const quads = [
+          { x: 38, y: 62, clr: C_PRI, tag: "01 · MODELS", title: "模型库", sub: "大语言 / 多模态权重 · 分支与卡片文档", lx: 282, ly: 100, tx: 358, ty: 164 },
+          { x: 38, y: 204, clr: C_CYN, tag: "02 · DATASETS", title: "数据集", sub: "训练与评测语料托管 · 在线抽样预览", lx: 282, ly: 242, tx: 358, ty: 222 },
+          { x: 618, y: 62, clr: C_ACC, tag: "03 · IMAGES", title: "容器镜像仓", sub: "训推基础镜像统一沉淀 · 集群极速拉取", lx: 618, ly: 100, tx: 542, ty: 164 },
+          { x: 618, y: 204, clr: C_SEC, tag: "04 · SPACES", title: "魔空间（在线应用）", sub: "Gradio / Streamlit 交互 Demo 一键托管", lx: 618, ly: 242, tx: 542, ty: 222 }
+        ];
+
+        return wrapArt(`
+          <!-- 精密星轨刻度环 -->
+          <circle cx="450" cy="192" r="126" fill="none" stroke="${C_LINE}" stroke-width="1" stroke-dasharray="3 5"/>
+          ${polarTicks(450, 192, 114, 120, 48, C_MUTED, 0.48)}
+
+          <!-- 四维资产模块（纯粹无框建筑细线）及连接光路 -->
+          ${quads
+            .map(
+              (q) => `
+              <path d="M ${q.lx} ${q.ly} C ${(q.lx + q.tx) / 2} ${q.ly}, ${(q.lx + q.tx) / 2} ${q.ty}, ${q.tx} ${q.ty}" fill="none" stroke="${q.clr}" stroke-width="1.8" marker-end="url(#arrowPri)"/>
+              <g transform="translate(${q.x}, ${q.y})">
+                <line x1="0" y1="0" x2="240" y2="0" stroke="${q.clr}" stroke-width="2.4"/>
+                <text x="0" y="22" fill="${q.clr}" font-size="9.8" font-family="JetBrains Mono, monospace" font-weight="600">${esc(q.tag)}</text>
+                <text x="0" y="48" fill="${C_INK}" font-size="14.6" font-weight="700">${esc(q.title)}</text>
+                <text x="0" y="70" fill="${C_MUTED}" font-size="10.8">${esc(q.sub)}</text>
+              </g>`
+            )
+            .join("")}
+
+          <!-- 中央平面精工八角晶核 -->
+          <g filter="url(#artFloat)">
+            <polygon points="450,104 514,130 540,192 514,254 450,280 386,254 360,192 386,130" fill="#FFFFFF" stroke="${C_PRI}" stroke-width="1.4"/>
+            <polygon points="450,114 506,137 529,192 506,247 450,270 394,247 371,192 394,137" fill="url(#glassCore)"/>
+            <polygon points="450,124 498,144 518,192 498,240 450,260 402,240 382,192 402,144" fill="none" stroke="${C_CYN}" stroke-opacity="0.45" stroke-width="1"/>
+          </g>
+          ${dawnCapsules(450, 152, 18)}
+          <text x="450" y="190" text-anchor="middle" fill="#FFFFFF" font-size="15.5" font-weight="700">魔哈 Moha 社区</text>
+          <text x="450" y="210" text-anchor="middle" fill="${C_CYN}" font-size="10.4" font-weight="600">四维 AI 资产托管中枢</text>
+          <text x="450" y="230" text-anchor="middle" fill="#CBD5E1" font-size="9.4">私域 HuggingFace · 共创共享</text>
+
+          <!-- 下行光路分叉至底部双翼 -->
+          <line x1="450" y1="282" x2="450" y2="322" stroke="${C_PRI}" stroke-width="2"/>
+          <line x1="230" y1="322" x2="670" y2="322" stroke="${C_INK}" stroke-width="1.2"/>
+          <line x1="230" y1="322" x2="230" y2="356" stroke="${C_PRI}" stroke-width="1.8" marker-end="url(#arrowPri)"/>
+          <line x1="670" y1="322" x2="670" y2="356" stroke="${C_ACC}" stroke-width="1.8" marker-end="url(#arrowAcc)"/>
+
+          <!-- 底部左翼：Moha SDK 与 CLI 开发者工具链（无框建筑细线） -->
+          <g transform="translate(38, 366)">
+            <line x1="0" y1="0" x2="386" y2="0" stroke="${C_PRI}" stroke-width="2.4"/>
+            <text x="0" y="22" fill="${C_PRI}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.08em">DEVELOPER TOOLCHAIN · MOHA SDK &amp; CLI</text>
+            <text x="0" y="47" fill="${C_INK}" font-size="14.5" font-weight="700">Moha Python SDK / CLI 极简开发者接入</text>
+            <rect x="0" y="60" width="386" height="34" rx="6" fill="#0F172A" fill-opacity="0.92"/>
+            <text x="14" y="81" fill="${C_CYN}" font-size="11.2" font-family="JetBrains Mono, monospace">moha.download("org/qwen-72b", revision="v2")</text>
+          </g>
+
+          <!-- 底部右翼：私域社区交流与协同共创（无框建筑细线） -->
+          <g transform="translate(476, 366)">
+            <line x1="0" y1="0" x2="386" y2="0" stroke="${C_ACC}" stroke-width="2.4"/>
+            <text x="0" y="22" fill="${C_ACC}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.08em">COMMUNITY COLLABORATION · 社区共创交流</text>
+            <text x="0" y="47" fill="${C_INK}" font-size="14.5" font-weight="700">讨论区、评审点赞与跨团队资产共享</text>
+            <text x="0" y="72" fill="${C_MUTED}" font-size="11">● 模型卡片文档 · 话题讨论与变更评审 · 收藏与热度排行</text>
+            <text x="0" y="92" fill="${C_MUTED}" font-size="11">● 按组织 / 部门分级可见，打通个人实验到团队标准资产</text>
+          </g>
+        `);
+      }
+    },
+
+    /* 24. 商业模式：按 GPU 数量阶梯授权 + 深度定制 + 生态合作开发多维合作架构（纯平面无框风格） */
+    "commercial-cooperation-models": {
+      name: "按 GPU 数量阶梯授权、深度定制与合作开发多元商业模式图",
+      render() {
+        const tiers = [
+          ["起步验证集群", "8 ~ 32 卡", "快速上线核心训推与网关", 96, C_CYN],
+          ["生产主力集群", "64 ~ 256 卡", "多租户池化与全栈商业闭环", 174, C_PRI],
+          ["多中心大型算力", "400+ 卡集群", "跨机房统一调度与 3D 孪生", 248, C_ACC]
+        ];
+        const modes = [
+          {
+            y: 92, clr: C_PRI, tag: "MODE 02 · DEEP CUSTOMIZATION", title: "机构级 OEM 与深度定制交付",
+            items: ["专属品牌视觉、域名与五端门户 OEM 定制", "对接既有统一身份、审批流与财务 ERP 系统", "按行业安全与合规要求交付专属私域专版"]
+          },
+          {
+            y: 286, clr: C_CYN, tag: "MODE 03 · CO-DEVELOPMENT & ALLIANCE", title: "联合研发与算力生态合作开发",
+            items: ["面向核心场景共创专属调度策略与行业插件", "携手硬件与国产芯伙伴打造训推一体机预装版", "支持区域智算中心与运营商建运一体联合运营"]
+          }
+        ];
+
+        return wrapArt(`
+          <!-- 顶部双段建筑基准标尺 -->
+          <line x1="34" y1="52" x2="866" y2="52" stroke="${C_LINE}" stroke-width="1"/>
+          <text x="206" y="40" text-anchor="middle" fill="${C_PRI}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">01 · PER-GPU TIERED LICENSING</text>
+          <text x="640" y="40" text-anchor="middle" fill="${C_ACC}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">02 · CUSTOMIZATION &amp; CO-DEVELOPMENT</text>
+
+          <!-- 左侧：按 GPU 数量阶梯授权矩阵 -->
+          <text x="34" y="84" fill="${C_INK}" font-size="15.5" font-weight="700">按纳管 GPU / 加速卡数量阶梯授权</text>
+          <text x="34" y="106" fill="${C_MUTED}" font-size="11.2">随算力规模平滑扩容 · 支持年度订阅或永久买断 · 按需勾选模块</text>
+
+          ${tiers
+            .map(
+              ([name, cap, desc, barW, clr], idx) => `
+              <g transform="translate(34, ${132 + idx * 82})">
+                <text x="0" y="16" fill="${C_INK}" font-size="13.2" font-weight="700">${esc(name)}</text>
+                <text x="344" y="16" text-anchor="end" fill="${clr}" font-size="12" font-family="JetBrains Mono, monospace" font-weight="700">${esc(cap)}</text>
+                <rect x="0" y="26" width="344" height="14" rx="7" fill="#F1F5F9"/>
+                <rect x="0" y="26" width="${barW}" height="14" rx="7" fill="${clr}" fill-opacity="0.86"/>
+                <text x="0" y="57" fill="${C_MUTED}" font-size="10.8">${esc(desc)}</text>
+              </g>`
+            )
+            .join("")}
+
+          <line x1="34" y1="392" x2="378" y2="392" stroke="${C_PRI}" stroke-width="2"/>
+          <text x="34" y="416" fill="${C_INK}" font-size="13.2" font-weight="700">灵活计价 · 零绑定起步</text>
+          <text x="34" y="438" fill="${C_MUTED}" font-size="10.8">免费 POC 借测（最快 0.5 天交付）→ 按卡阶梯扩容，保障每一分投入产出</text>
+
+          <!-- 中央连接光桥 -->
+          <line x1="406" y1="78" x2="406" y2="454" stroke="${C_LINE}" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="406" cy="186" r="5" fill="#FFFFFF" stroke="${C_PRI}" stroke-width="2.2"/>
+          <line x1="412" y1="186" x2="448" y2="186" stroke="${C_PRI}" stroke-width="1.8" marker-end="url(#arrowPri)"/>
+          <circle cx="406" cy="368" r="5" fill="#FFFFFF" stroke="${C_CYN}" stroke-width="2.2"/>
+          <line x1="412" y1="368" x2="448" y2="368" stroke="${C_CYN}" stroke-width="1.8" marker-end="url(#arrowCyn)"/>
+
+          <!-- 右侧：深度定制与合作开发双模式 -->
+          ${modes
+            .map(
+              (m) => `
+              <g transform="translate(458, ${m.y})">
+                <line x1="0" y1="0" x2="408" y2="0" stroke="${m.clr}" stroke-width="2.4"/>
+                <text x="0" y="22" fill="${m.clr}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="600">${esc(m.tag)}</text>
+                <text x="0" y="48" fill="${C_INK}" font-size="15.2" font-weight="700">${esc(m.title)}</text>
+                ${m.items
+                  .map(
+                    (it, i) => `
+                    <circle cx="6" cy="${76 + i * 28}" r="3" fill="${m.clr}"/>
+                    <text x="18" y="${80 + i * 28}" fill="${C_SLATE}" font-size="11.6" font-weight="500">${esc(it)}</text>`
+                  )
+                  .join("")}
+              </g>`
+            )
+            .join("")}
+        `);
+      }
     }
   };
 
@@ -1487,11 +1991,11 @@
     "dual-cluster-pulse": "52 80 800 413",
     "three-engines-iso": "22 50 847 492",
     "five-portals-arc": "44 12 812 492",
-    "four-layer-iso": "-7 62 885 480",
+    "four-layer-iso": "18 42 862 454",
     "architecture-tco-curve": "52 46 800 434",
-    "silicon-tidal-pool": "52 60 826 465",
+    "silicon-tidal-pool": "22 24 856 442",
     "volcano-gang-matrix": "52 35 800 465",
-    "pd-optical-split": "36 58 812 427",
+    "pd-optical-split": "36 16 838 482",
     "p2p-constellation": "57 12 800 487",
     "gateway-lenses": "15 4 886 477",
     "dual-scenario-blueprint": "51 40 800 456",
@@ -1500,7 +2004,11 @@
     "moha-vault-lineage": "24 6 873 455",
     "digital-twin-telemetry": "50 46 806 480",
     "regional-token-retail": "26 18 800 496",
-    "sichuan-benchmark-topology": "48 58 804 376"
+    "sichuan-benchmark-topology": "48 58 804 376",
+    "runebox-workspace": "24 24 854 446",
+    "gateway-monetization-loop": "24 22 854 440",
+    "moha-community-hub": "28 46 846 428",
+    "commercial-cooperation-models": "24 24 854 446"
   };
 
   NS.DIAGRAMS = DIAGRAMS;

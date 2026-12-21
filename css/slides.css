@@ -258,6 +258,30 @@ body.is-fullscreen .ppt-slide {
   line-height: 1.46;
 }
 
+/* 短语型指标行（非数字开头，如「SSH 直连」「重启 0 丢失」）：收敛字号与顶线权重，避免 62px 汉字视觉突兀 */
+.open-metrics-row[data-metric-scale="compact"] {
+  gap: 28px;
+  padding: 14px 0 16px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.open-metrics-row[data-metric-scale="compact"] .open-metric-value {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.016em;
+  line-height: 1.18;
+  color: var(--ink-strong);
+}
+
+.open-metrics-row[data-metric-scale="compact"] .open-metric-label {
+  font-size: 16.5px;
+  margin-top: 2px;
+}
+
+.open-metrics-row[data-metric-scale="compact"] .open-metric-note {
+  font-size: 14.2px;
+}
+
 /* 无框开放建筑论点栏（零底色块、1px 基准线 + 破晓双脉金属短标 + 主次节奏） */
 .open-points-grid {
   flex: 1;
@@ -353,6 +377,41 @@ body.is-fullscreen .ppt-slide {
 .ppt-slide[data-layout="cover-hero"] {
   padding: 58px 84px 44px;
   justify-content: space-between;
+}
+
+.ppt-slide > .cover-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cover-bg-layer img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cover-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.56) 46%,
+    rgba(255, 255, 255, 0.08) 64%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.ppt-slide[data-layout="cover-hero"][data-has-bg="1"] .cover-hero-left {
+  flex: 0 1 990px;
+  max-width: 990px;
+}
+
+.ppt-slide[data-layout="cover-hero"][data-has-bg="1"] .cover-meta-bar {
+  border-top-color: rgba(15, 23, 42, 0.14);
 }
 
 .cover-hero-wrap {
@@ -530,6 +589,253 @@ body.is-fullscreen .ppt-slide {
 .panoramic-bottom-rail .open-point-body {
   font-size: 16.2px;
   line-height: 1.56;
+}
+
+/* ==========================================================================
+   版式 2.5：App Store 精选产品卡片矩阵 (product-cards) × 破晓双脉画廊视觉
+   ========================================================================== */
+.ppt-slide[data-layout="product-cards"] .slide-heading {
+  margin-bottom: 18px;
+}
+
+.product-cards-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.product-cards-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--card-cols, 3), minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 20px 24px;
+  align-items: stretch;
+}
+
+.product-module-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+  border: 1px solid rgba(15, 23, 42, 0.085);
+  border-radius: 22px;
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.028),
+    0 14px 34px -16px rgba(15, 23, 42, 0.09);
+  padding: 24px 26px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-height: 0;
+}
+
+/* 右上角极淡主题微光（呼应全站破晓丝绸光晕，App Store 级轻通透质感） */
+.product-module-card::after {
+  content: "";
+  position: absolute;
+  top: -36px;
+  right: -36px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--card-wash, rgba(59, 78, 255, 0.075)) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.product-module-card[data-tone="blue"] {
+  --card-accent: var(--brand-primary);
+  --card-wash: rgba(59, 78, 255, 0.085);
+  --card-pill-bg: rgba(59, 78, 255, 0.085);
+}
+
+.product-module-card[data-tone="emerald"] {
+  --card-accent: var(--brand-secondary);
+  --card-wash: rgba(14, 159, 154, 0.085);
+  --card-pill-bg: rgba(14, 159, 154, 0.09);
+}
+
+.product-module-card[data-tone="violet"] {
+  --card-accent: var(--brand-accent);
+  --card-wash: rgba(97, 93, 255, 0.085);
+  --card-pill-bg: rgba(97, 93, 255, 0.085);
+}
+
+.product-module-card[data-tone="amber"] {
+  --card-accent: #0891B2;
+  --card-wash: rgba(20, 184, 212, 0.095);
+  --card-pill-bg: rgba(20, 184, 212, 0.10);
+}
+
+.product-module-card[data-tone="slate"] {
+  --card-accent: #334155;
+  --card-wash: rgba(51, 65, 85, 0.075);
+  --card-pill-bg: rgba(51, 65, 85, 0.08);
+}
+
+/* App Store 标志性头部锁组：圆角超椭圆产品 Logo + 分类徽标与产品主名 */
+.appstore-card-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.appstore-logo {
+  width: 74px;
+  height: 74px;
+  border-radius: 18px;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 8px 20px -7px rgba(15, 23, 42, 0.22),
+    0 1px 3px rgba(15, 23, 42, 0.07);
+}
+
+.appstore-logo[data-logo-fit="contain"] {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 7px;
+}
+
+.appstore-logo[data-logo-fit="full"] {
+  background: transparent;
+  padding: 0;
+}
+
+.appstore-logo svg,
+.appstore-logo-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.appstore-logo[data-logo-fit="full"] .appstore-logo-img {
+  object-fit: cover;
+}
+
+.appstore-title-group {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.appstore-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.appstore-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 25px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--card-pill-bg, rgba(59, 78, 255, 0.08));
+  color: var(--card-accent, var(--brand-primary));
+  font-size: 13.2px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.product-card-num {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  letter-spacing: 0.06em;
+}
+
+.product-card-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink-strong);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+}
+
+.product-card-body {
+  position: relative;
+  z-index: 1;
+  font-size: 16.8px;
+  font-weight: 400;
+  color: var(--ink-body);
+  line-height: 1.52;
+}
+
+.product-feature-list {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  padding-top: 13px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 7.5px;
+}
+
+.product-feature-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 15.8px;
+  font-weight: 500;
+  color: var(--ink-heading);
+  line-height: 1.44;
+}
+
+.product-feature-check {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: var(--card-accent, var(--brand-primary));
+  opacity: 0.88;
+  flex-shrink: 0;
+  transform: translateY(-2px);
+}
+
+/* App Store 底部信息摘要条（锚定底边，确保 6 张卡片视觉基准严格平齐） */
+.appstore-footer-strip {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 15px;
+  border-radius: 13px;
+  background: rgba(241, 245, 249, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.045);
+}
+
+.appstore-footer-key {
+  font-size: 13.8px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.appstore-footer-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--card-accent, var(--brand-primary));
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ==========================================================================

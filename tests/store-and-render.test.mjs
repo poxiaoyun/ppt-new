@@ -45,15 +45,16 @@ test("章节结构与本地静态素材完整性契约", () => {
   const PXS = loadRuntime();
   const state = PXS.createDefaultState();
 
-  assert.equal(state.pptPages.length, 24);
-  assert.equal(state.brochurePages.length, 12);
+  assert.equal(state.pptPages.length, 26);
+  assert.equal(state.brochurePages.length, 13);
 
-  /* 单页观点聚焦不变量：每页只立 1 个核心观点，支撑论点绝不超过 2 个 */
+  /* 单页观点聚焦不变量：product-cards 产品能力矩阵允许 ≤6 张卡片，其余叙事页严格 ≤2 个论点 */
   for (const p of [...state.pptPages, ...state.brochurePages]) {
+    const maxCards = p.layout === "product-cards" ? 6 : 2;
     assert.ok(p.title && p.title.trim().length > 0, `页面 ${p.id} 缺少核心观点主标题`);
     assert.ok(
-      p.cards.length <= 2,
-      `页面 ${p.id} (${p.title}) 违反“每页不超过 2 个支撑论点”原则，当前为 ${p.cards.length} 个`
+      p.cards.length <= maxCards,
+      `页面 ${p.id} (${p.title}) 超出论点/卡片数量上限（上限 ${maxCards}），当前为 ${p.cards.length} 个`
     );
     assert.ok(
       p.metrics.length <= 2,
@@ -88,6 +89,12 @@ test("章节结构与本地静态素材完整性契约", () => {
         const assetPath = path.join(ROOT, p.media.imageUrl);
         assert.ok(fs.existsSync(assetPath), `页面 ${p.id} 引用的图片不存在: ${p.media.imageUrl}`);
       }
+      for (const c of p.cards || []) {
+        if (c && c.logoUrl) {
+          const logoPath = path.join(ROOT, c.logoUrl);
+          assert.ok(fs.existsSync(logoPath), `页面 ${p.id} 卡片 ${c.id} 引用的产品 Logo 不存在: ${c.logoUrl}`);
+        }
+      }
     }
     for (const req of requiredOrder) {
       assert.ok(present.has(req), `缺少必需章节: ${req}`);
@@ -112,16 +119,24 @@ test("全局品牌配置单向同步至 PPT 与白皮书彩页", () => {
   const st = store.getState();
   /* 渲染层对文末插入 U+2060 / U+00A0 防孤字，比较可见文本时先还原 */
   const visible = (html) => html.replace(/\u2060/g, "").replace(/\u00A0/g, " ");
-  const pptCoverHtml = visible(PXS.renderPPTSlide(st.pptPages[0], 1, 18, st.globalConfig, { isEditing: false }));
-  const pptInnerHtml = visible(PXS.renderPPTSlide(st.pptPages[3], 4, 18, st.globalConfig, { isEditing: false }));
-  const wpFirstHtml = visible(PXS.renderBrochurePage(st.brochurePages[0], 1, 8, st.globalConfig, { isEditing: false }));
-  const wpInnerHtml = visible(PXS.renderBrochurePage(st.brochurePages[2], 3, 8, st.globalConfig, { isEditing: false }));
+  const pptCoverHtml = visible(PXS.renderPPTSlide(st.pptPages[0], 1, 26, st.globalConfig, { isEditing: false }));
+  const pptInnerHtml = visible(PXS.renderPPTSlide(st.pptPages[3], 4, 26, st.globalConfig, { isEditing: false }));
+  const wpFirstHtml = visible(PXS.renderBrochurePage(st.brochurePages[0], 1, 13, st.globalConfig, { isEditing: false }));
+  const wpInnerHtml = visible(PXS.renderBrochurePage(st.brochurePages[2], 3, 13, st.globalConfig, { isEditing: false }));
 
   assert.ok(pptCoverHtml.includes("ACME 企业智算底座白皮书"));
   assert.ok(pptCoverHtml.includes("私有化异构算力与模型网关一体化平台"));
+  assert.ok(pptCoverHtml.includes('data-has-bg="1"'));
+  assert.ok(pptCoverHtml.includes("cover-bg-layer"));
   assert.ok(pptInnerHtml.includes("定制品牌 ACME AI"));
   assert.ok(pptInnerHtml.includes("某某智算运营有限公司"));
   assert.ok(wpFirstHtml.includes("ACME 企业智算底座白皮书"));
+  assert.ok(wpFirstHtml.includes("私有化异构算力与模型网关一体化平台"));
+  assert.ok(wpFirstHtml.includes('data-layout="wp-cover-page"'));
+  assert.ok(wpFirstHtml.includes('data-has-bg="1"'));
+  assert.ok(wpFirstHtml.includes("wp-cover-bg-layer"));
+  assert.equal(st.brochurePages[0].cards.length, 0);
+  assert.equal(st.brochurePages[0].metrics.length, 0);
   assert.ok(wpInnerHtml.includes("定制品牌 ACME AI"));
 });
 
@@ -131,10 +146,10 @@ test("标题与正文末尾防孤字：末 4 字（含拉丁数字时 7 字符�
   store.updatePageField("ppt", "ppt-24", "subtitle", "最快 1~3 个工作日即可在贵方内网实测全栈能力。");
   store.updatePageField("ppt", "ppt-20", "metrics.0.note", "区别于全局集群利用率 40%+");
   const st = store.getState();
-  const closing = PXS.renderPPTSlide(st.pptPages[23], 24, 24, st.globalConfig, { isEditing: false });
-  const solution = PXS.renderPPTSlide(st.pptPages[19], 20, 24, st.globalConfig, { isEditing: false });
+  const closing = PXS.renderPPTSlide(store.getPage("ppt", "ppt-24"), 26, 26, st.globalConfig, { isEditing: false });
+  const solution = PXS.renderPPTSlide(store.getPage("ppt", "ppt-20"), 22, 26, st.globalConfig, { isEditing: false });
 
-  const cover = PXS.renderPPTSlide(st.pptPages[0], 1, 24, st.globalConfig, { isEditing: false });
+  const cover = PXS.renderPPTSlide(st.pptPages[0], 1, 26, st.globalConfig, { isEditing: false });
   assert.ok(cover.includes("企\u2060业\u2060级\u2060智\u2060算\u2060平\u2060台"));
   assert.ok(closing.includes("栈\u2060能\u2060力\u2060。"));
   assert.ok(solution.includes("用\u2060率\u2060\u00A0\u20604\u20600\u2060%\u2060+"));
@@ -220,7 +235,39 @@ test("PPT 到白皮书彩页的显式章节同步与离线源码自注册契约"
   assert.equal(PXS.__sources.length, 4);
 });
 
-test("全量 24 页 PPT 与 12 页白皮书彩页渲染无噪点与视觉文案契约", () => {
+test("产品卡片矩阵版式渲染与整体架构防透方案契约", () => {
+  const PXS = loadRuntime();
+  const store = PXS.createStore();
+  const st = store.getState();
+
+  const overview = store.getPage("ppt", "ppt-06");
+  assert.equal(overview.layout, "product-cards");
+  assert.equal(overview.cards.length, 6);
+  const overviewHtml = PXS.renderPPTSlide(overview, 6, st.pptPages.length, st.globalConfig, { isEditing: true });
+  assert.equal((overviewHtml.match(/class="product-module-card"/g) || []).length, 6);
+  assert.equal((overviewHtml.match(/class="appstore-logo"/g) || []).length, 6);
+  assert.equal((overviewHtml.match(/class="appstore-logo-img"/g) || []).length, 6);
+  assert.equal((overviewHtml.match(/class="appstore-footer-strip"/g) || []).length, 6);
+  assert.ok(overviewHtml.includes('data-edit-path="cards.0.bullets.0"'));
+  assert.equal(overviewHtml.includes("content-card"), false);
+  assert.equal(overviewHtml.includes("kv-pill"), false);
+
+  /* 整体架构页与 3D/平面分层架构图面向外部汇报，不泄露底层技术栈与实现细节词 */
+  const archPage = store.getPage("ppt", "ppt-08");
+  const archHtml = PXS.renderPPTSlide(archPage, 8, st.pptPages.length, st.globalConfig, { isEditing: false });
+  for (const leak of ["Volcano", "Dragonfly", "Operator", "RoCEv2", "OIDC", "零数据库内存快照"]) {
+    assert.equal(archHtml.includes(leak), false, `整体架构页 P08 不应泄露底层实现细节词: ${leak}`);
+  }
+
+  /* 魔哈防拷页不写具体信封加密或加密算法类型 */
+  const mohaVaultPage = store.getPage("ppt", "ppt-18");
+  const mohaVaultHtml = PXS.renderPPTSlide(mohaVaultPage, 20, st.pptPages.length, st.globalConfig, { isEditing: false });
+  for (const leak of ["信封加密", "SM4", "AES-256", "KMS"]) {
+    assert.equal(mohaVaultHtml.includes(leak), false, `魔哈防拷页 P20 不应写具体加密实现或类型: ${leak}`);
+  }
+});
+
+test("全量 26 页 PPT 与 13 页白皮书彩页渲染无噪点与视觉文案契约", () => {
   const PXS = loadRuntime();
   const state = PXS.createDefaultState();
 
@@ -237,7 +284,8 @@ test("全量 24 页 PPT 与 12 页白皮书彩页渲染无噪点与视觉文案�
     "区别于全局集群利用率",
     "Warmup-CSI",
     "Batch 公平租约",
-    "TCM"
+    "TCM",
+    "Dragonfly"
   ];
   const stripJoiners = (s) => s.replace(/\u2060/g, "").replace(/\u00A0/g, " ");
 
@@ -260,7 +308,7 @@ test("全量 24 页 PPT 与 12 页白皮书彩页渲染无噪点与视觉文案�
   });
 
   const catalog = PXS.getDiagramCatalog();
-  assert.equal(catalog.length, 20);
+  assert.equal(catalog.length, 24);
   for (const d of catalog) {
     const svg = PXS.renderDiagram(d.id);
     assert.ok(svg.startsWith("<svg") && svg.endsWith("</svg>"), `矢量图 ${d.id} 输出格式不完整`);

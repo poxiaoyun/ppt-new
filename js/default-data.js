@@ -59,12 +59,14 @@
   NS.LAYOUT_OPTIONS = {
     ppt: [
       { id: "cover-hero", name: "画廊封面（核心主张 + 双支撑主线 + 右侧无框光棱雕塑）" },
+      { id: "product-cards", name: "产品卡片矩阵（核心主张 + 3×2 产品能力与特色卡片）" },
       { id: "split-feature", name: "建筑双栏（1 个核心观点 + 纪念碑数字 + ≤2 细线论点 + 无框雕塑）" },
       { id: "panoramic-stage", name: "天幕全幅舞台（顶部结论 + 巨幅通栏架构图 + 底部双栏精要）" },
       { id: "comparison-matrix", name: "无框极简三线对比表（核心判断 + 赛道差异矩阵）" },
       { id: "closing-cta", name: "画廊封底（合作主张 + 两步落地路径 + 建筑角标二维码）" }
     ],
     brochure: [
+      { id: "wp-cover-page", name: "白皮书独立出版封面（全出血背景图 + 标题 + 副标题 + 简短说明）" },
       { id: "wp-masthead-page", name: "白皮书首屏刊头页（双线书刊头 + 深度导语 + ≤2 论点 + 插画）" },
       { id: "wp-standard-page", name: "白皮书深度专题页（1 个核心观点 + 叙事长文 + ≤2 论点 + 插画）" },
       { id: "wp-matrix-page", name: "白皮书架构对比页（立体架构图 + 无框三线对比表）" },
@@ -73,6 +75,8 @@
   };
 
   NS.BUILTIN_IMAGES = [
+    { id: "img-cover-ppt-bg", name: "PPT 封面背景图（破晓亮白 16:9）", url: "assets/brand/cover-ppt-bg.jpg" },
+    { id: "img-cover-brochure-bg", name: "白皮书封面背景图（破晓亮白 A4）", url: "assets/brand/cover-brochure-bg.jpg" },
     { id: "img-boss-dashboard", name: "BOSS 全局运营大盘", url: "assets/screenshots/boss-dashboard.png" },
     { id: "img-digital-twin", name: "RUNE 3D 机房数字孪生系统", url: "assets/screenshots/digital-twin.png" },
     { id: "img-app-market", name: "智算应用市场 (50+ 官方模板)", url: "assets/screenshots/rune-app-market.png" },
@@ -87,19 +91,19 @@
       schemaVersion: 1,
       globalConfig: {
         logoUrl: "assets/brand/logo.svg",
-        brandName: "晓石 RUNE AI",
-        docTitle: "晓石 Rune AI 企业级智算平台 2.0",
-        docSubtitle: "集“异构算力调度 · 私域模型资产仓 · 大模型安全网关 · 独立计量结算”四位一体，2~4 周私有化开箱投产。",
+        brandName: "破晓石科技",
+        docTitle: "RUNE AI 企业级智算平台 2.0",
+        docSubtitle: "集“异构算力调度 · 私域模型资产仓 · 大模型安全网关 · 独立计量结算”四位一体，最快 0.5 天私有化开箱交付。",
         companyName: "成都破晓石科技有限公司",
         slogan: "原生无界 · 破晓时刻",
         presenter: "产品与解决方案架构团队",
-        versionDate: "2026.12 · V2.0 对外公开版",
+        versionDate: "2026.12 · V2.0",
         website: "https://poxiaoshi.cn",
         email: "support@xiaoshiai.cn",
         phone: "181-8052-3455",
         qrCodeUrl: "assets/brand/qrcode.jpg",
         qrCodeLabel: "扫码预约 POC 借测与产品演示",
-        confidentialTag: "产品介绍与技术白皮书 · 对外公开版",
+        confidentialTag: "产品介绍与技术白皮书",
         themePreset: "aurora-xiaoshi",
         customColors: {
           primary: "#3B4EFF",
@@ -113,7 +117,7 @@
       },
 
       /* ======================================================================
-         24 页 16:9 外部展示 PPT（严格遵循：1 页 1 个核心观点，最多 2 个无框论点）
+         26 页 16:9 外部展示 PPT（单页 1 核心观点；product-cards 为六大产品卡片矩阵）
          ====================================================================== */
       pptPages: [
         /* P01 封面 */
@@ -122,8 +126,8 @@
           chapter: "封面",
           eyebrow: "ENTERPRISE AI OPERATING SYSTEM · RELEASE 2.0",
           useGlobalTitle: true,
-          title: "晓石 Rune AI 企业级智算平台 2.0",
-          subtitle: "集“异构算力调度 · 私域模型资产仓 · 大模型安全网关 · 独立计量结算”四位一体，2~4 周私有化开箱投产。",
+          title: "RUNE AI 企业级智算平台 2.0",
+          subtitle: "集“异构算力调度 · 私域模型资产仓 · 大模型安全网关 · 独立计量结算”四位一体，最快 0.5 天私有化开箱交付。",
           lead: "",
           layout: "cover-hero",
           columns: 2,
@@ -153,12 +157,12 @@
           table: null,
           callout: null,
           media: {
-            position: "right",
+            position: "background",
             ratio: 48,
-            sourceType: "diagram",
+            sourceType: "image",
             diagramId: "hero-prism",
-            imageUrl: "",
-            fit: "contain",
+            imageUrl: "assets/brand/cover-ppt-bg.jpg",
+            fit: "cover",
             zoom: 100,
             focalX: 50,
             focalY: 50,
@@ -337,7 +341,7 @@
               tag: "商业交付版图",
               tone: "blue",
               title: "50+ 官方核验模板开箱即用，规模覆盖智算运营、能源、民航与高校",
-              body: "从跨机房百卡异构池化、多机多卡原生 PD 分离旗舰推理到多租户自动化商业出账，完整跑通“2~4 周快速交付、上线即持续运营”的工程闭环。",
+              body: "从跨机房百卡异构池化、多机多卡原生 PD 分离旗舰推理到多租户自动化商业出账，完整跑通“最快 0.5 天极速交付、上线即持续运营”的工程闭环。",
               kv: [],
               bullets: []
             }
@@ -359,44 +363,116 @@
           }
         },
 
-        /* P06 产品介绍 · 产品全貌 (1/2) —— 天幕全幅舞台高潮页 01 */
+        /* P06 产品介绍 · 产品全貌 (1/2) —— 3×2 六大核心产品卡片矩阵 */
         {
           id: "ppt-06",
           chapter: "产品介绍",
-          eyebrow: "PRODUCT OVERVIEW 01 · 三大业务引擎",
+          eyebrow: "PRODUCT OVERVIEW 01 · 六大核心产品能力",
           useGlobalTitle: false,
-          title: "产品全貌：三大核心引擎原生咬合，打通算力、资产与网关计费",
-          subtitle: "Rune Compute 管异构算力、魔哈（内网版 HuggingFace）管私域模型、AIRouter 管智能体安全与自动出账。",
+          title: "产品全貌：六大核心产品矩阵原生咬合，一站交付全栈企业级智算能力",
+          subtitle: "从多元异构算力池化、云原生开发机、私域模型社区到商业化模型网关、独立结算与 3D 机房孪生，开箱即用、彼此贯通。",
           lead: "",
-          layout: "panoramic-stage",
-          columns: 2,
+          layout: "product-cards",
+          columns: 3,
           accentTone: "blue",
           hidden: false,
           metrics: [],
           cards: [
             {
               id: "p06-c1",
-              tag: "资产与算力无缝咬合",
+              tag: "01 · 算力调度引擎",
               tone: "blue",
-              title: "魔哈资产仓托管的模型与语料，零手工搬运直供 Rune Compute 训推",
-              body: "作为企业私域 AI 资产库，魔哈统一归档模型版本、量化分支与国密加密权重，通过节点级 P2P 预热直接挂载至异构算力实例，彻底消除人工拷贝与环境不一致。",
-              kv: [],
-              bullets: []
+              logoUrl: "assets/brand/products/rune.svg",
+              logoFit: "contain",
+              title: "Rune Compute 智算调度引擎",
+              body: "屏蔽英伟达与国产加速卡差异，统一池化管理并大幅提升集群有效利用率。",
+              kv: [{ k: "核心成效", v: "有效算力利用率 +40%+" }],
+              bullets: [
+                "NVIDIA 与华为昇腾、海光等异构芯片统一纳管",
+                "多算力资源池精细治理，潮汐借用兼顾保底与弹性",
+                "双生态原生 PD 分离加速与百 GB 模型极速预热"
+              ]
             },
             {
               id: "p06-c2",
-              tag: "训推与商业无缝咬合",
+              tag: "02 · 云原生开发机",
+              tone: "emerald",
+              logoUrl: "assets/brand/products/runebox.png",
+              logoFit: "contain",
+              title: "RuneBox 云原生开发机",
+              body: "以容器级秒启弹性提供媲美虚拟机的完整隔离开发体验，让算法工程师专注业务。",
+              kv: [{ k: "核心特色", v: "SSH 直连 · 0 数据丢失" }],
+              bullets: [
+                "VSCode / Cursor / JetBrains / 终端 OpenSSH 原生直连",
+                "全盘系统与数据持久化，重启、休眠、改配均不丢数据",
+                "一键环境快照固化、秒级回滚与跨团队一键复刻"
+              ]
+            },
+            {
+              id: "p06-c3",
+              tag: "03 · 私域 AI 社区",
               tone: "violet",
-              title: "Rune Compute 部署就绪的推理服务，一键入驻 AIRouter 开放变现",
-              body: "算力引擎拉起的分布式推理端点自动接入大模型网关，即刻获得标准 API 协议、双向敏感词合规护栏与精确到每一次调用的独立账簿计费能力。",
-              kv: [],
-              bullets: []
+              logoUrl: "assets/brand/products/moha.svg",
+              logoFit: "contain",
+              title: "魔哈 Moha 模型社区与资产仓",
+              body: "企业私域版 HuggingFace，集资产托管、开发者工具链、社区共创与国密防拷于一体。",
+              kv: [{ k: "安全承诺", v: "四维托管 · 可用不可拷" }],
+              bullets: [
+                "模型、数据集、容器镜像与魔空间（在线应用）统一托管",
+                "Moha Python SDK / CLI 极简拉取与社区讨论评审共享",
+                "国密 SM4 / AES-256 内存态解密，守护核心权重不外泄"
+              ]
+            },
+            {
+              id: "p06-c4",
+              tag: "04 · 大模型安全网关",
+              tone: "amber",
+              logoUrl: "assets/brand/products/airouter.svg",
+              logoFit: "contain",
+              title: "AIRouter 大模型安全网关",
+              body: "企业级高可用模型路由与商业化运营中枢，兼顾稳定容灾、内容合规与多维变现。",
+              kv: [{ k: "商业能力", v: "订阅套餐 · 限速 · 卡券" }],
+              bullets: [
+                "多渠道智能容灾与双向敏感词合规护栏，稳态高可用",
+                "支持多维 Token 计量、周期订阅计划与阶梯流量套餐包",
+                "按等级分级 RPM/TPM 限速与充值券、兑换码全周期核销"
+              ]
+            },
+            {
+              id: "p06-c5",
+              tag: "05 · 独立财务结算",
+              tone: "blue",
+              logoUrl: "assets/brand/products/billing.png",
+              logoFit: "contain",
+              title: "Billing 独立计量结算中心",
+              body: "彻底告别月底人工拉表对账，打通底层卡时算力与上层 Token 消费的统一商业闭环。",
+              kv: [{ k: "账务精度", v: "复式账簿 · 实时可追溯" }],
+              bullets: [
+                "同一账簿并行支撑卡时租赁、在线 Token 与订阅包月",
+                "支持预付费充值、阶梯折扣、成本分摊与余额自动预警",
+                "财务级明细对账单自动生成，适配内部核算与对外运营"
+              ]
+            },
+            {
+              id: "p06-c6",
+              tag: "06 · 三维全景运维",
+              tone: "slate",
+              logoUrl: "assets/brand/products/digital-twin.png",
+              logoFit: "contain",
+              title: "3D 机房数字孪生运维",
+              body: "将三维物理机房与云原生逻辑集群实时映射，硬件状态全自动感知零人工台账。",
+              kv: [{ k: "运维体验", v: "园区 → 机柜 → 单卡穿透" }],
+              bullets: [
+                "四级三维空间穿透，实时掌控单卡温度、功耗与负载热力",
+                "硬件清单与健康度全自动采集，故障卡秒级定位与隔离",
+                "对接多集群全局运营视角，支撑高规格展厅汇报与值守"
+              ]
             }
           ],
           table: null,
           callout: null,
           media: {
-            position: "right",
+            position: "none",
             ratio: 54,
             sourceType: "diagram",
             diagramId: "three-engines-iso",
@@ -430,7 +506,7 @@
               tag: "使用与生态侧",
               tone: "blue",
               title: "Portal 公开服务门户 & Console 租户敏捷工作台",
-              body: "Portal 支持客户定制专属品牌门户展示模型广场与算力套餐；Console 为研发团队提供推理、微调、资产协作与双模型对比的一站式自服务空间。",
+              body: "Portal 支持客户定制专属品牌门户展示模型广场与算力套餐；Console 为研发团队提供推理、微调、RuneBox 云开发与魔哈资产协作的一站式自服务空间。",
               kv: [],
               bullets: []
             },
@@ -461,14 +537,14 @@
           }
         },
 
-        /* P08 产品介绍 · 整体架构 —— 天幕全幅舞台高潮页 02 */
+        /* P08 产品介绍 · 整体架构 —— 传统横向四层平面精密架构图（能力视角防透方案） */
         {
           id: "ppt-08",
           chapter: "产品介绍",
-          eyebrow: "SYSTEM ARCHITECTURE · 整体技术架构",
+          eyebrow: "SYSTEM ARCHITECTURE · 整体平台架构",
           useGlobalTitle: false,
-          title: "整体架构：控制面与高速数据面分离，跨机房自治且毫秒级转发",
-          subtitle: "统一安全入口收敛身份认证、权限审计与模块化授权；受管算力集群断网可自治，在线模型网关零数据库阻塞。",
+          title: "整体架构：四层清晰解耦与双纵贯保障，兼顾全栈自主可控与高并发稳态交付",
+          subtitle: "",
           lead: "",
           layout: "panoramic-stage",
           columns: 2,
@@ -478,19 +554,19 @@
           cards: [
             {
               id: "p08-c1",
-              tag: "跨中心业务连续性",
+              tag: "横向四层松耦合",
               tone: "blue",
-              title: "一套中心控制面统管多机房集群，控制网升级维护不断在跑训推",
-              body: "一套控制面可跨机房纳管多套异构集群；配额准入、应用交付与预热缓存在受管集群内本地闭环自治，中心网络短暂抖动或升级不影响生产训练与推理。",
+              title: "底座、池化、核心引擎与五端门户清晰分层，向下兼容多芯、向上按需演进",
+              body: "L1 至 L4 层级边界分明：底层屏蔽多品牌加速卡与存储网络差异，中层统筹资源池化与三大核心引擎协同，顶层以五端门户承接差异化角色，各层可独立扩展升级。",
               kv: [],
               bullets: []
             },
             {
               id: "p08-c2",
-              tag: "突发洪峰高吞吐保障",
+              tag: "双翼纵贯与自治交付",
               tone: "emerald",
-              title: "AIRouter 推理转发面彻底剥离数据库查询，毫秒级损耗扛住并发洪峰",
-              body: "在线模型调用热路径完全基于内存态快照与高速缓存完成鉴权、限流与故障自动切换，从根源上消除高并发请求拖垮数据库引发的接口雪崩。",
+              title: "全域安全合规与全景运维纵向穿透四层，控制与运行解耦保障业务连续性",
+              body: "多租户隔离、模型防拷、统一审计与 3D 机房遥测贯穿全栈架构；平台治理与集群算力运行彻底解耦，跨机房扩展与版本平滑升级期间在跑训推业务零中断。",
               kv: [],
               bullets: []
             }
@@ -518,7 +594,7 @@
           chapter: "产品介绍",
           eyebrow: "PROBLEM SOLVING · 核心解决价值",
           useGlobalTitle: false,
-          title: "解决问题：一套原生底座替代七八套散件，建设周期缩至 2~4 周",
+          title: "解决问题：一套原生底座替代七八套散件，交付周期最快 0.5 天",
           subtitle: "帮助企业跳过“自己招十人团队整合调度器、模型仓、推理框架、API 网关与计费账本”的漫长试错泥潭。",
           lead: "",
           layout: "split-feature",
@@ -526,7 +602,7 @@
           accentTone: "emerald",
           hidden: false,
           metrics: [
-            { id: "p09-m1", value: "2~4 周", label: "纯内网全栈私有化开箱投产", note: "替代传统 9~12 个月多系统二开拼凑" },
+            { id: "p09-m1", value: "0.5 天", label: "最快实现纯内网全栈私有化开箱交付", note: "替代传统 9~12 个月多系统二开拼凑" },
             { id: "p09-m2", value: "-50%+", label: "综合集成与长期运维 TCO 降幅", note: "省去 8~10 人专职平台集成维护团队" }
           ],
           cards: [
@@ -544,7 +620,7 @@
               tag: "安全确定性",
               tone: "emerald",
               title: "兼具公有云般的丝滑自服务体验与 100% 私域数据主权",
-              body: "通过官方核验的离线 Bundle 制品包即可在纯内网环境 2~4 周完整拉起投产，核心业务语料、微调权重与调用对话全程不出企业安全边界。",
+              body: "通过官方核验的离线制品包最快 0.5 天即可在纯内网环境完整交付投产，核心业务语料、微调权重与调用对话全程不出企业安全边界。",
               kv: [],
               bullets: []
             }
@@ -582,7 +658,7 @@
           metrics: [],
           cards: [],
           table: {
-            headers: ["核心评估维度", "主流公有云 AI 平台", "单一硬件绑定智算平台", "开源散件自行拼凑", "晓石 Rune AI 2.0"],
+            headers: ["核心评估维度", "主流公有云 AI 平台", "单一硬件绑定智算平台", "开源散件自行拼凑", "破晓石 RUNE AI 2.0"],
             highlightCol: 4,
             rows: [
               ["部署主权与品牌定制", "公有云黑盒托管，专有化极重", "支持私有化，但软硬件强绑定", "私有化，缺统一门户与 OEM", "100% 纯私有化离线交付 + 五端 OEM"],
@@ -611,14 +687,14 @@
           }
         },
 
-        /* P11 核心功能 01 · 异构算力池化 */
+        /* P11 核心功能 01 · 异构算力池化与多资源池调度协同 */
         {
           id: "ppt-11",
           chapter: "核心功能",
-          eyebrow: "引擎一 · 智算底座 (1/5) · 异构池化与潮汐配额",
+          eyebrow: "引擎一 · 智算底座 (1/6) · 多资源池管理与调度协同",
           useGlobalTitle: false,
-          title: "将多元异构加速卡纳入统一资源池，以“保底独占 + 空闲潮汐借用”终结排队与空转",
-          subtitle: "屏蔽英伟达与国产芯片底层差异，在严守多租户硬隔离底线的同时实现算力波峰波谷自动互补。",
+          title: "将多元异构加速卡纳入统一资源池，以多资源池与调度双向协同终结排队与空转",
+          subtitle: "屏蔽英伟达与国产芯片底层差异，按业务 SLA 切分多算力资源池，并与协同调度引擎实时联动实现波峰波谷自动互补。",
           lead: "",
           layout: "split-feature",
           columns: 1,
@@ -628,19 +704,19 @@
           cards: [
             {
               id: "p11-c1",
-              tag: "多芯同池与虚拟切分",
+              tag: "多算力资源池精细管理",
               tone: "blue",
-              title: "整卡独占池与 vGPU / vNPU 分片池同台精细分配",
-              body: "重型训练与旗舰推理分配整卡独占池保障极致带宽，轻量开发与教学实训切分虚拟算力分片；创建实例时实时感知集群碎片余量，不可调度规格前置提示。",
+              title: "整卡独占池、虚拟分片池与潮汐共享池统一纳管与弹性划界",
+              body: "重型训练与旗舰推理进入整卡独占池保障物理拓扑带宽，开发教学分配 vGPU / vNPU 分片池，闲置算力汇入潮汐共享池；实时上报各池余量与碎片画像供前端可调度探测。",
               kv: [{ k: "原生兼容", v: "NVIDIA 全系 GPU · 华为昇腾 910/310 · 海光 · 沐曦" }],
               bullets: []
             },
             {
               id: "p11-c2",
-              tag: "三级弹性配额",
+              tag: "资源池与调度双向协同",
               tone: "emerald",
-              title: "集群—租户—工作空间硬准入，闲时借用、忙时平滑归还",
-              body: "既为重点生产空间锁定 Guaranteed 保底算力，又允许低优微调与批任务在波谷期跨池借用空闲加速卡，高优任务抵达时按优先级有序回收。",
+              title: "按需选池、跨池潮汐借卡与高优任务平滑回收形成调度闭环",
+              body: "调度引擎实时感知各资源池水位与三级硬隔离配额：为高优空间锁死 Guaranteed 保底算力，波谷期自动引导微调与批任务跨池借卡，高峰来临按优先级有序回收。",
               kv: [],
               bullets: []
             }
@@ -666,7 +742,7 @@
         {
           id: "ppt-12",
           chapter: "核心功能",
-          eyebrow: "引擎一 · 智算底座 (2/5) · 齐步调度与空闲休眠",
+          eyebrow: "引擎一 · 智算底座 (2/6) · 齐步调度与空闲休眠",
           useGlobalTitle: false,
           title: "多卡齐步编排配合空闲容器自动休眠，集群有效利用率提升 40%+",
           subtitle: "从调度机制层面根除“多机多卡互锁死等”与“个人开发容器下班长期占卡空转”两大算力黑洞。",
@@ -716,14 +792,14 @@
           }
         },
 
-        /* P13 核心功能 03 · 昇腾/GPU 原生 PD 分离推理 */
+        /* P13 核心功能 03 · NVIDIA GPU 与华为昇腾双生态原生 PD 分离推理 */
         {
           id: "ppt-13",
           chapter: "核心功能",
-          eyebrow: "引擎一 · 智算底座 (3/5) · 原生 PD 分离推理",
+          eyebrow: "引擎一 · 智算底座 (3/6) · 双生态原生 PD 分离推理",
           useGlobalTitle: false,
-          title: "将大模型“长文档阅读”与“逐字流式生成”分池解耦，在昇腾与 GPU 上释放高并发吞吐",
-          subtitle: "原生支持 Prefill（预填充）与 Decode（解码）双池独立扩缩，彻底消除长上下文输入对流式输出会话的卡顿抢占。",
+          title: "将大模型“长文档阅读”与“逐字流式生成”分池解耦，NVIDIA GPU 与华为昇腾双生态原生同享高吞吐",
+          subtitle: "不仅在华为昇腾上规模化验证，在 NVIDIA 全系 GPU 集群同样原生支持 Prefill 与 Decode 双池独立扩缩，彻底消除长文阻塞。",
           lead: "",
           layout: "split-feature",
           columns: 1,
@@ -733,19 +809,19 @@
           cards: [
             {
               id: "p13-c1",
-              tag: "计算与访存分池",
+              tag: "英伟达与昇腾双生态同构",
               tone: "blue",
-              title: "计算密集型 Prefill 与带宽密集型 Decode 按需弹性配比",
-              body: "深度集成 vLLM、vLLM-Ascend、华为 MindIE 与 SGLang，通过 RDMA 高速直传注意力 KV-Cache，按实际输入输出长度比灵活调配两池卡数。",
-              kv: [{ k: "推理实效", v: "高并发有效吞吐显著跃升 · 长上下文首字响应平稳不抖动" }],
+              title: "NVIDIA（vLLM / SGLang / TensorRT-LLM）与昇腾（MindIE / vLLM-Ascend）同等原生解耦",
+              body: "统一抽象计算密集型 Prefill 池与带宽密集型 Decode 池，通过 NVLink / RDMA 与昇腾高速互联直传 KV-Cache，按实际长短文比例弹性配比两池卡数。",
+              kv: [{ k: "双生态实效", v: "英伟达与昇腾同一套编排体验 · 高并发吞吐跃升且首字延迟平稳" }],
               bullets: []
             },
             {
               id: "p13-c2",
-              tag: "生产级服务治理",
+              tag: "生产级多卡服务治理",
               tone: "violet",
-              title: "单工作区稳定编排 16~32 卡实例，支持 LoRA 热挂载与一键入网",
-              body: "研发人员通过浏览器即可拉起多机多卡推理集群、在线调优引擎参数，并按公开、租户或私有三级权限一键注册至 AIRouter 网关对外服务。",
+              title: "单工作区稳定编排 16~32 卡分池实例，支持 LoRA 热挂载与一键入网",
+              body: "研发人员通过浏览器即可按异构算力池一键拉起 NVIDIA 或昇腾多机多卡推理集群、在线调优参数，并按公开、租户或私有权限一键注册至 AIRouter 网关。",
               kv: [],
               bullets: []
             }
@@ -771,7 +847,7 @@
         {
           id: "ppt-14",
           chapter: "核心功能",
-          eyebrow: "引擎一 · 智算底座 (4/5) · 节点级 P2P 数据预热",
+          eyebrow: "引擎一 · 智算底座 (4/6) · 节点级 P2P 数据预热",
           useGlobalTitle: false,
           title: "空闲高速盘构建 P2P 预热星群，百 GB 模型扩容提速 5~8 倍",
           subtitle: "彻底攻克多节点并发扩容拉取巨型模型权重时的对象存储 I/O 拥塞瓶颈，实现本地 NVMe 零回源直读。",
@@ -789,7 +865,7 @@
               id: "p14-c1",
               tag: "星群分片互传",
               tone: "emerald",
-              title: "自动纳管节点空闲 NVMe 块设备，经 Dragonfly P2P 并发分发",
+              title: "自动纳管节点空闲 NVMe 块设备，经节点级 P2P 星群并发分发",
               body: "源端仓库仅承受单次种子分片读取，计算节点之间高速互传模型与高频语料分片，集群规模越大、分发聚合带宽越高。",
               kv: [{ k: "扩容实效", v: "大规模推理冷启动与弹性扩容提速 5 ~ 8 倍" }],
               bullets: []
@@ -825,7 +901,7 @@
         {
           id: "ppt-15",
           chapter: "核心功能",
-          eyebrow: "引擎一 · 智算底座 (5/5) · 全流程训推工作台",
+          eyebrow: "引擎一 · 智算底座 (5/6) · 全流程训推工作台",
           useGlobalTitle: false,
           title: "预置 50+ 官方核验模板贯通标注、开发、微调、评测与批推理，让算法团队零基础设施负担",
           subtitle: "从交互式写码调试到夜间大规模离线批量推理，在同一个工作空间内闭环完成模型迭代全流程。",
@@ -869,6 +945,60 @@
             focalY: 50,
             frame: "browser",
             caption: "智算应用市场（支持机构 OEM 品牌定制，左上“晓石云”为默认示例）：预置 MindIE、vLLM-ENX 等 50+ 官方核验模板"
+          }
+        },
+
+        /* P16 核心功能 06 · RuneBox 云原生开发机（新增） */
+        {
+          id: "ppt-15-runebox",
+          chapter: "核心功能",
+          eyebrow: "引擎一 · 智算底座 (6/6) · RuneBox 云原生开发机",
+          useGlobalTitle: false,
+          title: "RuneBox 云原生开发机：SSH 直连、虚拟机级体验与全盘持久化，重启不丢数据且支持一键环境快照",
+          subtitle: "兼具容器级秒启与算力弹性切换优势，又提供接近独立云主机的完整系统体验，彻底消除“容器重启即重置”的研发痛点。",
+          lead: "",
+          layout: "split-feature",
+          columns: 1,
+          accentTone: "emerald",
+          hidden: false,
+          metrics: [
+            { id: "p15rb-m1", value: "SSH 直连", label: "VSCode / Cursor / JetBrains / 终端零配置直通", note: "保留研发团队最顺手的本地 IDE 编码习惯" },
+            { id: "p15rb-m2", value: "重启 0 丢失", label: "重启、休眠释卡与升降配全盘数据持久化", note: "系统依赖包、配置文件与代码目录完整留存" }
+          ],
+          cards: [
+            {
+              id: "p15rb-c1",
+              tag: "SSH 直连与虚拟机级体验",
+              tone: "blue",
+              title: "容器承载虚拟机级独立系统环境，支持 Root 装包、常驻服务与算力热切换",
+              body: "支持 OpenSSH 原生直连主流 IDE 远程开发与断点调试；提供独立文件系统、自由 apt/pip/conda 装包与后台常驻进程能力，可按需在无卡调试与多卡 GPU/NPU 间无缝切换规格。",
+              kv: [],
+              bullets: []
+            },
+            {
+              id: "p15rb-c2",
+              tag: "数据持久化与一键快照",
+              tone: "emerald",
+              title: "全盘持久化保障重启与休眠不丢环境，一键环境快照支撑秒级回滚与团队复刻",
+              body: "系统盘与数据卷全链路持久化，开发机关机省费、空闲休眠或跨节点重建均完整保留环境状态；调通的复杂依赖可一键固化为环境快照，随时回滚或分享给团队成员秒级克隆。",
+              kv: [],
+              bullets: []
+            }
+          ],
+          table: null,
+          callout: null,
+          media: {
+            position: "right",
+            ratio: 55,
+            sourceType: "diagram",
+            diagramId: "runebox-workspace",
+            imageUrl: "",
+            fit: "contain",
+            zoom: 100,
+            focalX: 50,
+            focalY: 50,
+            frame: "clean",
+            caption: ""
           }
         },
 
@@ -923,14 +1053,14 @@
           }
         },
 
-        /* P17 核心功能 07 · 双模型深度评测与智能体调用观测 */
+        /* P18 核心功能 08 · AIRouter 计量计费、订阅计划、套餐包、分级限速与充值券管理 */
         {
           id: "ppt-17",
           chapter: "核心功能",
-          eyebrow: "引擎二 · AIRouter 网关 (2/2) · 双模评测与调用观测",
+          eyebrow: "引擎二 · AIRouter 网关 (2/2) · 计量计费、订阅套餐与充值券",
           useGlobalTitle: false,
-          title: "内置双模型深度思考同屏评测与智能体工具调用观测，让生成质量与延迟开销一目了然",
-          subtitle: "为业务与算法团队提供零代码的提示词横向评测工作台，并针对多步 Agent 场景实时下钻工具编排链路。",
+          title: "内置多维计量计费、订阅计划、流量套餐、分级限速与充值券体系，开箱即可对外商业运营",
+          subtitle: "从免费体验券拉新、周期订阅包月到企业阶梯套餐与分级限速策略，在网关层一站完成大模型商业化全生命周期治理。",
           lead: "",
           layout: "split-feature",
           columns: 1,
@@ -940,19 +1070,19 @@
           cards: [
             {
               id: "p17-c1",
-              tag: "沉浸式双模型评测",
-              tone: "violet",
-              title: "内置模型对比工作台并排比对深度思考（Reasoning）推理链",
-              body: "同一提示词同步驱动两款模型，直观对比思维链推导过程、回答准确性与输入输出 Token 消耗，验证满意后一键签发 API Key 交付业务系统集成。",
+              tag: "多维计量与订阅套餐",
+              tone: "blue",
+              title: "输入/输出/思维链精细 Token 计费，灵活编排周期订阅计划与流量套餐包",
+              body: "按模型分别配置输入、输出、推理思维链与缓存命中阶梯费率；支持按月/年订阅计划、弹性 Token 加油包与多成员共享套餐，自动按体验券、套餐包、订阅额度与现金余额顺序抵扣。",
               kv: [],
               bullets: []
             },
             {
               id: "p17-c2",
-              tag: "Agent 全链路可观测",
-              tone: "blue",
-              title: "实时追踪首字延迟（TTFT P95）与智能体外部工具调用频次分布",
-              body: "除常规请求吞吐与成功率外，精准监控智能体每分钟高频调用的外部工具排行与异常报错率，支持按租户、应用与令牌多维度导出审计报表。",
+              tag: "分级限速与充值券运营",
+              tone: "violet",
+              title: "按套餐等级动态联动 RPM / TPM 并发限速，全周期管控充值券与兑换码核销",
+              body: "不同订阅等级与密钥自动匹配差异化请求频次、Token 速率与并发上限，防刷防透支熔断；支持批量签发充值券、体验券与渠道兑换码，自定义有效期与适用模型并一键核销入账。",
               kv: [],
               bullets: []
             }
@@ -961,26 +1091,77 @@
           callout: null,
           media: {
             position: "left",
-            ratio: 52,
-            sourceType: "image",
-            diagramId: "gateway-lenses",
-            imageUrl: "assets/screenshots/airouter-compare.png",
+            ratio: 55,
+            sourceType: "diagram",
+            diagramId: "gateway-monetization-loop",
+            imageUrl: "",
             fit: "contain",
             zoom: 100,
             focalX: 50,
             focalY: 50,
-            frame: "browser",
-            caption: "内置模型对比工作台（支持机构 OEM 品牌定制）：同屏对照双模型深度思考推理链与精确 Token 计量"
+            frame: "clean",
+            caption: ""
           }
         },
 
-        /* P18 核心功能 08 · 魔哈资产仓与国密模型保护 */
+        /* P19 核心功能 09 · 魔哈（Moha）AI 开发者社区与四维资源中心（新增） */
+        {
+          id: "ppt-17-moha-community",
+          chapter: "核心功能",
+          eyebrow: "引擎三 · 魔哈生态社区 (1/2) · 四维资源、SDK 与社区共创",
+          useGlobalTitle: false,
+          title: "魔哈（Moha）打造机构私域 AI 开发者社区：统一托管四维资源、极简 SDK 接入与开放交流共创",
+          subtitle: "不仅管住模型与语料资产，更把外部开源社区的活跃协作体验引入企业内网，让算法成果看得见、拿得走、用得起。",
+          lead: "",
+          layout: "split-feature",
+          columns: 1,
+          accentTone: "violet",
+          hidden: false,
+          metrics: [],
+          cards: [
+            {
+              id: "p17mc-c1",
+              tag: "四维 AI 资源一站托管",
+              tone: "blue",
+              title: "模型库、数据集、容器镜像仓与“魔空间”在线交互应用统一治理",
+              body: "一站式托管大语言与多模态模型权重、训练评测数据集及训推基础镜像；通过“魔空间（Space）”零部署托管 Gradio / Streamlit 交互式 Demo，让业务方打开浏览器即可试用模型效果。",
+              kv: [],
+              bullets: []
+            },
+            {
+              id: "p17mc-c2",
+              tag: "Moha SDK 与社区交流共创",
+              tone: "violet",
+              title: "配套 Moha Python SDK / CLI 极简拉取，内置讨论区、评审与组织共享机制",
+              body: "提供标准 Python SDK 与命令行工具，支持断点续传、大文件分片上传下载与本地加速缓存；配备模型卡片文档、话题讨论区、评审点赞收藏与跨部门组织权限，沉淀团队最佳实践。",
+              kv: [{ k: "开发者接入", v: "一行 Moha SDK 代码拉取模型与数据集 · 内网高速直连" }],
+              bullets: []
+            }
+          ],
+          table: null,
+          callout: null,
+          media: {
+            position: "right",
+            ratio: 55,
+            sourceType: "diagram",
+            diagramId: "moha-community-hub",
+            imageUrl: "",
+            fit: "contain",
+            zoom: 100,
+            focalX: 50,
+            focalY: 50,
+            frame: "clean",
+            caption: ""
+          }
+        },
+
+        /* P20 核心功能 10 · 魔哈资产血缘与模型防拷 */
         {
           id: "ppt-18",
           chapter: "核心功能",
-          eyebrow: "引擎三 · 魔哈资产仓 · 模型血缘与国密防拷",
+          eyebrow: "引擎三 · 魔哈生态社区 (2/2) · 资产血缘与模型防拷",
           useGlobalTitle: false,
-          title: "魔哈（Moha）将模型、语料与镜像沉淀为可追溯企业资产，并以国密加密实现“可用不可拷”",
+          title: "魔哈（Moha）将模型、语料与镜像沉淀为可追溯企业资产，并以全程密文保护实现“可用不可拷”",
           subtitle: "在企业私域内构建媲美 HuggingFace 的版本协作体验，同时为高价值行业微调模型筑起知识产权防泄密铁壁。",
           lead: "",
           layout: "split-feature",
@@ -1000,10 +1181,10 @@
             },
             {
               id: "p18-c2",
-              tag: "国密信封加密防拷",
+              tag: "模型防拷保护",
               tone: "amber",
-              title: "KMS 信封加密（国密 SM4 / AES-256）守护核心权重不外流",
-              body: "模型文件静态落盘与网络分发全程保持密文状态，运维或外包人员即使接触硬盘也无法拷走运行；仅经授权的推理实例在启动瞬间通过 KMS 完成内存态即时解密。",
+              title: "全链路密文存储与内存态授权解密，守护核心权重不外流",
+              body: "模型文件静态落盘与网络分发全程保持密文状态，运维或外包人员即使接触硬盘也无法拷走运行；仅经授权的推理实例在启动瞬间于内存态即时解密加载。",
               kv: [{ k: "安全承诺", v: "明文权重永不落盘 · 彻底阻断高价值行业精调模型外泄" }],
               bullets: []
             }
@@ -1175,14 +1356,14 @@
           }
         },
 
-        /* P22 商业模式 */
+        /* P24 商业模式 */
         {
           id: "ppt-22",
           chapter: "商业模式",
-          eyebrow: "BUSINESS MODEL · 商业计费闭环与灵活授权体系",
+          eyebrow: "BUSINESS MODEL · 灵活授权与多元合作模式",
           useGlobalTitle: false,
-          title: "商业变现与合作模式：内置独立账簿帮客户算清每一笔账，三阶模块化授权降低起步门槛",
-          subtitle: "既交付可直接对外营业收费、对内精细分摊的商业结算系统，又提供匹配客户不同建设阶段的灵活采购路径。",
+          title: "商业模式：按 GPU 数量阶梯授权，支持深度定制与合作开发等多种灵活模式",
+          subtitle: "围绕不同规模算力中心与政企客户的建设阶段，提供透明可控的按卡授权计价与全周期工程共创路径。",
           lead: "",
           layout: "split-feature",
           columns: 1,
@@ -1192,19 +1373,19 @@
           cards: [
             {
               id: "p22-c1",
-              tag: "内置计费闭环（帮客户变现与核算）",
+              tag: "按 GPU 数量阶梯授权",
               tone: "blue",
-              title: "独立 Billing 复式账簿：卡时、Token、套餐卡券与政企授信一站出账",
-              body: "跨服务统一配置算力与模型价格规则，原生支持预付费充值、优惠权益核销、企业信用授信、欠费熔断恢复以及对接财务 ERP 的多维报表导出。",
+              title: "以纳管 GPU / 加速卡数量透明计价，按需选配模块并平滑扩容",
+              body: "按实际纳管的加速卡规模阶梯授权，支持按需勾选智算调度、RuneBox、魔哈社区、AIRouter 网关与数字孪生模块；兼容年度订阅或永久买断，从最快 0.5 天免费 POC 交付验证平滑演进至百卡/千卡集群。",
               kv: [],
               bullets: []
             },
             {
               id: "p22-c2",
-              tag: "灵活授权合作（向破晓石按需选型）",
+              tag: "深度定制与合作开发",
               tone: "emerald",
-              title: "按启用模块与算力卡数阶梯授权，三阶路径从 POC 平滑演进至多中心",
-              body: "① 免费 POC 借测版（1~3 工作日内网就绪）→ ② 生产高可用集群版（按需勾选智算/资产仓/网关/数字孪生模块，支持年度订阅或永久买断）→ ③ 训推一体机预装与智算联合运营。",
+              title: "支持机构级 OEM 深度定制、行业专版交付与生态联合合作开发",
+              body: "面向大型政企、算力运营商与国产硬件伙伴，提供品牌 OEM 深度定制、既有认证/财务系统集成对接、专属能力联合研发，以及训推一体机预装与智算中心联合运营等多元合作方式。",
               kv: [],
               bullets: []
             }
@@ -1213,9 +1394,9 @@
           callout: null,
           media: {
             position: "right",
-            ratio: 54,
+            ratio: 55,
             sourceType: "diagram",
-            diagramId: "billing-dual-stream",
+            diagramId: "commercial-cooperation-models",
             imageUrl: "",
             fit: "contain",
             zoom: 100,
@@ -1233,7 +1414,7 @@
           eyebrow: "CUSTOMER SUCCESS · 标杆案例与行业实践",
           useGlobalTitle: false,
           title: "客户案例：交付四川 400 卡昇腾大型智算中心，跨四大行业稳态运行",
-          subtitle: "在超百 P 国产算力底座与高并发智能体生产调用场景中，兑现“建好算力、管好模型、运营好 Token”的商业承诺。",
+          subtitle: "",
           lead: "",
           layout: "panoramic-stage",
           columns: 2,
@@ -1284,7 +1465,7 @@
           eyebrow: "PARTNER WITH XIAOSHI · 预约演示与私有化借测",
           useGlobalTitle: false,
           title: "携手破晓石，让每一份算力高效转化为触手可及的智能生产力",
-          subtitle: "我们提供免费的一对一异构算力架构评估与私有化环境 POC 借测授权，最快 1~3 个工作日即可在贵方内网实测全栈能力。",
+          subtitle: "我们提供免费的一对一异构算力架构评估与私有化环境 POC 借测授权，最快 0.5 天即可在贵方内网完成交付并实测全栈能力。",
           lead: "",
           layout: "closing-cta",
           columns: 2,
@@ -1330,19 +1511,51 @@
       ],
 
       /* ======================================================================
-         12 页 A4 产品白皮书彩页（无框书籍排版：1 页 1 核心观点 + 叙事正文 + ≤2 个支撑论点）
+         13 页 A4 产品白皮书彩页（独立出版封面 + 12 页无框书籍内页：1 页 1 核心观点）
          ====================================================================== */
       brochurePages: [
-        /* WP01 刊头与行业背景 */
+        /* WP00 独立出版封面（仅标题 + 副标题 + 简短说明 + 全出血封面背景图） */
+        {
+          id: "wp-00",
+          chapter: "封面",
+          eyebrow: "PRODUCT WHITEPAPER · RELEASE 2.0",
+          useGlobalTitle: true,
+          title: "RUNE AI 企业级智算平台 2.0",
+          subtitle: "集“异构算力调度 · 私域模型资产仓 · 大模型安全网关 · 独立计量结算”四位一体，最快 0.5 天私有化开箱交付。",
+          lead: "本白皮书系统阐释破晓石 RUNE AI 2.0 的产品全貌、异构算力调度引擎、私域模型资产仓、大模型安全网关与独立计量结算架构，面向区域智算中心、大型政企与科研高校，提供从极速交付到规模化商业运营的完整技术参考。",
+          layout: "wp-cover-page",
+          columns: 1,
+          accentTone: "auto",
+          hidden: false,
+          metrics: [],
+          cards: [],
+          table: null,
+          callout: null,
+          media: {
+            position: "background",
+            ratio: 50,
+            sourceType: "image",
+            diagramId: "hero-prism",
+            imageUrl: "assets/brand/cover-brochure-bg.jpg",
+            fit: "cover",
+            zoom: 100,
+            focalX: 50,
+            focalY: 50,
+            frame: "clean",
+            caption: ""
+          }
+        },
+
+        /* WP01 行业背景 */
         {
           id: "wp-01",
           chapter: "行业背景",
           eyebrow: "01 · INDUSTRY CONTEXT",
-          useGlobalTitle: true,
-          title: "晓石 Rune AI 企业级智算平台 2.0",
-          subtitle: "集“异构算力调度 · 私域模型资产仓 · 大模型安全网关 · 独立计量结算”四位一体，2~4 周私有化开箱投产。",
-          lead: "核心判断：中国智能算力建设已跨越早期“买卡紧缺期”，制约产业投资回报的真正瓶颈，是 88% 企业探索热度与不足 10% 规模化投产之间的软件工程与运营断层。晓石 Rune AI 2.0 以一套纯私有化软件替代七八套开源散件拼凑，统一池化英伟达与国产加速卡、守护核心模型国密防拷并打通卡时/Token 自动结算，帮政企与智算中心快速跨越投产鸿沟。",
-          layout: "wp-masthead-page",
+          useGlobalTitle: false,
+          title: "智算基建已跨越“买卡紧缺期”，真正的瓶颈是 88% 探索热度与不足 10% 规模投产的落地鸿沟",
+          subtitle: "全国智能算力规模突破 1,590 EFLOPS，亟需四位一体建运软件底座打通算力工程与商业变现双断层。",
+          lead: "核心判断：中国智能算力建设已跨越早期“买卡紧缺期”，制约产业投资回报的真正瓶颈，是 88% 企业探索热度与不足 10% 规模化投产之间的软件工程与运营断层。破晓石 RUNE AI 2.0 以一套纯私有化软件替代七八套开源散件拼凑，统一池化英伟达与国产加速卡、守护核心模型国密防拷并打通卡时/Token 自动结算，帮政企与智算中心快速跨越投产鸿沟。",
+          layout: "wp-standard-page",
           columns: 2,
           accentTone: "auto",
           hidden: false,
@@ -1449,7 +1662,7 @@
           useGlobalTitle: false,
           title: "产品全貌：三大核心业务引擎与五大专业门户解耦协同，重塑企业级“建运一体”体验",
           subtitle: "在后端贯通算力调度、私域资产与安全网关计费，在前端清晰分离开发者自服务与运营财务全局治理。",
-          lead: "晓石 Rune AI 2.0 彻底终结了传统平台“算力不管模型、模型不管网关、网关不管计费”的割裂形态。后端由 Rune Compute 智算调度引擎、魔哈（Moha，企业内网版 HuggingFace 私域资产仓）与 AIRouter 大模型安全网关构成闭环铁三角；前端解耦为五大职责纯粹的独立门户，全面满足机构级 OEM 专属品牌交付诉求。",
+          lead: "破晓石 RUNE AI 2.0 彻底终结了传统平台“算力不管模型、模型不管网关、网关不管计费”的割裂形态。后端由 Rune Compute 智算调度引擎、魔哈（Moha，企业内网版 HuggingFace 私域资产仓）与 AIRouter 大模型安全网关构成闭环铁三角；前端解耦为五大职责纯粹的独立门户，全面满足机构级 OEM 专属品牌交付诉求。",
           layout: "wp-standard-page",
           columns: 2,
           accentTone: "violet",
@@ -1508,7 +1721,7 @@
           metrics: [],
           cards: [],
           table: {
-            headers: ["核心评估维度", "主流公有云 AI 平台", "单一硬件绑定平台", "开源散件自行拼凑", "晓石 Rune AI 2.0"],
+            headers: ["核心评估维度", "主流公有云 AI 平台", "单一硬件绑定平台", "开源散件自行拼凑", "破晓石 RUNE AI 2.0"],
             highlightCol: 4,
             rows: [
               ["部署主权与 OEM", "公有云托管，专有化极重", "支持私有化，软硬强绑定", "私有化，缺统一门户贴牌", "100% 纯私有化离线交付 + 五端 OEM"],
@@ -1519,7 +1732,7 @@
           },
           callout: {
             label: "选型核心判断",
-            text: "晓石在守住 100% 私域数据主权与硬件选型中立的同时，将原本需要近一年的多系统集成周期压缩至 2~4 周生产就绪。"
+            text: "晓石在守住 100% 私域数据主权与硬件选型中立的同时，将原本需要近一年的多系统集成周期压缩至最快 0.5 天交付就绪。"
           },
           media: {
             position: "top",
@@ -1657,7 +1870,7 @@
               id: "w07-c1",
               tag: "零回源极速冷启动",
               tone: "emerald",
-              title: "Dragonfly 星群并发预热 + 全节点完整性校验本地直挂",
+              title: "节点级 P2P 星群并发预热 + 全节点完整性校验本地直挂",
               body: "源端仓库仅读取一次，节点间 P2P 高速互传分片；全节点分片哈希强校验一致后生成本地静态只读卷，运行期零网络回源挂载，扩容提速 5~8 倍。",
               kv: [],
               bullets: []
@@ -1874,7 +2087,7 @@
               tag: "三阶授权合作（向破晓石按需选型）",
               tone: "emerald",
               title: "按模块与卡数阶梯签发离线许可，覆盖订阅、买断与联合运营",
-              body: "① 单机免费 POC 借测版（1~3 工作日就绪）→ ② 生产高可用集群版（年度订阅或永久买断+维保）→ ③ 多中心联邦、硬件伙伴一体机预装及区域智算联合运营。",
+              body: "① 单机免费 POC 借测版（最快 0.5 天交付就绪）→ ② 生产高可用集群版（年度订阅或永久买断+维保）→ ③ 多中心联邦、硬件伙伴一体机预装及区域智算联合运营。",
               kv: [],
               bullets: []
             }
@@ -1903,7 +2116,7 @@
           eyebrow: "12 · PROVEN SUCCESS & CONTACT",
           useGlobalTitle: false,
           title: "客户案例实证：四川 400 卡华为昇腾智算中心成功商业投产，并在多行业头部客户稳态运行",
-          subtitle: "欢迎预约一对一产品架构交流或申请私有化 POC 借测授权，最快 1~3 个工作日在贵方内网实测全栈能力。",
+          subtitle: "欢迎预约一对一产品架构交流或申请私有化 POC 借测授权，最快 0.5 天即可在贵方内网完成交付并实测全栈能力。",
           lead: "在四川省某大型区域智算中心项目中，破晓石科技圆满完成跨双机房共 400 张华为昇腾 910 算力卡的全栈软件交付并正式商业化运营。平台稳定编排 16~32 卡昇腾原生 PD 分离旗舰大模型推理服务，7×24 小时承载多行业智能体生产调用、月均吞吐突破百亿级商业 Token、网关综合健康度稳定在 97% 以上，成功赋能智慧交通、城乡物流与应急保障等商业应用落地。",
           layout: "wp-closing-page",
           columns: 2,
