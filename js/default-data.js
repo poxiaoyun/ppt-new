@@ -78,9 +78,7 @@
     { id: "img-moha-genealogy", name: "魔哈 Moha 模型详情与系谱追踪", url: "assets/screenshots/moha-model-genealogy.png" },
     { id: "img-airouter-compare", name: "ChatApp 双模型深度思考同屏对比", url: "assets/screenshots/airouter-compare.png" },
     { id: "img-airouter-market", name: "AIRouter 企业级模型广场", url: "assets/screenshots/airouter-marketplace.png" },
-    { id: "img-airouter-pricing", name: "AIRouter 多维 Token 费率表", url: "assets/screenshots/airouter-pricing.png" },
-    { id: "img-product-arch", name: "晓石 AI 平台 · 产品功能架构图", url: "assets/screenshots/product-arch.png" },
-    { id: "img-tech-arch", name: "晓石 AI 平台 · 技术架构大图", url: "assets/screenshots/tech-arch.png" }
+    { id: "img-airouter-pricing", name: "AIRouter 多维 Token 费率表", url: "assets/screenshots/airouter-pricing.png" }
   ];
 
   function createDefaultState() {

@@ -12,10 +12,10 @@
 
   const NS = (global.PXSPresentation = global.PXSPresentation || {});
 
-  const DB_NAME = "pxs_presentation_studio_v9";
+  const DB_NAME = "pxs_presentation_studio_v10";
   const DB_STORE = "workspace";
-  const DRAFT_KEY = "active_workspace_v9";
-  const LS_FALLBACK_KEY = "pxs_presentation_draft_v9";
+  const DRAFT_KEY = "active_workspace_v10";
+  const LS_FALLBACK_KEY = "pxs_presentation_draft_v10";
   const MAX_HISTORY = 40;
 
   function deepClone(value) {

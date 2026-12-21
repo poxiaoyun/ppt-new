@@ -380,10 +380,10 @@ body.is-editing [data-edit-global]:focus {
   text-wrap: pretty;
 }
 
-/* 深色底上的浅色文字（白/浅蓝/浅绿/浅紫/浅灰）不加白色描边，其余标签加白色描边以压住穿过的连线 */
-.diagram-svg-host svg text:not([fill="#FFFFFF"]):not([fill="#7DD3FC"]):not([fill="#6EE7B7"]):not([fill="#CBD5E1"]):not([fill="#C4B5FD"]):not([fill="#93C5FD"]) {
+/* 矢量图文字默认保持干净锐利，仅对明确标注 .svg-halo 的压线标签添加轻量描边 */
+.diagram-svg-host svg text.svg-halo {
   paint-order: stroke fill;
-  stroke: rgba(255, 255, 255, 0.92);
-  stroke-width: 3.5px;
+  stroke: rgba(255, 255, 255, 0.90);
+  stroke-width: 2.2px;
   stroke-linejoin: round;
 }
