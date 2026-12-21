@@ -223,8 +223,8 @@
     const vb = viewBox || "0 0 900 560";
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="晓石精密架构设计图" style="font-family: Inter, 'SF Pro Display', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; overflow: visible;">
       <defs>
-        <filter id="artFloat" x="-16%" y="-16%" width="132%" height="142%">
-          <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#0F172A" flood-opacity="0.075"/>
+        <filter id="artFloat" x="-40%" y="-40%" width="180%" height="190%">
+          <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.075"/>
           <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#1E5EFF" flood-opacity="0.055"/>
         </filter>
         <filter id="glowSoft" x="-35%" y="-35%" width="170%" height="170%">
@@ -395,8 +395,8 @@
           <path d="M 88 122 C 236 122, 294 68, 452 58 L 452 128 C 308 136, 242 206, 88 206 Z" fill="url(#ribbonLoss)"/>
           <path d="M 88 164 C 240 164, 300 104, 444 92" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.45"/>
           <circle cx="294" cy="116" r="3" fill="#64748B"/>
-          <text x="306" y="76" fill="#475569" font-size="13.2" font-weight="780">耗散一：异构芯片孤岛与算力碎片空转</text>
-          <text x="306" y="95" fill="#8C9BB0" font-size="11.5">多代际 GPU/NPU 缺乏统一池化切分，排队与闲置并存</text>
+          <text x="150" y="64" fill="#475569" font-size="13.2" font-weight="780">耗散一：异构芯片孤岛与算力碎片空转</text>
+          <text x="150" y="83" fill="#8C9BB0" font-size="11.5">多代际 GPU/NPU 缺乏统一池化切分，排队与闲置并存</text>
 
           <!-- 下方耗散支流：工程与结算断裂 -->
           <path d="M 88 274 C 242 274, 308 362, 452 380 L 452 454 C 294 436, 230 396, 88 396 Z" fill="url(#ribbonLoss)"/>
@@ -425,7 +425,7 @@
             <line x1="471" y1="148" x2="471" y2="352" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="3 4"/>
             <circle cx="471" cy="250" r="6" fill="#38BDF8"/>
           </g>
-          <text x="471" y="110" text-anchor="middle" fill="#1E5EFF" font-size="12.2" font-weight="800" letter-spacing="0.06em">晓石 2.0 建运一体底座</text>
+          <text x="471" y="114" text-anchor="middle" fill="#1E5EFF" font-size="12.2" font-weight="800" letter-spacing="0.06em">晓石 2.0 建运一体底座</text>
 
           <!-- 右侧精确锚点与深墨色开放引注 -->
           <line x1="647" y1="148" x2="647" y2="352" stroke="#059669" stroke-width="2.4"/>
@@ -786,7 +786,7 @@
           <text x="792" y="72" text-anchor="end" fill="#8C9BB0" font-size="11" font-weight="600">趋势示意 · 时间轴非等比</text>
 
           <!-- 两曲线之间的节省阴影区 (>50% TCO 节省) -->
-          <path d="M 100 416 C 240 370, 430 250, 800 112 L 800 324 C 520 332, 275 352, 100 416 Z" fill="url(#ribbonMain)" fill-opacity="0.13"/>
+          <path d="M 100 416 C 240 370, 430 250, 800 112 L 800 324 C 520 332, 275 352, 275 352 C 225 376, 165 404, 100 416 Z" fill="url(#ribbonMain)" fill-opacity="0.13"/>
 
           <!-- 上曲线：7~8 套开源散件自行拼凑（持续攀升的二开与运维债） -->
           <path d="M 100 416 C 240 370, 430 250, 800 112" fill="none" stroke="#E11D48" stroke-width="2.8" stroke-dasharray="6 4"/>
@@ -798,7 +798,7 @@
           <text x="792" y="94" text-anchor="end" fill="#9F1239" font-size="13.5" font-weight="800">散件自行拼凑（耗时 9~12 个月）</text>
 
           <!-- 下曲线：晓石 2.0 原生一体化底座（2~4 周上线后极低斜率平稳运行） -->
-          <path d="M 100 416 C 180 372, 235 356, 275 352 C 450 338, 620 330, 800 324" fill="none" stroke="url(#ribbonMain)" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M 100 416 C 165 404, 225 376, 275 352 C 450 338, 620 330, 800 324" fill="none" stroke="url(#ribbonMain)" stroke-width="3.6" stroke-linecap="round"/>
           <line x1="275" y1="352" x2="275" y2="440" stroke="#059669" stroke-width="1.3" stroke-dasharray="3 3"/>
           <circle cx="275" cy="352" r="7" fill="#10B981" fill-opacity="0.22"/>
           <circle cx="275" cy="352" r="3.8" fill="#FFFFFF" stroke="#059669" stroke-width="2.2"/>
@@ -851,20 +851,29 @@
             })
             .join("")}
 
-          <!-- 轨道 1：高优在线推理工作空间 -->
+          <!-- 轨道 1：高优在线推理工作空间（胶囊遮罩避免双月牙重叠） -->
           <text x="386" y="198" fill="#090E1A" font-size="13.5" font-weight="780">高优生产推理空间（SLA 强保障）</text>
           <text x="854" y="198" text-anchor="end" fill="#1E5EFF" font-size="12.5" font-weight="800">Guaranteed 65% + 峰值弹性 20%</text>
+          <defs>
+            <clipPath id="tidalTrack1"><rect x="386" y="210" width="468" height="24" rx="12"/></clipPath>
+            <clipPath id="tidalTrack2"><rect x="386" y="296" width="468" height="24" rx="12"/></clipPath>
+          </defs>
           <rect x="386" y="210" width="468" height="24" rx="12" fill="#F1F5F9"/>
-          <rect x="386" y="210" width="304" height="24" rx="12" fill="url(#glassCore)"/>
-          <rect x="680" y="210" width="104" height="24" rx="12" fill="#06B6D4" fill-opacity="0.82"/>
+          <g clip-path="url(#tidalTrack1)">
+            <rect x="386" y="210" width="304" height="24" fill="url(#glassCore)"/>
+            <rect x="690" y="210" width="94" height="24" fill="#06B6D4" fill-opacity="0.86"/>
+          </g>
           <line x1="690" y1="204" x2="690" y2="240" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="2 2"/>
 
           <!-- 轨道 2：微调与离线批推理空间 -->
           <text x="386" y="284" fill="#090E1A" font-size="13.5" font-weight="780">算法微调与批推理空间（波谷潮汐回填）</text>
           <text x="854" y="284" text-anchor="end" fill="#059669" font-size="12.5" font-weight="800">基础保底 30% + 闲时跨池借用 55%</text>
           <rect x="386" y="296" width="468" height="24" rx="12" fill="#F1F5F9"/>
-          <rect x="386" y="296" width="140" height="24" rx="12" fill="#6344F5"/>
-          <rect x="516" y="296" width="268" height="24" rx="12" fill="url(#ribbonMain)" fill-opacity="0.78"/>
+          <g clip-path="url(#tidalTrack2)">
+            <rect x="386" y="296" width="140" height="24" fill="#6344F5"/>
+            <rect x="526" y="296" width="258" height="24" fill="url(#ribbonMain)" fill-opacity="0.82"/>
+          </g>
+          <line x1="526" y1="290" x2="526" y2="326" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="2 2"/>
 
           <!-- 下方：实时规格余量探测器与综合增益读数 -->
           <line x1="386" y1="358" x2="854" y2="358" stroke="#E2E8F0" stroke-width="1"/>
@@ -1023,8 +1032,8 @@
             ${[430, 482, 534, 586, 638, 690]
               .map(
                 (tx, ti) => `
-                <circle cx="${tx}" cy="427" r="4" fill="#FFFFFF" stroke="#6344F5" stroke-width="2"/>
-                <text x="${tx}" y="464" text-anchor="middle" fill="#6344F5" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700">t${
+                <circle cx="${tx}" cy="${ti % 2 === 0 ? 427 : 457}" r="4" fill="#FFFFFF" stroke="#6344F5" stroke-width="2"/>
+                <text x="${tx}" y="${ti % 2 === 0 ? 464 : 474}" text-anchor="middle" fill="#6344F5" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700">t${
                   ti + 1
                 }</text>`
               )
@@ -1100,14 +1109,17 @@
             <text x="450" y="278" text-anchor="middle" fill="#6EE7B7" font-size="10.2" font-weight="700">P2P 预热引擎</text>
           </g>
 
-          <!-- 下方：6 路校验锁栓汇入 Ready Barrier 门控线 -->
-          ${[318, 370, 422, 478, 530, 582]
-            .map(
-              (lx) => `
-              <line x1="${lx}" y1="414" x2="${lx}" y2="444" stroke="#1E5EFF" stroke-width="1.3" stroke-dasharray="2 2"/>
-              <circle cx="${lx}" cy="444" r="3" fill="#10B981"/>`
-            )
-            .join("")}
+          <!-- 下方：校验锁栓自真实节点边缘接入 Ready Barrier 门控线 -->
+          <path d="M 282 206 L 256 206 L 256 444" fill="none" stroke="#1E5EFF" stroke-width="1.3" stroke-dasharray="2 2"/>
+          <circle cx="256" cy="444" r="3" fill="#10B981"/>
+          <line x1="318" y1="358" x2="318" y2="444" stroke="#1E5EFF" stroke-width="1.3" stroke-dasharray="2 2"/>
+          <circle cx="318" cy="444" r="3" fill="#10B981"/>
+          <line x1="450" y1="418" x2="450" y2="444" stroke="#1E5EFF" stroke-width="1.3" stroke-dasharray="2 2"/>
+          <circle cx="450" cy="444" r="3" fill="#10B981"/>
+          <line x1="582" y1="358" x2="582" y2="444" stroke="#1E5EFF" stroke-width="1.3" stroke-dasharray="2 2"/>
+          <circle cx="582" cy="444" r="3" fill="#10B981"/>
+          <path d="M 618 206 L 644 206 L 644 444" fill="none" stroke="#1E5EFF" stroke-width="1.3" stroke-dasharray="2 2"/>
+          <circle cx="644" cy="444" r="3" fill="#10B981"/>
           <line x1="150" y1="444" x2="750" y2="444" stroke="#1E5EFF" stroke-width="2"/>
           <rect x="316" y="431" width="268" height="26" rx="13" fill="url(#glassCore)"/>
           <text x="450" y="448" text-anchor="middle" fill="#FFFFFF" font-size="11.2" font-weight="750">Ready Barrier · 全节点 SHA-256 强校验门控</text>
@@ -1368,10 +1380,9 @@
 
           <!-- 竖向精密 SKU 价格时间轴快照标尺 -->
           <line x1="316" y1="92" x2="316" y2="446" stroke="#0F172A" stroke-width="1.3" stroke-dasharray="3 3"/>
-          <circle cx="316" cy="226" r="4.5" fill="#FFFFFF" stroke="#1E5EFF" stroke-width="2"/>
-          <circle cx="316" cy="326" r="4.5" fill="#FFFFFF" stroke="#6344F5" stroke-width="2"/>
-          <rect x="250" y="60" width="132" height="22" rx="11" fill="#F1F5F9" stroke="#CBD5E1"/>
-          <text x="316" y="74.5" text-anchor="middle" fill="#0F172A" font-size="10.2" font-weight="750">SKU 价格规则时间轴</text>
+          <circle cx="316" cy="241" r="4.5" fill="#FFFFFF" stroke="#1E5EFF" stroke-width="2"/>
+          <circle cx="316" cy="309" r="4.5" fill="#FFFFFF" stroke="#6344F5" stroke-width="2"/>
+          <text x="316" y="76" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="750" letter-spacing="0.02em">SKU 价格规则时间轴</text>
 
           <!-- 中央立体切面复式账簿八角几何晶体 -->
           <g filter="url(#artFloat)">
