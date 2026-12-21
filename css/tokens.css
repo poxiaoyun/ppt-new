@@ -1,37 +1,36 @@
 /* ==========================================================================
    晓石 PXS 全局视觉与媒体舞台比例系统 (tokens.css)
-   全局原则：去卡片边框 · 饱满空间张力 · 柔和底纹舞台托底 · 截图与矢量图精准比例贴合
+   艺术方向：破晓双脉 · 纯白精密建筑画廊 (Dawn Pulse · Swiss Precision Gallery)
+   核心规范：真去卡片化（零灰蓝底垫盒）· 呼应官方双胶囊 Logo 色板 · 原生 4 档字重 · 矢量图通透直融画布
    ========================================================================== */
 
 :root {
-  --brand-primary: #1E5EFF;
-  --brand-secondary: #0D9488;
-  --brand-accent: #6344F5;
-  --brand-cyan: #06B6D4;
+  /* 旗舰色板校准：源自官方 logo.svg (#46D9EB 破晓青 + #615DFF 电光紫蓝) 并针对纯白画布做高对比可读度校准 */
+  --brand-primary: #3B4EFF;
+  --brand-secondary: #0E9F9A;
+  --brand-accent: #615DFF;
+  --brand-cyan: #14B8D4;
 
-  --wash-primary: rgba(30, 94, 255, 0.085);
-  --wash-secondary: rgba(13, 148, 136, 0.07);
-  --wash-accent: rgba(99, 68, 245, 0.08);
-  --wash-cyan: rgba(6, 182, 212, 0.09);
+  --wash-primary: rgba(59, 78, 255, 0.052);
+  --wash-secondary: rgba(14, 159, 154, 0.048);
+  --wash-accent: rgba(97, 93, 255, 0.055);
+  --wash-cyan: rgba(20, 184, 212, 0.058);
 
   --surface-canvas: #FFFFFF;
   --surface-subtle: #F8FAFC;
   --surface-muted: #F1F5F9;
   --surface-workspace: #EAEFF6;
-  --surface-glass: rgba(255, 255, 255, 0.90);
+  --surface-glass: rgba(255, 255, 255, 0.92);
 
-  /* 柔和建筑色温底垫（非边框卡片，仅用于填充版面空间场感、消除空洞白区） */
-  --stage-tonal-bg: linear-gradient(145deg, rgba(241, 246, 255, 0.86) 0%, rgba(248, 247, 255, 0.72) 52%, rgba(240, 251, 248, 0.78) 100%);
-  --column-tonal-bg: linear-gradient(180deg, rgba(243, 247, 254, 0.88) 0%, rgba(248, 250, 253, 0.24) 100%);
-
+  /* 建筑级 1px 基准细线（替代色块盒子建立版面秩序） */
   --rule-ink: rgba(15, 23, 42, 0.11);
-  --rule-strong: rgba(15, 23, 42, 0.20);
+  --rule-strong: rgba(15, 23, 42, 0.22);
   --border-subtle: #E2E8F0;
   --border-medium: #CBD5E1;
 
   --shadow-screen:
-    0 2px 6px rgba(15, 23, 42, 0.05),
-    0 22px 52px -12px rgba(15, 23, 42, 0.15);
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    0 20px 48px -14px rgba(15, 23, 42, 0.14);
 
   --shadow-stage:
     0 20px 54px -12px rgba(15, 23, 42, 0.11),
@@ -41,8 +40,8 @@
 
   --ink-strong: #090E1A;
   --ink-heading: #111827;
-  --ink-body: #2C3A4F;
-  --ink-muted: #55657D;
+  --ink-body: #2B384C;
+  --ink-muted: #56667E;
   --ink-faint: #8494AA;
   --ink-inverse: #FFFFFF;
 
@@ -52,8 +51,8 @@
   --radius-xs: 6px;
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
 
   --ctrl-height: 34px;
   --ctrl-font-size: 13px;
@@ -94,48 +93,92 @@ textarea {
   color: inherit;
 }
 
+/* 极清透纯白边角丝绸微光（克制低浓度，保证画布中心 85% 区域为纯净亮白） */
 .page-aurora {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(52% 48% at 96% 4%, var(--wash-cyan), transparent 72%),
-    radial-gradient(46% 44% at 4% 98%, var(--wash-accent), transparent 74%),
-    radial-gradient(40% 34% at 70% 18%, var(--wash-primary), transparent 78%),
+    radial-gradient(46% 42% at 97% 3%, var(--wash-cyan), transparent 70%),
+    radial-gradient(42% 38% at 3% 97%, var(--wash-accent), transparent 72%),
     #FFFFFF;
 }
 
 .page-aurora[data-accent="blue"] {
   background:
-    radial-gradient(54% 48% at 95% 6%, var(--wash-primary), transparent 72%),
-    radial-gradient(44% 40% at 6% 96%, var(--wash-cyan), transparent 74%),
+    radial-gradient(48% 42% at 96% 4%, var(--wash-primary), transparent 70%),
+    radial-gradient(40% 36% at 4% 96%, var(--wash-cyan), transparent 72%),
     #FFFFFF;
 }
 
 .page-aurora[data-accent="emerald"] {
   background:
-    radial-gradient(54% 48% at 95% 6%, var(--wash-secondary), transparent 72%),
-    radial-gradient(44% 40% at 6% 96%, var(--wash-cyan), transparent 74%),
+    radial-gradient(48% 42% at 96% 4%, var(--wash-secondary), transparent 70%),
+    radial-gradient(40% 36% at 4% 96%, var(--wash-cyan), transparent 72%),
     #FFFFFF;
 }
 
 .page-aurora[data-accent="violet"] {
   background:
-    radial-gradient(54% 48% at 95% 6%, var(--wash-accent), transparent 72%),
-    radial-gradient(44% 40% at 6% 96%, var(--wash-primary), transparent 74%),
+    radial-gradient(48% 42% at 96% 4%, var(--wash-accent), transparent 70%),
+    radial-gradient(40% 36% at 4% 96%, var(--wash-primary), transparent 72%),
     #FFFFFF;
 }
 
 .page-aurora[data-accent="amber"] {
   background:
-    radial-gradient(50% 46% at 95% 6%, rgba(217, 119, 6, 0.07), transparent 72%),
-    radial-gradient(44% 40% at 6% 96%, var(--wash-primary), transparent 74%),
+    radial-gradient(46% 40% at 96% 4%, rgba(217, 119, 6, 0.048), transparent 70%),
+    radial-gradient(40% 36% at 4% 96%, var(--wash-primary), transparent 72%),
     #FFFFFF;
 }
 
 .page-aurora[data-accent="clean"] {
   background: #FFFFFF;
+}
+
+/* 品牌专属超级符号：破晓双脉（源自官方 logo.svg 一长一短双竖圆角胶囊） */
+.dawn-pulse-mark {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 2.5px;
+  flex-shrink: 0;
+}
+
+.dawn-pulse-mark::before,
+.dawn-pulse-mark::after {
+  content: "";
+  display: block;
+  width: 3px;
+  border-radius: 99px;
+}
+
+.dawn-pulse-mark::before {
+  height: 15px;
+  background: var(--brand-cyan);
+}
+
+.dawn-pulse-mark::after {
+  height: 9px;
+  background: var(--brand-accent);
+}
+
+/* 主标题与大数字视觉焦点高亮（仅非编辑态注入，不污染数据） */
+.title-prefix-accent {
+  color: var(--brand-primary);
+}
+
+.title-num-accent {
+  color: var(--brand-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-unit-accent {
+  font-size: 0.54em;
+  font-weight: 700;
+  color: var(--brand-primary);
+  letter-spacing: 0;
+  margin-left: 0.1em;
 }
 
 /* 无框内联技术注脚 */
@@ -144,19 +187,19 @@ textarea {
   flex-wrap: wrap;
   gap: 20px;
   align-items: center;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .editorial-spec-item {
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
-  font-size: 15.5px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
 .editorial-spec-key {
-  font-weight: 750;
+  font-weight: 700;
   color: var(--brand-primary);
   letter-spacing: 0.02em;
 }
@@ -169,11 +212,11 @@ textarea {
 
 .editorial-spec-val {
   color: var(--ink-strong);
-  font-weight: 550;
+  font-weight: 500;
 }
 
 /* ==========================================================================
-   全局媒体与视觉图形舞台（彻底解决“图片太小、比例拉伸变形、周围空洞留白”）
+   全局媒体与无框视觉舞台（真去卡片化：矢量雕塑 100% 透明直融纯白画布，无灰蓝外盒）
    ========================================================================== */
 .media-slot-box {
   position: relative;
@@ -185,15 +228,13 @@ textarea {
   align-items: center;
   min-width: 0;
   min-height: 0;
-  border-radius: var(--radius-xl);
-  background: var(--stage-tonal-bg);
-  padding: 20px 24px;
+  background: transparent;
+  border-radius: 0;
+  padding: 4px 6px;
 }
 
-/* 封面右半区主雕塑直接通透融入全页渐晕，无需底垫色块 */
-.ppt-slide[data-layout="cover-hero"] .media-slot-box {
-  background: transparent;
-  padding: 0;
+.media-slot-box[data-media-kind="image"] {
+  padding: 8px 4px;
 }
 
 .media-frame {
@@ -205,13 +246,14 @@ textarea {
   flex-direction: column;
 }
 
-/* 矢量设计图：撑满整个柔和舞台，配合精确裁剪后的 tightViewBox 实现最大化饱满呈现 */
+/* 矢量设计图：无框通透撑满舞台 */
 .media-frame[data-media-kind="diagram"] {
   flex: 1 1 auto;
   height: 100%;
   background: transparent;
   border: none;
   padding: 0;
+  overflow: visible;
 }
 
 .diagram-svg-host {
@@ -230,7 +272,7 @@ textarea {
   display: block;
 }
 
-/* 真实产品界面截图：窗口严格贴合图片原生宽高比，绝不出现窗口内上下大白边！ */
+/* 真实产品界面截图：窗口严格贴合图片原生宽高比 */
 .media-frame[data-media-kind="image"] {
   flex: 0 1 auto;
   width: 100%;
@@ -240,9 +282,21 @@ textarea {
 
 .media-frame[data-frame="browser"] {
   background: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.10);
-  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  border-radius: 12px;
   box-shadow: var(--shadow-screen);
+}
+
+.media-frame[data-frame="card"] {
+  background: #FFFFFF;
+  border: 1px solid var(--rule-ink);
+  border-radius: 10px;
+}
+
+.media-frame[data-frame="soft"] {
+  background: var(--surface-subtle);
+  border-radius: 14px;
+  padding: 12px;
 }
 
 .media-browser-bar {
@@ -257,21 +311,21 @@ textarea {
 }
 
 .media-browser-dot {
-  width: 8px;
-  height: 8px;
+  width: 7.5px;
+  height: 7.5px;
   border-radius: 50%;
 }
 
 .media-browser-dot:nth-child(1) {
-  background: #FDA4AF;
+  background: #CBD5E1;
 }
 
 .media-browser-dot:nth-child(2) {
-  background: #FCD34D;
+  background: #CBD5E1;
 }
 
 .media-browser-dot:nth-child(3) {
-  background: #6EE7B7;
+  background: var(--brand-cyan);
 }
 
 .media-browser-title {
@@ -296,6 +350,7 @@ textarea {
 .media-frame[data-media-kind="diagram"] .media-viewport {
   flex: 1 1 auto;
   height: 100%;
+  overflow: visible;
 }
 
 .media-frame[data-media-kind="image"] .media-viewport {
@@ -319,11 +374,27 @@ textarea {
 .media-caption {
   margin-top: 10px;
   width: 100%;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--ink-muted);
   text-align: center;
-  line-height: 1.4;
+  line-height: 1.45;
   flex-shrink: 0;
+}
+
+/* 建筑图纸级四角精密定位装裱框（用于封底二维码） */
+.qr-architectural-frame {
+  position: relative;
+  padding: 16px;
+  background:
+    linear-gradient(var(--ink-strong), var(--ink-strong)) top left / 12px 1.5px no-repeat,
+    linear-gradient(var(--ink-strong), var(--ink-strong)) top left / 1.5px 12px no-repeat,
+    linear-gradient(var(--ink-strong), var(--ink-strong)) top right / 12px 1.5px no-repeat,
+    linear-gradient(var(--ink-strong), var(--ink-strong)) top right / 1.5px 12px no-repeat,
+    linear-gradient(var(--ink-strong), var(--ink-strong)) bottom left / 12px 1.5px no-repeat,
+    linear-gradient(var(--ink-strong), var(--ink-strong)) bottom left / 1.5px 12px no-repeat,
+    linear-gradient(var(--ink-strong), var(--ink-strong)) bottom right / 12px 1.5px no-repeat,
+    linear-gradient(var(--ink-strong), var(--ink-strong)) bottom right / 1.5px 12px no-repeat,
+    #FFFFFF;
 }
 
 /* 画布直编焦点态 */
@@ -336,8 +407,8 @@ body.is-editing [data-edit-global] {
 
 body.is-editing [data-edit-path]:hover,
 body.is-editing [data-edit-global]:hover {
-  box-shadow: 0 0 0 1.5px rgba(30, 94, 255, 0.42);
-  background-color: rgba(30, 94, 255, 0.03);
+  box-shadow: 0 0 0 1.5px rgba(59, 78, 255, 0.42);
+  background-color: rgba(59, 78, 255, 0.03);
 }
 
 body.is-editing [data-edit-path]:focus,
@@ -347,9 +418,7 @@ body.is-editing [data-edit-global]:focus {
   background-color: rgba(255, 255, 255, 0.96);
 }
 
-/* ==========================================================================
-   排版细节：避免标题/段落末行孤字，数字与单位不拆行，矢量图标签避让描边
-   ========================================================================== */
+/* 排版换行控制：统一使用 pretty 结合词内 WORD JOINER，杜绝中文词中强行等宽劈字 */
 .slide-title,
 .cover-main-title,
 .closing-title,
@@ -358,10 +427,7 @@ body.is-editing [data-edit-global]:focus {
 .wp-title,
 .wp-masthead-title,
 .wp-closing-title,
-.wp-point-title {
-  text-wrap: balance;
-}
-
+.wp-point-title,
 .slide-subtitle,
 .cover-main-subtitle,
 .closing-subtitle,
@@ -380,10 +446,10 @@ body.is-editing [data-edit-global]:focus {
   text-wrap: pretty;
 }
 
-/* 矢量图文字默认保持干净锐利，仅对明确标注 .svg-halo 的压线标签添加轻量描边 */
+/* 矢量图文字仅对压线标签可选添加轻描边 */
 .diagram-svg-host svg text.svg-halo {
   paint-order: stroke fill;
-  stroke: rgba(255, 255, 255, 0.90);
+  stroke: rgba(255, 255, 255, 0.92);
   stroke-width: 2.2px;
   stroke-linejoin: round;
 }

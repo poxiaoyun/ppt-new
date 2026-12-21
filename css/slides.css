@@ -1,6 +1,6 @@
 /* ==========================================================================
-   高饱和空间张力 16:9 演示 PPT 全局样式 (slides.css)
-   核心改造：收紧无效边距 · 放大正文字号与图形占比 · 上下饱满拉伸消除空洞横带
+   破晓双脉 · 纯白精密建筑画廊 16:9 演示 PPT 样式 (slides.css)
+   核心特征：零色块盒子 · 1px 建筑基准细线 · 章节首屏巨型几何水印 · 天幕全幅架构舞台
    ========================================================================== */
 
 .ppt-stage-scaler {
@@ -21,7 +21,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  padding: 44px 68px 34px;
+  padding: 46px 76px 34px;
   transform-origin: top left;
   user-select: text;
 }
@@ -36,50 +36,68 @@ body.is-fullscreen .ppt-slide {
   z-index: 1;
 }
 
-/* 顶部紧凑眉标栏 */
+/* 章节首屏右上巨型极淡建筑序号水印（建立章节切换心理换挡） */
+.slide-chapter-watermark {
+  position: absolute;
+  top: 32px;
+  right: 76px;
+  font-family: var(--font-mono);
+  font-size: 148px;
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--brand-primary);
+  opacity: 0.042;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* 顶部建筑眉标栏 */
 .slide-topbar {
   height: 30px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule-ink);
   flex-shrink: 0;
 }
 
 .slide-eyebrow-group {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .slide-index-mono {
   font-family: var(--font-mono);
   font-size: 13.5px;
-  font-weight: 750;
+  font-weight: 700;
   color: var(--brand-primary);
   letter-spacing: 0.06em;
 }
 
-.slide-eyebrow-rule {
-  width: 24px;
-  height: 1.5px;
-  background: var(--rule-strong);
-}
-
 .slide-chapter-label {
-  font-size: 14.5px;
-  font-weight: 750;
+  font-size: 14px;
+  font-weight: 700;
   color: var(--ink-strong);
   letter-spacing: 0.02em;
 }
 
+.slide-eyebrow-sep {
+  color: var(--border-medium);
+  font-size: 12px;
+}
+
 .slide-eyebrow-text {
   font-family: var(--font-mono);
-  font-size: 12.5px;
-  font-weight: 550;
-  letter-spacing: 0.12em;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
 }
 
 .slide-brand-lockup {
@@ -89,47 +107,48 @@ body.is-fullscreen .ppt-slide {
 }
 
 .slide-brand-lockup img {
-  height: 24px;
+  height: 22px;
   width: auto;
   object-fit: contain;
 }
 
 .slide-brand-name {
-  font-size: 15px;
-  font-weight: 800;
+  font-size: 14.5px;
+  font-weight: 700;
   color: var(--ink-strong);
+  letter-spacing: 0.02em;
 }
 
-/* 核心观点区（紧凑有力，把最大空间让给主体内容与设计图） */
+/* 核心观点区：高对比短句锚点（原生 700 字重，干净锐利不糊字） */
 .slide-heading {
-  margin-bottom: 24px;
+  margin-bottom: 26px;
   flex-shrink: 0;
-  max-width: 1640px;
+  max-width: 1580px;
 }
 
 .slide-title {
-  font-size: 46px;
-  font-weight: 840;
+  font-size: 44px;
+  font-weight: 700;
   color: var(--ink-strong);
-  letter-spacing: -0.026em;
-  line-height: 1.2;
+  letter-spacing: -0.022em;
+  line-height: 1.24;
   margin-bottom: 10px;
 }
 
 .slide-subtitle {
-  font-size: 21px;
+  font-size: 20.5px;
   font-weight: 400;
   color: var(--ink-muted);
-  line-height: 1.52;
-  max-width: 1420px;
+  line-height: 1.54;
+  max-width: 1380px;
 }
 
-/* 主体舞台：左右双栏全高拉伸对齐（align-items: stretch，彻底消除上下空洞白带） */
+/* 主体舞台：左右双栏建筑网格（中间辅以精细隐形呼吸间距） */
 .slide-body {
   flex: 1;
   min-height: 0;
   display: flex;
-  gap: 44px;
+  gap: 56px;
   align-items: stretch;
 }
 
@@ -157,8 +176,8 @@ body.is-fullscreen .ppt-slide {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: stretch;
-  gap: 22px;
+  justify-content: center;
+  gap: 24px;
 }
 
 .slide-media-pane {
@@ -171,7 +190,7 @@ body.is-fullscreen .ppt-slide {
 
 .slide-body[data-media-pos="right"] .slide-media-pane,
 .slide-body[data-media-pos="left"] .slide-media-pane {
-  width: var(--media-ratio, 57%);
+  width: var(--media-ratio, 55%);
 }
 
 .slide-body[data-media-pos="bottom"] .slide-media-pane,
@@ -194,140 +213,145 @@ body.is-fullscreen .ppt-slide {
   display: none;
 }
 
-/* 无框纪念碑大数字（放大至 68px 舞台级体量） */
+/* 无框纪念碑大数字轨（纯白开放画布 + 上下 1px 建筑基准线，摒弃灰蓝盒子与陈旧斜向文字渐变） */
 .open-metrics-row {
   display: grid;
   grid-template-columns: repeat(var(--metric-cols, 2), minmax(0, 1fr));
-  gap: 32px;
+  gap: 36px;
   flex-shrink: 0;
-  padding: 20px 26px;
-  border-radius: var(--radius-lg);
-  background: var(--column-tonal-bg);
-  border-top: 2px solid rgba(30, 94, 255, 0.22);
+  padding: 18px 0 20px;
+  background: transparent;
+  border-top: 1.5px solid var(--ink-strong);
+  border-bottom: 1px solid var(--rule-ink);
 }
 
 .open-metric-item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
+  padding-right: 12px;
+}
+
+.open-metric-item + .open-metric-item {
+  padding-left: 28px;
+  border-left: 1px solid var(--rule-ink);
 }
 
 .open-metric-value {
-  font-size: 64px;
-  font-weight: 860;
-  letter-spacing: -0.036em;
-  line-height: 1.05;
-  background: linear-gradient(125deg, #090E1A 12%, var(--brand-primary) 70%, var(--brand-accent) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-size: 62px;
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  line-height: 1.06;
+  color: var(--ink-strong);
 }
 
 .open-metric-label {
-  font-size: 19px;
-  font-weight: 760;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--ink-strong);
   margin-top: 4px;
 }
 
 .open-metric-note {
-  font-size: 16px;
+  font-size: 15px;
   color: var(--ink-muted);
-  line-height: 1.45;
+  line-height: 1.46;
 }
 
-/* 无框开放底纹论点柱（自动撑满垂直空间，无四周边框卡片感，亦无上下空白断带） */
+/* 无框开放建筑论点栏（零底色块、1px 基准线 + 破晓双脉金属短标 + 主次节奏） */
 .open-points-grid {
   flex: 1;
   min-height: 0;
   display: grid;
   grid-template-columns: repeat(var(--card-cols, 1), minmax(0, 1fr));
-  gap: 22px 40px;
-  align-items: stretch;
+  gap: 24px 44px;
+  align-content: center;
 }
 
 .open-point-item {
   position: relative;
-  padding: 28px 32px;
-  border-top: 2px solid rgba(15, 23, 42, 0.12);
-  background: var(--column-tonal-bg);
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  padding: 22px 6px 14px 0;
+  border-top: 1px solid var(--rule-strong);
+  background: transparent;
+  border-radius: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 12px;
+  justify-content: flex-start;
+  gap: 10px;
 }
 
+/* 顶部不对称破晓双脉刻度条（28px 电光蓝 + 3px 间隔 + 12px 破晓青，呼应官方 Logo 2:1 双胶囊比例） */
 .open-point-item::before {
   content: "";
   position: absolute;
-  top: -2px;
+  top: -1.5px;
   left: 0;
-  width: 64px;
+  width: 44px;
   height: 2.5px;
-  background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
+  background: linear-gradient(
+    90deg,
+    var(--brand-primary) 0 28px,
+    transparent 28px 32px,
+    var(--brand-cyan) 32px 44px
+  );
 }
 
 .open-point-meta {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 14.5px;
+  gap: 10px;
+  font-size: 14px;
 }
 
 .open-point-num {
   font-family: var(--font-mono);
-  font-size: 16px;
-  font-weight: 800;
+  font-size: 14px;
+  font-weight: 700;
   color: var(--brand-primary);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 }
 
 .open-point-tag {
-  font-weight: 650;
+  font-weight: 600;
   color: var(--ink-muted);
   letter-spacing: 0.03em;
 }
 
 .open-point-title {
-  font-size: 27px;
-  font-weight: 800;
+  font-size: 25.5px;
+  font-weight: 700;
   color: var(--ink-strong);
-  line-height: 1.3;
-  letter-spacing: -0.016em;
+  line-height: 1.34;
+  letter-spacing: -0.014em;
 }
 
 .open-point-body {
-  font-size: 19.2px;
+  font-size: 18.2px;
   font-weight: 400;
   color: var(--ink-body);
-  line-height: 1.72;
+  line-height: 1.7;
 }
 
-/* 当某页设置为无图纯文字全宽模式 (data-media-pos="none") 时，自动放大为全舞台立柱规格 */
+/* 纯文字全宽模式放大立柱 */
 .slide-body[data-media-pos="none"] .open-point-item {
-  padding: 40px 48px;
-  gap: 16px;
-}
-
-.slide-body[data-media-pos="none"] .open-point-num {
-  font-size: 22px;
+  padding: 34px 24px 24px 0;
+  gap: 14px;
 }
 
 .slide-body[data-media-pos="none"] .open-point-title {
-  font-size: 32px;
+  font-size: 30px;
 }
 
 .slide-body[data-media-pos="none"] .open-point-body {
-  font-size: 21px;
-  line-height: 1.76;
+  font-size: 20px;
+  line-height: 1.74;
 }
 
 /* ==========================================================================
    版式 1：画廊封面 (cover-hero)
    ========================================================================== */
 .ppt-slide[data-layout="cover-hero"] {
-  padding: 60px 84px 46px;
+  padding: 58px 84px 44px;
   justify-content: space-between;
 }
 
@@ -344,7 +368,7 @@ body.is-fullscreen .ppt-slide {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
 }
 
 .cover-brand-bar {
@@ -354,18 +378,18 @@ body.is-fullscreen .ppt-slide {
 }
 
 .cover-brand-bar img {
-  height: 46px;
+  height: 44px;
   width: auto;
 }
 
 .cover-brand-name {
-  font-size: 22px;
-  font-weight: 820;
+  font-size: 21px;
+  font-weight: 700;
   color: var(--ink-strong);
 }
 
 .cover-brand-slogan {
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--ink-muted);
   letter-spacing: 0.14em;
   margin-left: 12px;
@@ -375,23 +399,23 @@ body.is-fullscreen .ppt-slide {
 
 .cover-eyebrow {
   font-family: var(--font-mono);
-  font-size: 13.5px;
-  font-weight: 650;
+  font-size: 13px;
+  font-weight: 600;
   letter-spacing: 0.16em;
   color: var(--brand-primary);
   text-transform: uppercase;
 }
 
 .cover-main-title {
-  font-size: 66px;
-  font-weight: 860;
-  line-height: 1.15;
-  letter-spacing: -0.032em;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.028em;
   color: var(--ink-strong);
 }
 
 .cover-main-subtitle {
-  font-size: 24px;
+  font-size: 22.5px;
   font-weight: 400;
   line-height: 1.58;
   color: var(--ink-muted);
@@ -401,43 +425,115 @@ body.is-fullscreen .ppt-slide {
 .cover-theses-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px;
+  gap: 40px;
   margin-top: 14px;
-  padding-top: 26px;
-  border-top: 1.5px solid var(--rule-ink);
+  padding-top: 24px;
+  border-top: 1px solid var(--rule-strong);
   max-width: 880px;
 }
 
 .cover-thesis-col {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
 .cover-thesis-title {
-  font-size: 20px;
-  font-weight: 780;
+  font-size: 19.5px;
+  font-weight: 700;
   color: var(--ink-strong);
 }
 
 .cover-thesis-desc {
-  font-size: 16.5px;
+  font-size: 16px;
   color: var(--ink-muted);
-  line-height: 1.58;
+  line-height: 1.6;
 }
 
 .cover-meta-bar {
-  padding-top: 18px;
+  padding-top: 16px;
   border-top: 1px solid var(--rule-ink);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 15px;
+  font-size: 14.5px;
   color: var(--ink-muted);
 }
 
 /* ==========================================================================
-   版式 2：无框饱满三线对比矩阵 (comparison-matrix)
+   版式 2：天幕全幅架构舞台 (panoramic-stage) —— 打破 21 页左右双栏疲劳的高潮版式
+   ========================================================================== */
+.ppt-slide[data-layout="panoramic-stage"] .slide-heading {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 100%;
+}
+
+.ppt-slide[data-layout="panoramic-stage"] .slide-title {
+  font-size: 40px;
+  margin-bottom: 0;
+  flex: 1.15;
+}
+
+.ppt-slide[data-layout="panoramic-stage"] .slide-subtitle {
+  font-size: 18px;
+  max-width: 680px;
+  flex: 0.85;
+  padding-left: 24px;
+  border-left: 2px solid var(--brand-cyan);
+}
+
+.panoramic-stage-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panoramic-hero-canvas {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panoramic-bottom-rail {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--pano-cols, 2), minmax(0, 1fr));
+  gap: 52px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.panoramic-bottom-rail .open-point-item {
+  border-top: none;
+  padding: 2px 0 0;
+  gap: 6px;
+}
+
+.panoramic-bottom-rail .open-point-item::before {
+  top: -17px;
+}
+
+.panoramic-bottom-rail .open-point-title {
+  font-size: 21px;
+}
+
+.panoramic-bottom-rail .open-point-body {
+  font-size: 16.2px;
+  line-height: 1.56;
+}
+
+/* ==========================================================================
+   版式 3：无框饱满三线对比矩阵 (comparison-matrix)
    ========================================================================== */
 .comparison-table-wrap {
   flex: 1;
@@ -450,20 +546,20 @@ body.is-fullscreen .ppt-slide {
 .comparison-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 18.5px;
+  font-size: 18px;
 }
 
 .comparison-table th,
 .comparison-table td {
-  padding: 25px 22px;
+  padding: 24px 20px;
   text-align: left;
   border-bottom: 1px solid var(--rule-ink);
   line-height: 1.48;
 }
 
 .comparison-table th {
-  font-size: 17px;
-  font-weight: 760;
+  font-size: 16.5px;
+  font-weight: 700;
   color: var(--ink-muted);
   border-bottom: 2px solid var(--ink-strong);
   padding-bottom: 16px;
@@ -471,7 +567,7 @@ body.is-fullscreen .ppt-slide {
 
 .comparison-table td:first-child,
 .comparison-table th:first-child {
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink-strong);
   width: 18%;
   padding-left: 0;
@@ -483,8 +579,8 @@ body.is-fullscreen .ppt-slide {
 
 .comparison-table .is-highlight-col {
   color: var(--ink-strong);
-  font-weight: 750;
-  background: linear-gradient(90deg, rgba(30, 94, 255, 0.06), rgba(99, 68, 245, 0.035));
+  font-weight: 700;
+  background: linear-gradient(90deg, rgba(59, 78, 255, 0.05), rgba(20, 184, 212, 0.025));
 }
 
 .comparison-table th.is-highlight-col {
@@ -493,34 +589,34 @@ body.is-fullscreen .ppt-slide {
 }
 
 /* ==========================================================================
-   版式 3：画廊封底 (closing-cta)
+   版式 4：画廊封底 (closing-cta)
    ========================================================================== */
 .closing-open-stage {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 64px;
+  gap: 72px;
 }
 
 .closing-left {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 26px;
   max-width: 1180px;
 }
 
 .closing-title {
-  font-size: 56px;
-  font-weight: 850;
-  line-height: 1.18;
-  letter-spacing: -0.028em;
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
   color: var(--ink-strong);
 }
 
 .closing-subtitle {
-  font-size: 23px;
+  font-size: 22px;
   color: var(--ink-muted);
   line-height: 1.58;
 }
@@ -531,9 +627,8 @@ body.is-fullscreen .ppt-slide {
   align-items: center;
   gap: 16px;
   flex-shrink: 0;
-  padding: 40px 52px;
-  border-radius: var(--radius-xl);
-  background: var(--stage-tonal-bg);
+  padding: 20px;
+  background: transparent;
 }
 
 .ppt-slide[data-layout="closing-cta"] .slide-brand-lockup {
@@ -541,26 +636,24 @@ body.is-fullscreen .ppt-slide {
 }
 
 .closing-qr-minimal img {
-  width: 224px;
-  height: 224px;
+  width: 212px;
+  height: 212px;
   object-fit: contain;
-  padding: 16px;
-  background: #FFFFFF;
-  border-radius: 0;
-  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  display: block;
 }
 
 .closing-qr-label {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
-  color: var(--ink-body);
+  color: var(--ink-strong);
+  letter-spacing: 0.02em;
 }
 
 /* 底部单句核心结论 */
 .slide-callout {
-  padding: 14px 22px;
-  border-left: 3px solid var(--brand-primary);
-  background: linear-gradient(90deg, rgba(241, 246, 255, 0.8), rgba(255, 255, 255, 0));
+  padding: 12px 0 12px 20px;
+  border-left: 2.5px solid var(--brand-primary);
+  background: transparent;
   display: flex;
   align-items: baseline;
   gap: 14px;
@@ -568,34 +661,34 @@ body.is-fullscreen .ppt-slide {
 }
 
 .slide-callout-badge {
-  font-size: 15px;
-  font-weight: 800;
+  font-size: 14.5px;
+  font-weight: 700;
   color: var(--brand-primary);
   white-space: nowrap;
 }
 
 .slide-callout-text {
-  font-size: 18px;
-  font-weight: 550;
+  font-size: 17.5px;
+  font-weight: 500;
   color: var(--ink-strong);
-  line-height: 1.48;
+  line-height: 1.5;
 }
 
 /* 页脚信息栏 */
 .slide-footbar {
-  margin-top: 18px;
+  margin-top: 16px;
   padding-top: 12px;
   border-top: 1px solid var(--rule-ink);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--ink-faint);
   flex-shrink: 0;
 }
 
 .slide-footbar-num {
   font-family: var(--font-mono);
-  font-weight: 650;
+  font-weight: 600;
   color: var(--ink-muted);
 }
