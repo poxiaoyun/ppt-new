@@ -21,12 +21,13 @@
    - 每个 `PageSpec` 由正交数据槽位组成：`eyebrow`、`title`（可选 `useGlobalTitle` 绑定全局标题）、`subtitle`、`lead`、`metrics[]`、`cards[]`（在无框模式下投影为最多 2 个细线底纹论点柱）、`table`、`callout` 以及 `media`（方位 `position`、比例 `ratio`、来源 `sourceType`、矢量图 `diagramId` / 图片 `imageUrl`、裁切 `fit`、缩放 `zoom`、焦点 `focalX/focalY`、外框 `frame`、图注 `caption`）。
    - 切换 `layout`、`columns` 或 `media.position` 只改变布局容器投影，不清空未在当前版式显示的槽位数据。
 
-4. **媒体比例与紧致视口契约**
-   - **矢量架构图（`js/diagrams.js`）**：全部 16 幅工业级矢量图通过 `TIGHT_VIEWBOX` 精确裁剪外围无效空白，使 SVG 在 `media-slot-box` 柔和底纹舞台中满幅呈现，同时通过 `ALIASES` 兼容历史工程文件中的旧 `diagramId`。
-   - **产品界面截图**：`media-frame[data-media-kind="image"]` 按图片原生宽高比自适应高度（`height: auto; max-height: 100%`），浏览器视窗外壳紧贴截图边缘，杜绝窗口内上下留白或比例拉伸变形。
+4. **媒体比例、主题换肤联动与统一光学视口契约**
+   - **矢量架构图（`js/diagrams.js`）**：全部 20 幅工业级矢量图全面绑定 CSS 主题变量（`var(--brand-primary / --brand-accent / --brand-cyan / --brand-secondary)`），切换全局主题预设时与全站版式 100% 实时联动换肤；`TIGHT_VIEWBOX` 统一规范在 `800 ~ 890` 光学视口宽度带，确保跨页图内字号标尺严格一致。
+   - **真去卡片化舞台**：矢量图容器 `media-slot-box[data-media-kind="diagram"]` 与论点栏、数字轨全面采用纯透明基底 + `1px` 建筑基准细线 + 官方 Logo 衍生的「破晓双脉」不对称双胶囊超级符号，无灰蓝圆角色块堆叠。
+   - **产品界面截图**：`media-frame[data-media-kind="image"]` 按图片原生宽高比自适应高度（`height: auto; max-height: 100%`），浏览器视窗外壳紧贴截图边缘。
 
 5. **持久化与导出边界**
-   - 自动草稿优先写入浏览器 `IndexedDB`（当前版本 `pxs_presentation_studio_v9`），规避上传多张高分截图触发 `localStorage` 5MB 配额溢出；不可用时降级到 `localStorage`。
+   - 自动草稿优先写入浏览器 `IndexedDB`（当前版本 `pxs_presentation_studio_v12`），规避上传多张高分截图触发 `localStorage` 5MB 配额溢出；不可用时降级到 `localStorage`。
    - 本地工程文件支持 `File System Access API` 原地覆写保存 `.json` 与传统下载/导入回退。
    - 全部核心 JS 模块采用自注册工厂模式（`NS.__sources`），使「导出独立展示版 HTML」即使在 `file://` 协议下也能离线内联样式、脚本、状态与转嵌为 DataURL 的本地图片，输出只读单文件 HTML（`__PXS_READONLY_EXPORT__ = true`）。
    - 打印导出通过动态注入 `@page` 规格（PPT 模式 `1920px × 1080px` 无边距；白皮书彩页模式 `A4 portrait` 无边距）输出原生矢量 PDF。

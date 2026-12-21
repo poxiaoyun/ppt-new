@@ -1,6 +1,6 @@
 /* ==========================================================================
-   饱满书籍级 A4 产品白皮书彩页全局样式 (brochure.css)
-   全局比例：紧凑版心 · 柔和底纹视觉舞台 · 截图零白边贴合 · 矢量图紧致全幅撑满
+   破晓双脉 · 瑞士现代出版级 A4 产品白皮书彩页样式 (brochure.css)
+   核心特征：零色块盒子 · 四级清晰字号梯度 · 上下图文交替网格 · 1px 建筑基准线
    ========================================================================== */
 
 .brochure-deck-stack {
@@ -19,7 +19,7 @@
   background: var(--surface-canvas);
   border-radius: 4px;
   box-shadow: var(--shadow-stage);
-  padding: 36px 46px 28px;
+  padding: 36px 48px 28px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -53,13 +53,13 @@ body.is-editing .brochure-page.is-selected-page {
 }
 
 .wp-header-brand img {
-  height: 18px;
+  height: 17px;
   width: auto;
 }
 
 .wp-header-brand-text {
   font-size: 11.5px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink-strong);
 }
 
@@ -74,19 +74,19 @@ body.is-editing .brochure-page.is-selected-page {
 .wp-header-chapter {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--brand-primary);
   letter-spacing: 0.06em;
 }
 
 /* 首屏书刊头 */
 .wp-masthead {
-  padding-bottom: 16px;
-  margin-bottom: 16px;
-  border-bottom: 1.8px solid var(--ink-strong);
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--ink-strong);
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
@@ -103,78 +103,96 @@ body.is-editing .brochure-page.is-selected-page {
 }
 
 .wp-masthead-brand img {
-  height: 28px;
+  height: 26px;
   width: auto;
 }
 
 .wp-masthead-brand-name {
-  font-size: 15px;
-  font-weight: 820;
+  font-size: 14.5px;
+  font-weight: 700;
   color: var(--ink-strong);
 }
 
 .wp-masthead-badge {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--brand-primary);
 }
 
 .wp-masthead-title {
-  font-size: 29px;
-  font-weight: 850;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.22;
   color: var(--ink-strong);
 }
 
 .wp-masthead-subtitle {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--ink-muted);
   line-height: 1.54;
 }
 
-/* 章节核心观点标题 */
+/* 章节核心观点标题（第一级字阶：22.5px / 700） */
 .wp-heading {
-  margin-bottom: 13px;
+  margin-bottom: 12px;
   flex-shrink: 0;
+}
+
+.wp-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+
+.wp-eyebrow-row .dawn-pulse-mark::before {
+  width: 2.5px;
+  height: 11px;
+}
+
+.wp-eyebrow-row .dawn-pulse-mark::after {
+  width: 2.5px;
+  height: 6.5px;
 }
 
 .wp-eyebrow {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  font-weight: 750;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--brand-primary);
-  margin-bottom: 4px;
 }
 
 .wp-title {
-  font-size: 22.5px;
-  font-weight: 840;
+  font-size: 22px;
+  font-weight: 700;
   color: var(--ink-strong);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.018em;
   line-height: 1.3;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .wp-subtitle {
-  font-size: 12.8px;
+  font-size: 12.2px;
+  font-weight: 400;
   color: var(--ink-muted);
-  line-height: 1.55;
+  line-height: 1.52;
 }
 
-/* 围绕核心观点展开的深度白皮书正文段落 */
+/* 第二级字阶：无底框瑞士出版级导语（13.4px / 500，显著高于正文 11.6px，零色块底垫） */
 .wp-lead {
-  padding: 11px 16px;
-  border-left: 2.5px solid var(--brand-primary);
-  background: linear-gradient(90deg, rgba(241, 246, 255, 0.72) 0%, rgba(248, 250, 252, 0.15) 100%);
-  font-size: 12.6px;
-  color: var(--ink-body);
-  line-height: 1.76;
-  margin-bottom: 16px;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--brand-primary);
+  background: transparent;
+  font-size: 13.2px;
+  font-weight: 500;
+  color: var(--ink-heading);
+  line-height: 1.72;
+  margin-bottom: 14px;
   flex-shrink: 0;
 }
 
@@ -225,11 +243,21 @@ body.is-editing .brochure-page.is-selected-page {
   flex-direction: column;
 }
 
-.wp-body[data-media-pos="bottom"] .wp-media-pane,
+/* 无框插画舞台：上下以极细 1px 建筑基准线收束，无灰蓝大圆角盒 */
+.wp-body[data-media-pos="bottom"] .wp-media-pane {
+  flex: 1 1 auto;
+  min-height: 210px;
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule-ink);
+}
+
 .wp-body[data-media-pos="top"] .wp-media-pane {
   flex: 1 1 auto;
-  min-height: 220px;
+  min-height: 210px;
   width: 100%;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule-ink);
 }
 
 .wp-body[data-media-pos="right"] .wp-media-pane,
@@ -252,25 +280,28 @@ body.is-editing .brochure-page.is-selected-page {
 }
 
 .wp-media-pane .media-slot-box {
-  padding: 14px 18px;
-  border-radius: 16px;
+  padding: 6px 4px;
+  background: transparent;
+  border-radius: 0;
 }
 
 .wp-media-pane .media-caption {
-  font-size: 10.5px;
+  font-size: 10.2px;
+  color: var(--ink-faint);
+  letter-spacing: 0.01em;
   margin-top: 6px;
 }
 
-/* 彩页纪念碑数字 */
+/* 彩页纪念碑数字轨（无底色盒，上下 1px 细线 + 竖向中分细线） */
 .wp-metrics {
   display: grid;
   grid-template-columns: repeat(var(--metric-cols, 2), minmax(0, 1fr));
   gap: 20px;
   flex-shrink: 0;
-  padding: 10px 16px;
-  border-radius: var(--radius-md);
-  background: var(--column-tonal-bg);
-  border-top: 1.5px solid rgba(30, 94, 255, 0.2);
+  padding: 10px 0;
+  background: transparent;
+  border-top: 1.5px solid var(--ink-strong);
+  border-bottom: 1px solid var(--rule-ink);
 }
 
 .wp-metric-item {
@@ -279,87 +310,95 @@ body.is-editing .brochure-page.is-selected-page {
   gap: 2px;
 }
 
+.wp-metric-item + .wp-metric-item {
+  padding-left: 18px;
+  border-left: 1px solid var(--rule-ink);
+}
+
 .wp-metric-val {
-  font-size: 29px;
-  font-weight: 850;
-  letter-spacing: -0.03em;
-  background: linear-gradient(125deg, #090E1A 15%, var(--brand-primary) 75%, var(--brand-accent) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  color: var(--ink-strong);
   line-height: 1.15;
 }
 
 .wp-metric-label {
-  font-size: 12.2px;
-  font-weight: 750;
+  font-size: 12px;
+  font-weight: 700;
   color: var(--ink-strong);
 }
 
 .wp-metric-note {
-  font-size: 10.8px;
+  font-size: 10.5px;
   color: var(--ink-muted);
 }
 
-/* 无框柔和底纹论点柱 */
+/* 无框瑞士双栏论点（第三/四级字阶：14.8px 标题 / 11.6px 正文，零灰蓝底块） */
 .wp-points {
   display: grid;
   grid-template-columns: repeat(var(--card-cols, 2), minmax(0, 1fr));
-  gap: 18px;
+  gap: 24px;
   align-items: stretch;
   flex: 0 0 auto;
 }
 
 .wp-point {
   position: relative;
-  padding: 14px 16px;
-  border-top: 1.8px solid rgba(15, 23, 42, 0.12);
-  background: var(--column-tonal-bg);
-  border-radius: 0 0 10px 10px;
+  padding: 12px 2px 4px 0;
+  border-top: 1px solid var(--rule-strong);
+  background: transparent;
+  border-radius: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .wp-point::before {
   content: "";
   position: absolute;
-  top: -2px;
+  top: -1.5px;
   left: 0;
-  width: 36px;
+  width: 30px;
   height: 2px;
-  background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
+  background: linear-gradient(
+    90deg,
+    var(--brand-primary) 0 19px,
+    transparent 19px 22px,
+    var(--brand-cyan) 22px 30px
+  );
 }
 
 .wp-point-meta {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 10.8px;
+  gap: 7px;
+  font-size: 10.5px;
 }
 
 .wp-point-num {
   font-family: var(--font-mono);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--brand-primary);
 }
 
 .wp-point-tag {
-  font-weight: 650;
+  font-weight: 600;
   color: var(--ink-muted);
 }
 
 .wp-point-title {
-  font-size: 14.5px;
-  font-weight: 780;
+  font-size: 14.6px;
+  font-weight: 700;
   color: var(--ink-strong);
   line-height: 1.36;
 }
 
 .wp-point-body {
-  font-size: 12px;
+  font-size: 11.6px;
+  font-weight: 400;
   color: var(--ink-body);
-  line-height: 1.7;
+  line-height: 1.66;
 }
 
 /* 无框三线表 */
@@ -371,12 +410,12 @@ body.is-editing .brochure-page.is-selected-page {
 .wp-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11.4px;
+  font-size: 11.2px;
 }
 
 .wp-table th,
 .wp-table td {
-  padding: 10px 10px;
+  padding: 9px 10px;
   border-bottom: 1px solid var(--rule-ink);
   text-align: left;
   line-height: 1.48;
@@ -384,7 +423,7 @@ body.is-editing .brochure-page.is-selected-page {
 
 .wp-table th {
   color: var(--ink-muted);
-  font-weight: 750;
+  font-weight: 700;
   border-bottom: 1.5px solid var(--ink-strong);
 }
 
@@ -392,7 +431,7 @@ body.is-editing .brochure-page.is-selected-page {
 .wp-table th:first-child {
   padding-left: 0;
   color: var(--ink-strong);
-  font-weight: 750;
+  font-weight: 700;
 }
 
 .wp-table td {
@@ -402,7 +441,7 @@ body.is-editing .brochure-page.is-selected-page {
 .wp-table .is-highlight-col {
   color: var(--ink-strong);
   font-weight: 700;
-  background: rgba(30, 94, 255, 0.045);
+  background: rgba(59, 78, 255, 0.04);
 }
 
 .wp-table th.is-highlight-col {
@@ -411,9 +450,9 @@ body.is-editing .brochure-page.is-selected-page {
 }
 
 .wp-callout {
-  padding: 8px 14px;
-  border-left: 2.5px solid var(--brand-primary);
-  background: linear-gradient(90deg, rgba(241, 246, 255, 0.7), transparent);
+  padding: 6px 0 6px 12px;
+  border-left: 2px solid var(--brand-primary);
+  background: transparent;
   display: flex;
   align-items: baseline;
   gap: 8px;
@@ -423,21 +462,21 @@ body.is-editing .brochure-page.is-selected-page {
 
 .wp-callout-badge {
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--brand-primary);
   white-space: nowrap;
 }
 
 .wp-callout-text {
-  font-size: 11.5px;
-  font-weight: 550;
+  font-size: 11.4px;
+  font-weight: 500;
   color: var(--ink-strong);
   line-height: 1.52;
 }
 
 .wp-closing-cta {
-  margin-top: 12px;
-  padding-top: 14px;
+  margin-top: 10px;
+  padding-top: 12px;
   border-top: 1px solid var(--rule-strong);
   display: flex;
   align-items: center;
@@ -449,12 +488,12 @@ body.is-editing .brochure-page.is-selected-page {
 .wp-closing-info {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .wp-closing-title {
-  font-size: 13.8px;
-  font-weight: 820;
+  font-size: 13.5px;
+  font-weight: 700;
   color: var(--ink-strong);
 }
 
@@ -464,20 +503,25 @@ body.is-editing .brochure-page.is-selected-page {
   gap: 12px;
 }
 
+.wp-closing-qr .qr-architectural-frame {
+  padding: 6px;
+}
+
 .wp-closing-qr img {
-  width: 64px;
-  height: 64px;
+  width: 58px;
+  height: 58px;
   object-fit: contain;
+  display: block;
 }
 
 .wp-footer {
   margin-top: auto;
-  padding-top: 9px;
+  padding-top: 8px;
   border-top: 1px solid var(--rule-ink);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 9.8px;
+  font-size: 9.6px;
   color: var(--ink-faint);
   flex-shrink: 0;
 }

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   无框建筑感双画幅渲染引擎 (renderer.js)
-   设计准则：去卡片框 · 每页聚焦 1 个核心观点并围绕其深度阐释 · 最多 2 个无框支撑论点
+   破晓双脉 · 纯白精密建筑画廊双画幅渲染引擎 (renderer.js)
+   设计准则：真去卡片化 · 1px 建筑基准细线 · 破晓双脉超级符号 · 天幕全幅舞台 · 单页 ≤2 论点
    ========================================================================== */
 
 (function register(global, factory) {
@@ -17,6 +17,17 @@
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="181 242 103 160"><path d="M228 265.5v112.27c0 12.98-10.52 23.5-23.5 23.5S181 390.75 181 377.77V265.5c0-12.98 10.52-23.5 23.5-23.5s23.5 10.52 23.5 23.5z" fill="#46d9eb"/><path d="M283.76 265.74v31c0 12.98-10.52 23.5-23.5 23.5s-23.5-10.52-23.5-23.5v-31c0-12.98 10.52-23.5 23.5-23.5s23.5 10.52 23.5 23.5z" fill="#615dff"/></svg>'
   )}`;
 
+  /* 七大叙事章节首屏建筑水印映射（为章节开篇页注入克制的大尺幅几何序号，建立章节切换呼吸感） */
+  const CHAPTER_OPENER_WATERMARKS = {
+    "ppt-02": "01",
+    "ppt-04": "02",
+    "ppt-06": "03",
+    "ppt-11": "04",
+    "ppt-20": "05",
+    "ppt-22": "06",
+    "ppt-23": "07"
+  };
+
   function esc(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -25,29 +36,146 @@
       .replace(/"/g, "&quot;");
   }
 
-  /* 正文/标题末尾防孤字：把最后几个字符用不可见的 WORD JOINER（U+2060）粘连、空格换为不换行空格，
-     使末行至少保留 4 个字（含拉丁数字时 7 个字符）。直编回写时由 studio 剥离这两种字符，不污染数据。 */
+  /* 核心领域复合词原子表：渲染时在词内插入不可见 WORD JOINER（U+2060），杜绝中文标题与正文将完整专业词拆成两行 */
+  const ATOMIC_TERMS = [
+    "企业级智算平台",
+    "企业级",
+    "智算平台",
+    "智算中心",
+    "智算底座",
+    "大模型",
+    "智能体",
+    "安全合规",
+    "合规护栏",
+    "护栏",
+    "一键",
+    "实例",
+    "块设备",
+    "国密",
+    "三档",
+    "三阶",
+    "离线许可",
+    "独立结算",
+    "结算中心",
+    "数字孪生",
+    "复式账簿",
+    "冷启动",
+    "双向",
+    "看板",
+    "工作台",
+    "训推",
+    "语料",
+    "管理侧",
+    "使用侧",
+    "运营侧",
+    "多中心",
+    "利用率",
+    "消纳率",
+    "健康度",
+    "异构",
+    "私有化",
+    "专有云",
+    "工程"
+  ];
+
+  /* 正文/标题防孤字与防拆词：直编回写时由 studio 统一剥离 U+2060 与 U+00A0，零污染底层数据 */
   function glueTail(str) {
-    const chars = Array.from(String(str ?? ""));
-    if (chars.length < 8) return chars.join("");
-    let n = 4;
-    if (/[0-9A-Za-z%+]/.test(chars.slice(-n).join(""))) n = 7;
-    const head = chars.slice(0, -n).join("");
-    const tail = chars
-      .slice(-n)
-      .map((ch) => (ch === " " ? "\u00A0" : ch))
-      .join("\u2060");
-    return head + tail;
+    const raw = String(str ?? "");
+    const chars = Array.from(raw);
+    if (chars.length === 0) return "";
+
+    const joinAfter = new Array(chars.length).fill(false);
+    const nbspAt = new Array(chars.length).fill(false);
+
+    if (chars.length >= 8) {
+      let n = 4;
+      if (/[0-9A-Za-z%+]/.test(chars.slice(-n).join(""))) n = 7;
+      for (let i = chars.length - n; i < chars.length; i += 1) {
+        if (chars[i] === " ") nbspAt[i] = true;
+        if (i < chars.length - 1) joinAfter[i] = true;
+      }
+    }
+
+    for (const term of ATOMIC_TERMS) {
+      const tChars = Array.from(term);
+      if (tChars.length < 2 || tChars.length > chars.length) continue;
+      for (let i = 0; i <= chars.length - tChars.length; i += 1) {
+        let match = true;
+        for (let k = 0; k < tChars.length; k += 1) {
+          if (chars[i + k] !== tChars[k]) {
+            match = false;
+            break;
+          }
+        }
+        if (match) {
+          for (let k = 0; k < tChars.length - 1; k += 1) {
+            joinAfter[i + k] = true;
+          }
+        }
+      }
+    }
+
+    for (let i = 0; i < chars.length - 2; i += 1) {
+      if (/[0-9%+~]/.test(chars[i]) && chars[i + 1] === " " && /[卡倍周天秒套类端层档阶条个张所]/.test(chars[i + 2])) {
+        nbspAt[i + 1] = true;
+        joinAfter[i] = true;
+        joinAfter[i + 1] = true;
+      }
+    }
+
+    let out = "";
+    for (let i = 0; i < chars.length; i += 1) {
+      out += nbspAt[i] ? "\u00A0" : chars[i];
+      if (i < chars.length - 1 && joinAfter[i]) {
+        out += "\u2060";
+      }
+    }
+    return out;
   }
 
   function escT(str) {
     return esc(glueTail(str));
   }
 
+  /* 纪念碑大数字与单位分离排印（仅非编辑态启用：深墨黑几何数字 + 品牌电光蓝单位，解决中西混排负字距挤压） */
+  function formatMetricValueHtml(val, isEditing) {
+    const raw = String(val ?? "").trim();
+    if (isEditing || !raw) return esc(raw);
+    const m = raw.match(/^([+-]?\d[\d,.~～\s-]*\d|[+-]?\d+)(.*)$/);
+    if (!m || !m[2] || !m[2].trim()) {
+      return esc(raw);
+    }
+    return `${esc(m[1])}<span class="metric-unit-accent">${esc(m[2])}</span>`;
+  }
+
+  /* 主标题双阶焦点提亮（仅非编辑态启用：提亮短主题冒号前缀与关键量化数字，建立 3 秒第一视觉落点） */
+  function formatHeadlineHtml(title, isEditing) {
+    const raw = String(title ?? "");
+    if (isEditing || !raw) return escT(raw);
+
+    let prefixHtml = "";
+    let rest = raw;
+    const colonIdx = raw.indexOf("：");
+    if (colonIdx > 0 && colonIdx <= 11) {
+      prefixHtml = `<span class="title-prefix-accent">${escT(raw.slice(0, colonIdx + 1))}</span>`;
+      rest = raw.slice(colonIdx + 1);
+    }
+
+    const numTokenRe = /([+-]?<\s*\d+%|\d+(?:\s*[~～-]\s*\d+)?\s*(?:%\+|%|倍|卡|周|亿\+|亿|分钟|个?月|\+))/g;
+    const parts = rest.split(numTokenRe);
+    if (parts.length === 1) {
+      return prefixHtml + escT(rest);
+    }
+    const bodyHtml = parts
+      .map((part, idx) => (idx % 2 === 1 ? `<span class="title-num-accent">${esc(part)}</span>` : escT(part)))
+      .join("");
+    return prefixHtml + bodyHtml;
+  }
+
   function hexToRgba(hex, alpha) {
     const clean = String(hex || "").replace("#", "").trim();
     if (!/^[0-9a-fA-F]{6}$/.test(clean)) {
-      return `rgba(30, 94, 255, ${alpha})`;
+      return `rgba(59, 78, 255, ${alpha})`;
     }
     const r = parseInt(clean.slice(0, 2), 16);
     const g = parseInt(clean.slice(2, 4), 16);
@@ -61,10 +189,10 @@
       return globalConfig.customColors;
     }
     return presets[globalConfig.themePreset] || presets["aurora-xiaoshi"] || {
-      primary: "#1E5EFF",
-      secondary: "#0D9488",
-      accent: "#6344F5",
-      cyan: "#06B6D4"
+      primary: "#3B4EFF",
+      secondary: "#0E9F9A",
+      accent: "#615DFF",
+      cyan: "#14B8D4"
     };
   }
 
@@ -76,10 +204,10 @@
     el.style.setProperty("--brand-secondary", c.secondary);
     el.style.setProperty("--brand-accent", c.accent);
     el.style.setProperty("--brand-cyan", c.cyan || c.primary);
-    el.style.setProperty("--wash-primary", hexToRgba(c.primary, 0.075));
-    el.style.setProperty("--wash-secondary", hexToRgba(c.secondary, 0.065));
-    el.style.setProperty("--wash-accent", hexToRgba(c.accent, 0.07));
-    el.style.setProperty("--wash-cyan", hexToRgba(c.cyan || c.primary, 0.08));
+    el.style.setProperty("--wash-primary", hexToRgba(c.primary, 0.052));
+    el.style.setProperty("--wash-secondary", hexToRgba(c.secondary, 0.048));
+    el.style.setProperty("--wash-accent", hexToRgba(c.accent, 0.055));
+    el.style.setProperty("--wash-cyan", hexToRgba(c.cyan || c.primary, 0.058));
   }
 
   function editAttr(isEditing, mode, pageId, path) {
@@ -102,11 +230,10 @@
     return `<img src="${src}" alt="${esc(globalConfig.brandName)}" ${className ? `class="${esc(className)}"` : ""} onerror="if(this.src!=='${fallback}')this.src='${fallback}'"/>`;
   }
 
-  /* 浏览器壳标题只取图注主语（去掉「Fig xx —」前缀与冒号后的说明），避免与下方图注整句重复 */
   function browserTitleOf(caption, fallback) {
     const src = String(caption || fallback || "");
     const noFig = src.replace(/^Fig\s*\d+\s*[—–-]\s*/i, "");
-    return noFig.split(/[：:]/)[0].trim() || noFig;
+    return noFig.split(/[：:（(]/)[0].trim() || noFig;
   }
 
   function renderMediaSlot(page, mode, isEditing) {
@@ -221,7 +348,7 @@
   }
 
   /* ==========================================================================
-     16:9 无框建筑感 PPT 单页渲染
+     16:9 破晓双脉建筑画廊 PPT 单页渲染
      ========================================================================== */
   function renderPPTSlide(page, pageNumber, totalPages, globalConfig, opts) {
     const isEditing = Boolean(opts && opts.isEditing);
@@ -236,14 +363,19 @@
       : editAttr(isEditing, mode, page.id, "subtitle");
 
     const auroraHtml = `<div class="page-aurora" data-accent="${esc(page.accentTone || "auto")}"></div>`;
+    const watermarkCode = CHAPTER_OPENER_WATERMARKS[page.id];
+    const watermarkHtml = watermarkCode
+      ? `<div class="slide-chapter-watermark" aria-hidden="true">${esc(watermarkCode)}</div>`
+      : "";
     const numStr = String(pageNumber).padStart(2, "0");
 
     const topbarHtml = `
       <header class="slide-topbar">
         <div class="slide-eyebrow-group">
+          <span class="dawn-pulse-mark" aria-hidden="true"></span>
           <span class="slide-index-mono">${numStr}</span>
-          <span class="slide-eyebrow-rule"></span>
           <span class="slide-chapter-label" ${editAttr(isEditing, mode, page.id, "chapter")}>${esc(page.chapter)}</span>
+          <span class="slide-eyebrow-sep" aria-hidden="true">/</span>
           <span class="slide-eyebrow-text" ${editAttr(isEditing, mode, page.id, "eyebrow")}>${esc(page.eyebrow)}</span>
         </div>
         ${
@@ -357,15 +489,17 @@
                   : ""
               }
               <div class="editorial-spec-line" style="margin-top:12px;gap:32px;">
-                <span class="editorial-spec-item" style="font-size:16px;"><span class="editorial-spec-key">官方网站</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "website")}>${esc(globalConfig.website)}</span></span>
-                <span class="editorial-spec-item" style="font-size:16px;"><span class="editorial-spec-key">商务邮箱</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "email")}>${esc(globalConfig.email)}</span></span>
-                <span class="editorial-spec-item" style="font-size:16px;"><span class="editorial-spec-key">咨询专线</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "phone")}>${esc(globalConfig.phone)}</span></span>
+                <span class="editorial-spec-item" style="font-size:15.5px;"><span class="editorial-spec-key">官方网站</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "website")}>${esc(globalConfig.website)}</span></span>
+                <span class="editorial-spec-item" style="font-size:15.5px;"><span class="editorial-spec-key">商务邮箱</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "email")}>${esc(globalConfig.email)}</span></span>
+                <span class="editorial-spec-item" style="font-size:15.5px;"><span class="editorial-spec-key">咨询专线</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "phone")}>${esc(globalConfig.phone)}</span></span>
               </div>
             </div>
             ${
               globalConfig.qrCodeUrl
                 ? `<div class="closing-qr-minimal">
-                    <img src="${esc(globalConfig.qrCodeUrl)}" alt="联系二维码"/>
+                    <div class="qr-architectural-frame">
+                      <img src="${esc(globalConfig.qrCodeUrl)}" alt="联系二维码"/>
+                    </div>
                     <div class="closing-qr-label" ${globalEditAttr(isEditing, "qrCodeLabel")}>${esc(globalConfig.qrCodeLabel)}</div>
                   </div>`
                 : ""
@@ -378,7 +512,7 @@
 
     const headingHtml = `
       <div class="slide-heading">
-        <h2 class="slide-title" ${titleAttr}>${escT(displayTitle)}</h2>
+        <h2 class="slide-title" ${titleAttr}>${formatHeadlineHtml(displayTitle, isEditing)}</h2>
         ${displaySubtitle || isEditing ? `<p class="slide-subtitle" ${subtitleAttr}>${escT(displaySubtitle)}</p>` : ""}
       </div>
     `;
@@ -396,7 +530,7 @@
             ${page.metrics
               .map(
                 (m, mi) => `<div class="open-metric-item">
-                  <div class="open-metric-value" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.value`)}>${esc(m.value)}</div>
+                  <div class="open-metric-value" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.value`)}>${formatMetricValueHtml(m.value, isEditing)}</div>
                   <div class="open-metric-label" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.label`)}>${escT(m.label)}</div>
                   <div class="open-metric-note" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.note`)}>${escT(m.note)}</div>
                 </div>`
@@ -405,36 +539,65 @@
           </div>`
         : "";
 
+    const renderPointItemsHtml = () => {
+      if (!page.cards || page.cards.length === 0) return "";
+      return page.cards
+        .map(
+          (c, ci) => `
+          <article class="open-point-item">
+            <div class="open-point-meta">
+              <span class="open-point-num">${String(ci + 1).padStart(2, "0")}</span>
+              ${
+                c.tag || isEditing
+                  ? `<span class="open-point-tag" ${editAttr(isEditing, mode, page.id, `cards.${ci}.tag`)}>${esc(c.tag || "论点")}</span>`
+                  : ""
+              }
+            </div>
+            <h3 class="open-point-title" ${editAttr(isEditing, mode, page.id, `cards.${ci}.title`)}>${escT(c.title)}</h3>
+            <p class="open-point-body" ${editAttr(isEditing, mode, page.id, `cards.${ci}.body`)}>${escT(c.body)}</p>
+            ${
+              Array.isArray(c.kv) && c.kv.length > 0
+                ? renderSpecLine(c.kv, isEditing, mode, page.id, `cards.${ci}.kv`, 14.5)
+                : ""
+            }
+          </article>
+        `
+        )
+        .join("");
+    };
+
+    /* 3. 天幕全幅架构舞台 (panoramic-stage) —— 释放全宽视觉张力的高潮版式 */
+    if (page.layout === "panoramic-stage") {
+      const panoCols = Math.max(1, Math.min(2, (page.cards && page.cards.length) || 2));
+      return `
+        <section class="ppt-slide" data-layout="panoramic-stage" data-page-id="${esc(page.id)}">
+          ${auroraHtml}
+          ${watermarkHtml}
+          ${topbarHtml}
+          ${headingHtml}
+          <div class="panoramic-stage-wrap">
+            ${
+              page.media && page.media.position !== "none"
+                ? `<div class="panoramic-hero-canvas">${renderMediaSlot(page, mode, isEditing)}</div>`
+                : ""
+            }
+            ${metricsHtml}
+            ${
+              page.cards && page.cards.length > 0
+                ? `<div class="panoramic-bottom-rail" style="--pano-cols:${panoCols};">${renderPointItemsHtml()}</div>`
+                : ""
+            }
+          </div>
+          ${calloutHtml ? `<div style="margin-top:16px;">${calloutHtml}</div>` : ""}
+          ${footbarHtml}
+        </section>
+      `;
+    }
+
     const renderPointsHtml = (colsOverride) => {
       if (!page.cards || page.cards.length === 0) return "";
       const cols = colsOverride || page.columns || 1;
-      return `
-        <div class="open-points-grid" style="--card-cols:${cols};">
-          ${page.cards
-            .map(
-              (c, ci) => `
-              <article class="open-point-item">
-                <div class="open-point-meta">
-                  <span class="open-point-num">${String(ci + 1).padStart(2, "0")}</span>
-                  ${
-                    c.tag || isEditing
-                      ? `<span class="open-point-tag" ${editAttr(isEditing, mode, page.id, `cards.${ci}.tag`)}>${esc(c.tag || "论点")}</span>`
-                      : ""
-                  }
-                </div>
-                <h3 class="open-point-title" ${editAttr(isEditing, mode, page.id, `cards.${ci}.title`)}>${escT(c.title)}</h3>
-                <p class="open-point-body" ${editAttr(isEditing, mode, page.id, `cards.${ci}.body`)}>${escT(c.body)}</p>
-                ${
-                  Array.isArray(c.kv) && c.kv.length > 0
-                    ? renderSpecLine(c.kv, isEditing, mode, page.id, `cards.${ci}.kv`, 14.5)
-                    : ""
-                }
-              </article>
-            `
-            )
-            .join("")}
-        </div>
-      `;
+      return `<div class="open-points-grid" style="--card-cols:${cols};">${renderPointItemsHtml()}</div>`;
     };
 
     const tableHtml = renderTable(page.table, isEditing, mode, page.id, "comparison-table", "comparison-table-wrap");
@@ -443,9 +606,10 @@
     return `
       <section class="ppt-slide" data-layout="${esc(page.layout)}" data-page-id="${esc(page.id)}">
         ${auroraHtml}
+        ${watermarkHtml}
         ${topbarHtml}
         ${headingHtml}
-        <div class="slide-body" data-media-pos="${esc(effectiveMediaPos)}" style="--media-ratio:${(page.media && page.media.ratio) || 52}%;">
+        <div class="slide-body" data-media-pos="${esc(effectiveMediaPos)}" style="--media-ratio:${(page.media && page.media.ratio) || 54}%;">
           <div class="slide-content-pane">
             ${metricsHtml}
             ${tableHtml}
@@ -457,14 +621,14 @@
               : ""
           }
         </div>
-        ${calloutHtml ? `<div style="margin-top:24px;">${calloutHtml}</div>` : ""}
+        ${calloutHtml ? `<div style="margin-top:20px;">${calloutHtml}</div>` : ""}
         ${footbarHtml}
       </section>
     `;
   }
 
   /* ==========================================================================
-     无框瑞士书籍级 A4 白皮书彩页单页渲染
+     无框瑞士出版级 A4 白皮书彩页单页渲染
      ========================================================================== */
   function renderBrochurePage(page, pageNumber, totalPages, globalConfig, opts) {
     const isEditing = Boolean(opts && opts.isEditing);
@@ -505,8 +669,11 @@
             <span class="wp-header-chapter" ${editAttr(isEditing, mode, page.id, "chapter")}>${numStr} / ${esc(page.chapter)}</span>
           </header>
           <div class="wp-heading">
-            <div class="wp-eyebrow" ${editAttr(isEditing, mode, page.id, "eyebrow")}>${esc(page.eyebrow)}</div>
-            <h2 class="wp-title" ${titleAttr}>${escT(displayTitle)}</h2>
+            <div class="wp-eyebrow-row">
+              <span class="dawn-pulse-mark" aria-hidden="true"></span>
+              <div class="wp-eyebrow" ${editAttr(isEditing, mode, page.id, "eyebrow")}>${esc(page.eyebrow)}</div>
+            </div>
+            <h2 class="wp-title" ${titleAttr}>${formatHeadlineHtml(displayTitle, isEditing)}</h2>
             ${displaySubtitle || isEditing ? `<p class="wp-subtitle" ${subtitleAttr}>${escT(displaySubtitle)}</p>` : ""}
           </div>`;
 
@@ -523,7 +690,7 @@
             ${page.metrics
               .map(
                 (m, mi) => `<div class="wp-metric-item">
-                  <div class="wp-metric-val" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.value`)}>${esc(m.value)}</div>
+                  <div class="wp-metric-val" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.value`)}>${formatMetricValueHtml(m.value, isEditing)}</div>
                   <div class="wp-metric-label" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.label`)}>${escT(m.label)}</div>
                   <div class="wp-metric-note" ${editAttr(isEditing, mode, page.id, `metrics.${mi}.note`)}>${escT(m.note)}</div>
                 </div>`
@@ -584,8 +751,10 @@
             ${
               globalConfig.qrCodeUrl
                 ? `<div class="wp-closing-qr">
-                    <span style="font-size:10px;color:#5B6B82;max-width:96px;text-align:right;" ${globalEditAttr(isEditing, "qrCodeLabel")}>${esc(globalConfig.qrCodeLabel)}</span>
-                    <img src="${esc(globalConfig.qrCodeUrl)}" alt="联系二维码"/>
+                    <span style="font-size:10px;color:#56667E;max-width:98px;text-align:right;" ${globalEditAttr(isEditing, "qrCodeLabel")}>${esc(globalConfig.qrCodeLabel)}</span>
+                    <div class="qr-architectural-frame">
+                      <img src="${esc(globalConfig.qrCodeUrl)}" alt="联系二维码"/>
+                    </div>
                   </div>`
                 : ""
             }

@@ -134,6 +134,8 @@ test("标题与正文末尾防孤字：末 4 字（含拉丁数字时 7 字符�
   const closing = PXS.renderPPTSlide(st.pptPages[23], 24, 24, st.globalConfig, { isEditing: false });
   const solution = PXS.renderPPTSlide(st.pptPages[19], 20, 24, st.globalConfig, { isEditing: false });
 
+  const cover = PXS.renderPPTSlide(st.pptPages[0], 1, 24, st.globalConfig, { isEditing: false });
+  assert.ok(cover.includes("企\u2060业\u2060级\u2060智\u2060算\u2060平\u2060台"));
   assert.ok(closing.includes("栈\u2060能\u2060力\u2060。"));
   assert.ok(solution.includes("用\u2060率\u2060\u00A0\u20604\u20600\u2060%\u2060+"));
   assert.equal(store.getPage("ppt", "ppt-24").subtitle, "最快 1~3 个工作日即可在贵方内网实测全栈能力。");
@@ -222,26 +224,51 @@ test("全量 24 页 PPT 与 12 页白皮书彩页渲染无噪点与视觉文案�
   const PXS = loadRuntime();
   const state = PXS.createDefaultState();
 
-  const forbiddenTokens = ["新建", "/api/", "idle-disks", "accelerator_pod_info", "undefined", "NaN", "content-card", "kv-pill"];
+  const forbiddenTokens = [
+    "新建",
+    "/api/",
+    "idle-disks",
+    "accelerator_pod_info",
+    "undefined",
+    "NaN",
+    "content-card",
+    "kv-pill",
+    "钢铁绿城",
+    "区别于全局集群利用率",
+    "Warmup-CSI",
+    "Batch 公平租约",
+    "TCM"
+  ];
+  const stripJoiners = (s) => s.replace(/\u2060/g, "").replace(/\u00A0/g, " ");
 
   state.pptPages.forEach((p, idx) => {
     const html = PXS.renderPPTSlide(p, idx + 1, state.pptPages.length, state.globalConfig, { isEditing: false });
+    const plain = stripJoiners(html);
     assert.ok(html.includes('class="ppt-slide"'));
     for (const token of forbiddenTokens) {
-      assert.equal(html.includes(token), false, `PPT 页 ${p.id} 出现了禁止的内部/噪点词: ${token}`);
+      assert.equal(plain.includes(token), false, `PPT 页 ${p.id} 出现了禁止的内部/噪点词: ${token}`);
     }
   });
 
   state.brochurePages.forEach((p, idx) => {
     const html = PXS.renderBrochurePage(p, idx + 1, state.brochurePages.length, state.globalConfig, { isEditing: false });
+    const plain = stripJoiners(html);
     assert.ok(html.includes('class="brochure-page'));
     for (const token of forbiddenTokens) {
-      assert.equal(html.includes(token), false, `白皮书页 ${p.id} 出现了禁止的内部/噪点词: ${token}`);
+      assert.equal(plain.includes(token), false, `白皮书页 ${p.id} 出现了禁止的内部/噪点词: ${token}`);
     }
   });
 
-  for (const d of PXS.getDiagramCatalog()) {
+  const catalog = PXS.getDiagramCatalog();
+  assert.equal(catalog.length, 20);
+  for (const d of catalog) {
     const svg = PXS.renderDiagram(d.id);
     assert.ok(svg.startsWith("<svg") && svg.endsWith("</svg>"), `矢量图 ${d.id} 输出格式不完整`);
+    assert.equal(svg.includes('viewBox="0 0 900 560"'), false, `矢量图 ${d.id} 未配置 TIGHT_VIEWBOX 紧致视口`);
+    assert.ok(svg.includes("var(--brand-"), `矢量图 ${d.id} 未绑定全局 CSS 品牌主题变量`);
+    const vbMatch = svg.match(/viewBox="([^"]+)"/);
+    assert.ok(vbMatch, `矢量图 ${d.id} 缺少 viewBox`);
+    const vw = Number(vbMatch[1].trim().split(/\s+/)[2]);
+    assert.ok(vw >= 790 && vw <= 910, `矢量图 ${d.id} 光学视口宽度 ${vw} 超出统一标尺区间 [790, 910]`);
   }
 });
