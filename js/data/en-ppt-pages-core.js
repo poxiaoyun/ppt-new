@@ -70,7 +70,7 @@
           id: "p12-m1",
           value: "+40%",
           label: "Higher Effective Cluster Utilization",
-          note: "Eliminates fragmentation & overnight idle dev cards"
+          note: "Multi-pool tidal + sync scheduling + idle sleep vs. static allocation (2025–2026)"
         },
         {
           id: "p12-m2",
@@ -160,7 +160,7 @@
           id: "p14-m1",
           value: "5–8x",
           label: "Faster Large-Model Cold Start & Auto-Scaling",
-          note: "Full-speed peer transfer compresses startup to minutes"
+          note: "Multi-node 100GB+ scale-out vs. single-point storage pull (Q4 2025–Q1 2026)"
         },
         {
           id: "p14-m2",
@@ -237,9 +237,9 @@
       id: "ppt-15-runebox",
       chapter: "Core Capabilities",
       eyebrow: "CORE ENGINE 06 · RUNEBOX CLOUD DEVBOX",
-      title: "RuneBox DevBox: Elastic Compute, Zero-Loss Persistence",
+      title: "RuneBox DevBox: SSH-Direct, Elastic Compute & Zero-Loss Persistence",
       subtitle:
-        "Pairs second-level container startup and elastic GPU resizing with a full VM-grade Linux environment—ending ephemeral container resets.",
+        "Pairs second-level container startup, native IDE SSH access, and elastic GPU resizing with a full VM-grade Linux environment—ending ephemeral container resets.",
       layout: "split-feature",
       columns: 1,
       accentTone: "emerald",

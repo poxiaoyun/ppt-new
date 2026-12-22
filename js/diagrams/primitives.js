@@ -26,7 +26,7 @@
     C_WARN: "#E11D48"
   };
 
-  const { C_PRI, C_ACC, C_CYN, C_SEC, C_INK, C_MUTED, C_WARN } = PALETTE;
+  const { C_PRI, C_ACC, C_CYN, C_SEC, C_INK, C_SLATE, C_MUTED, C_WARN } = PALETTE;
 
   /* 品牌超级符号：破晓不对称双竖圆角胶囊（源自官方 logo.svg 几何比例） */
   function dawnCapsules(cx, cy, hTall) {
@@ -126,12 +126,12 @@
       elbowY !== undefined && elbowY !== dotY
         ? `M ${dotX} ${dotY} L ${kneeX} ${targetY} L ${lineEndX} ${targetY}`
         : `M ${dotX} ${dotY} L ${lineEndX} ${targetY}`;
-    const tagSize = (opts && opts.tagSize) || 10;
-    const titleSize = (opts && opts.titleSize) || 14.5;
-    const descSize = (opts && opts.descSize) || 11.6;
-    const tagDy = opts && opts.tagDy !== undefined ? opts.tagDy : -15;
-    const titleDy = opts && opts.titleDy !== undefined ? opts.titleDy : 4;
-    const descDy = opts && opts.descDy !== undefined ? opts.descDy : 22;
+    const tagSize = (opts && opts.tagSize) || 12;
+    const titleSize = (opts && opts.titleSize) || 15.5;
+    const descSize = (opts && opts.descSize) || 13;
+    const tagDy = opts && opts.tagDy !== undefined ? opts.tagDy : -16;
+    const titleDy = opts && opts.titleDy !== undefined ? opts.titleDy : 5;
+    const descDy = opts && opts.descDy !== undefined ? opts.descDy : 24;
 
     return `
       <g>
@@ -209,14 +209,14 @@
         ${cells.join("")}
         ${
           label
-            ? `<text x="${cx}" y="${cy + half + 24}" text-anchor="middle" fill="${C_INK}" font-size="13.2" font-weight="700">${esc(
+            ? `<text x="${cx}" y="${cy + half + 24}" text-anchor="middle" fill="${C_INK}" font-size="14.4" font-weight="700">${esc(
                 label
               )}</text>`
             : ""
         }
         ${
           subLabel
-            ? `<text x="${cx}" y="${cy + half + 41}" text-anchor="middle" fill="${C_MUTED}" font-size="11">${esc(
+            ? `<text x="${cx}" y="${cy + half + 42}" text-anchor="middle" fill="${C_SLATE}" font-size="12.8">${esc(
                 subLabel
               )}</text>`
             : ""
@@ -227,7 +227,7 @@
 
   function wrapArt(inner, viewBox) {
     const vb = viewBox || "0 0 900 560";
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="破晓石精密架构设计图" style="font-family: Inter, 'SF Pro Display', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; overflow: visible;">
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="破晓石精密架构设计图" style="font-family: Inter, 'SF Pro Display', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; overflow: visible;">
       <defs>
         <filter id="artFloat" x="-40%" y="-40%" width="180%" height="190%">
           <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.06"/>
@@ -356,12 +356,12 @@
 
   const TIGHT_VIEWBOX = {
     "hero-prism": "27 36 800 504",
-    "chasm-ribbon": "57 16 800 454",
+    "chasm-ribbon": "57 16 868 454",
     "xinchuang-ecosystem-orbit": "50 5 800 453",
     "dual-cluster-pulse": "52 80 800 413",
     "three-engines-iso": "22 50 847 492",
     "five-portals-arc": "44 12 812 492",
-    "four-layer-iso": "18 42 862 454",
+    "four-layer-iso": "18 42 1096 454",
     "architecture-tco-curve": "52 46 800 434",
     "silicon-tidal-pool": "22 24 856 442",
     "volcano-gang-matrix": "52 35 800 465",
@@ -398,6 +398,24 @@
     registerDiagrams
   };
 
+  let diagramRenderSeq = 0;
+
+  function scopeSvgDefsIds(svg, prefix) {
+    const idSet = new Set();
+    const idRe = /\bid="([^"]+)"/g;
+    let m;
+    while ((m = idRe.exec(svg)) !== null) {
+      idSet.add(m[1]);
+    }
+    if (idSet.size === 0) return svg;
+    return svg
+      .replace(/\bid="([^"]+)"/g, (full, id) => (idSet.has(id) ? `id="${prefix}${id}"` : full))
+      .replace(/url\(#([^)]+)\)/g, (full, id) => (idSet.has(id) ? `url(#${prefix}${id})` : full))
+      .replace(/\b(href|xlink:href)="#([^"]+)"/g, (full, attr, id) =>
+        idSet.has(id) ? `${attr}="#${prefix}${id}"` : full
+      );
+  }
+
   NS.renderDiagram = function renderDiagram(diagramId, lang) {
     const resolvedId = DIAGRAMS[diagramId] ? diagramId : ALIASES[diagramId] || "hero-prism";
     const rawSvg = DIAGRAMS[resolvedId].render();
@@ -407,6 +425,8 @@
     if (effectiveLang === "en" && typeof NS.localizeDiagramSvg === "function") {
       outSvg = NS.localizeDiagramSvg(resolvedId, outSvg);
     }
+    diagramRenderSeq += 1;
+    outSvg = scopeSvgDefsIds(outSvg, `pxs-${diagramRenderSeq}-`);
     return outSvg;
   };
 
