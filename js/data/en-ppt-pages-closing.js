@@ -29,7 +29,7 @@
           id: "p20-m1",
           value: "+45%",
           label: "Higher Long-Tail & Fragmented Compute Absorption",
-          note: "Combines container GPU leasing + retail Token APIs"
+          note: "Before vs. after adding Token API retail to bare-metal leasing (2025–2026)"
         },
         {
           id: "p20-m2",

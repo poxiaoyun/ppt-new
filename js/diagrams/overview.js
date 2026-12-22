@@ -107,18 +107,18 @@
             })
             .join("")}
           <text x="82" y="62" fill="${C_INK}" font-size="34" font-weight="700" letter-spacing="-0.03em">88%</text>
-          <text x="82" y="84" fill="${C_MUTED}" font-size="12" font-weight="600">企业 AI 试点探索洪流</text>
+          <text x="82" y="84" fill="${C_MUTED}" font-size="12.8" font-weight="600">企业 AI 试点探索洪流</text>
 
           <!-- 上下耗散支流（克制冷灰调） -->
           <path d="M 88 128 C 236 128, 298 80, 448 70 L 448 134 C 308 142, 242 206, 88 206 Z" fill="url(#ribbonLoss)"/>
           <path d="M 88 166 C 232 166, 296 114, 386 104" fill="none" stroke="${C_MUTED}" stroke-width="1.1" stroke-dasharray="3 4" marker-end="url(#arrowSlate)"/>
-          <text x="266" y="42" fill="${C_SLATE}" font-size="13.2" font-weight="700">瓶颈一：异构算力孤岛与空转（利用率 &lt;35%）</text>
-          <text x="266" y="60" fill="${C_MUTED}" font-size="11.4">多品牌 GPU / NPU 割裂，排队与闲置并存</text>
+          <text x="266" y="42" fill="${C_SLATE}" font-size="13.6" font-weight="700">瓶颈一：异构算力孤岛与空转（利用率 &lt;35%）</text>
+          <text x="266" y="60" fill="${C_MUTED}" font-size="12.2">多品牌 GPU / NPU 割裂，排队与闲置并存</text>
 
           <path d="M 88 274 C 242 274, 308 362, 448 380 L 448 450 C 294 434, 230 396, 88 396 Z" fill="url(#ribbonLoss)"/>
           <path d="M 88 334 C 238 334, 304 402, 438 416" fill="none" stroke="${C_MUTED}" stroke-width="1.1" stroke-dasharray="3 4" marker-end="url(#arrowSlate)"/>
-          <text x="288" y="438" fill="${C_SLATE}" font-size="13.2" font-weight="700">瓶颈二：百 GB 冷启动拥塞与商业结算缺位</text>
-          <text x="288" y="456" fill="${C_MUTED}" font-size="11.4">缺国密防拷、安全网关与自动化复式账簿</text>
+          <text x="288" y="438" fill="${C_SLATE}" font-size="13.6" font-weight="700">瓶颈二：百 GB 冷启动拥塞与商业结算缺位</text>
+          <text x="288" y="456" fill="${C_MUTED}" font-size="12.2">缺国密防拷、安全网关与自动化复式账簿</text>
 
           <!-- 中央窄门与破晓放大光束 -->
           <path d="M 88 206 C 245 206, 340 232, 460 235 L 460 265 C 340 268, 245 274, 88 274 Z" fill="url(#ribbonMain)"/>
@@ -128,7 +128,7 @@
 
           <line x1="428" y1="214" x2="428" y2="278" stroke="${C_WARN}" stroke-width="1.2" stroke-dasharray="2 2"/>
           <text x="422" y="216" text-anchor="end" fill="${C_WARN}" font-size="23" font-weight="700">&lt; 10%</text>
-          <text x="422" y="196" text-anchor="end" fill="${C_MUTED}" font-size="11.2" font-weight="600">散件拼凑最终投产率</text>
+          <text x="422" y="196" text-anchor="end" fill="${C_MUTED}" font-size="12.2" font-weight="600">散件拼凑最终投产率</text>
 
           <g filter="url(#artFloat)">
             <rect x="455" y="126" width="32" height="248" rx="16" fill="#FFFFFF" stroke="${C_LINE}" stroke-width="1.2"/>
@@ -136,7 +136,7 @@
             <line x1="471" y1="148" x2="471" y2="352" stroke="${C_CYN}" stroke-width="1.5" stroke-dasharray="3 4"/>
             <circle cx="471" cy="250" r="5.5" fill="${C_CYN}"/>
           </g>
-          <text x="471" y="112" text-anchor="middle" fill="${C_PRI}" font-size="12" font-weight="700" letter-spacing="0.05em">破晓石 2.0 四位一体底座</text>
+          <text x="471" y="112" text-anchor="middle" fill="${C_PRI}" font-size="12.8" font-weight="700" letter-spacing="0.05em">破晓石 2.0 四位一体底座</text>
 
           <line x1="647" y1="150" x2="647" y2="350" stroke="${C_PRI}" stroke-width="2.2"/>
           ${leaderNote(647, 186, 684, "left", C_PRI, "OUTCOME 01", "异构算力利用率 +40%", "多芯池化与潮汐借用")}
@@ -163,7 +163,7 @@
         return wrapArt(`
           <!-- 顶部坐标基准线 -->
           <line x1="64" y1="38" x2="836" y2="38" stroke="${C_LINE}" stroke-width="1"/>
-          <text x="64" y="25" fill="${C_MUTED}" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="600">MULTI-SILICON ABSTRACTION MATRIX · 跨品牌硬件无绑定适配</text>
+          <text x="64" y="25" fill="${C_MUTED}" font-size="12.2" font-family="JetBrains Mono, monospace" font-weight="600">MULTI-SILICON ABSTRACTION MATRIX · 跨品牌硬件无绑定适配</text>
 
           <!-- 上排三枚精密硅晶圆封装体 -->
           ${topDies
@@ -181,8 +181,8 @@
             <rect x="84" y="255" width="732" height="58" rx="10" fill="url(#glassCore)"/>
             ${dawnCapsules(126, 284, 30)}
             <text x="164" y="279" fill="#FFFFFF" font-size="16" font-weight="700">破晓石云原生中立自研内核（软硬解耦 · 零单一厂商锁定）</text>
-            <text x="164" y="299" fill="#94A3B8" font-size="11.5">统一容器调度器 · 统一卡级遥测归一 · 统一 P2P 预热存储 · 统一安全网关</text>
-            <text x="792" y="289" text-anchor="end" fill="${C_CYN}" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700">OPEN HAL v2.0</text>
+            <text x="164" y="299" fill="#E2E8F0" font-size="12.8">统一容器调度器 · 统一卡级遥测归一 · 统一 P2P 预热存储 · 统一安全网关</text>
+            <text x="792" y="289" text-anchor="end" fill="${C_CYN}" font-size="12.2" font-family="JetBrains Mono, monospace" font-weight="700">OPEN HAL v2.0</text>
           </g>
 
           <!-- 下排：全信创操作系统与国密离线交付基座 -->
@@ -191,9 +191,9 @@
               (b) => `
               <line x1="${b.x}" y1="320" x2="${b.x}" y2="372" stroke="${C_SLATE}" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrowSlate)"/>
               <line x1="${b.x - 130}" y1="378" x2="${b.x + 130}" y2="378" stroke="${C_PRI}" stroke-width="2"/>
-              <text x="${b.x}" y="400" text-anchor="middle" fill="${C_PRI}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.08em">${esc(b.tag)}</text>
+              <text x="${b.x}" y="400" text-anchor="middle" fill="${C_PRI}" font-size="11.8" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.08em">${esc(b.tag)}</text>
               <text x="${b.x}" y="423" text-anchor="middle" fill="${C_INK}" font-size="15" font-weight="700">${esc(b.title)}</text>
-              <text x="${b.x}" y="444" text-anchor="middle" fill="${C_MUTED}" font-size="11.6">${esc(b.sub)}</text>
+              <text x="${b.x}" y="444" text-anchor="middle" fill="${C_MUTED}" font-size="12.8">${esc(b.sub)}</text>
             `
             )
             .join("")}
@@ -212,9 +212,9 @@
           ${polarTicks(204, 192, 85, 93, 40, C_PRI, 0.75)}
           <circle cx="204" cy="192" r="75" fill="none" stroke="#E2E8F0" stroke-width="4.5"/>
           <circle cx="204" cy="192" r="75" fill="none" stroke="${C_PRI}" stroke-width="4.5" stroke-dasharray="400 90" stroke-linecap="round"/>
-          <text x="204" y="175" text-anchor="middle" fill="${C_PRI}" font-size="9.8" font-weight="600" letter-spacing="0.1em">ZONE A · 生产一区</text>
+          <text x="204" y="175" text-anchor="middle" fill="${C_PRI}" font-size="11.2" font-weight="600" letter-spacing="0.06em">ZONE A · 生产一区</text>
           <text x="204" y="201" text-anchor="middle" fill="${C_INK}" font-size="25" font-weight="700">200 NPU</text>
-          <text x="204" y="221" text-anchor="middle" fill="${C_MUTED}" font-size="11.2">华为昇腾 910 · 统一池化</text>
+          <text x="204" y="221" text-anchor="middle" fill="${C_MUTED}" font-size="10.8">华为昇腾 910 · 统一池化</text>
 
           <g filter="url(#artFloat)">
             <circle cx="696" cy="192" r="102" fill="#FFFFFF" stroke="${C_LINE}" stroke-width="1.3"/>
@@ -222,9 +222,9 @@
           ${polarTicks(696, 192, 85, 93, 40, C_ACC, 0.75)}
           <circle cx="696" cy="192" r="75" fill="none" stroke="#E2E8F0" stroke-width="4.5"/>
           <circle cx="696" cy="192" r="75" fill="none" stroke="${C_ACC}" stroke-width="4.5" stroke-dasharray="415 80" stroke-linecap="round"/>
-          <text x="696" y="175" text-anchor="middle" fill="${C_ACC}" font-size="9.8" font-weight="600" letter-spacing="0.1em">ZONE B · 生产二区</text>
+          <text x="696" y="175" text-anchor="middle" fill="${C_ACC}" font-size="11.2" font-weight="600" letter-spacing="0.06em">ZONE B · 生产二区</text>
           <text x="696" y="201" text-anchor="middle" fill="${C_INK}" font-size="25" font-weight="700">200 NPU</text>
-          <text x="696" y="221" text-anchor="middle" fill="${C_MUTED}" font-size="11.2">32 卡 PD 分离在线</text>
+          <text x="696" y="221" text-anchor="middle" fill="${C_MUTED}" font-size="10.8">32 卡 PD 分离在线</text>
 
           <line x1="306" y1="188" x2="382" y2="188" stroke="${C_PRI}" stroke-width="1.5"/>
           <line x1="306" y1="195" x2="382" y2="195" stroke="${C_CYN}" stroke-width="2.2"/>
@@ -235,8 +235,8 @@
             <circle cx="450" cy="192" r="66" fill="url(#glassCore)"/>
             <circle cx="450" cy="192" r="57" fill="none" stroke="${C_CYN}" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3"/>
             <text x="450" y="187" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700">400 卡</text>
-            <text x="450" y="207" text-anchor="middle" fill="${C_CYN}" font-size="11" font-weight="600">超百 P 统一池化</text>
-            <text x="450" y="224" text-anchor="middle" fill="#CBD5E1" font-size="9.6">7×24h 零重大故障</text>
+            <text x="450" y="207" text-anchor="middle" fill="${C_CYN}" font-size="12.8" font-weight="700">超百 P 统一池化</text>
+            <text x="450" y="226" text-anchor="middle" fill="#F1F5F9" font-size="12.8" font-weight="500">7×24 小时零重大故障</text>
           </g>
 
           <!-- 下半：带 Y 轴量纲刻度与时间基准的生产吞吐曲线 -->
@@ -245,14 +245,14 @@
             <line x1="102" y1="352" x2="824" y2="352" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="3 4"/>
             <line x1="102" y1="400" x2="824" y2="400" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="3 4"/>
             <line x1="102" y1="448" x2="824" y2="448" stroke="${C_INK}" stroke-width="1.3"/>
-            <text x="92" y="356" text-anchor="end" fill="${C_MUTED}" font-size="10" font-family="JetBrains Mono, monospace">10B</text>
-            <text x="92" y="404" text-anchor="end" fill="${C_MUTED}" font-size="10" font-family="JetBrains Mono, monospace">5B</text>
-            <text x="92" y="451" text-anchor="end" fill="${C_MUTED}" font-size="10" font-family="JetBrains Mono, monospace">0</text>
+            <text x="92" y="356" text-anchor="end" fill="${C_MUTED}" font-size="11.8" font-family="JetBrains Mono, monospace">10B</text>
+            <text x="92" y="404" text-anchor="end" fill="${C_MUTED}" font-size="11.8" font-family="JetBrains Mono, monospace">5B</text>
+            <text x="92" y="451" text-anchor="end" fill="${C_MUTED}" font-size="11.8" font-family="JetBrains Mono, monospace">0</text>
             ${[0, 1, 2, 3, 4, 5, 6]
               .map((i) => {
                 const x = 102 + i * 120;
                 return `<line x1="${x}" y1="448" x2="${x}" y2="454" stroke="${C_MUTED}" stroke-width="1.1"/>
-                        <text x="${x}" y="468" text-anchor="middle" fill="${C_MUTED}" font-size="10" font-family="JetBrains Mono, monospace">D-${
+                        <text x="${x}" y="468" text-anchor="middle" fill="${C_MUTED}" font-size="11.8" font-family="JetBrains Mono, monospace">D-${
                   (6 - i) * 5
                 }</text>`;
               })
@@ -265,7 +265,7 @@
             <line x1="480" y1="338" x2="480" y2="448" stroke="${C_CYN}" stroke-width="1" stroke-dasharray="2 3"/>
             <circle cx="480" cy="338" r="6" fill="${C_CYN}" fill-opacity="0.22"/>
             <circle cx="480" cy="338" r="3.4" fill="#FFFFFF" stroke="${C_PRI}" stroke-width="2"/>
-            <text x="480" y="318" text-anchor="middle" fill="${C_INK}" font-size="14.5" font-weight="700">月均 100 亿+ 商业 Token 线上吞吐  ·  生产网关健康度 &gt; 97%</text>
+            <text x="480" y="318" text-anchor="middle" fill="${C_INK}" font-size="14.9" font-weight="700">月均 100 亿+ 商业 Token 线上吞吐  ·  生产网关健康度 &gt; 97%</text>
           </g>
         `);
       }
@@ -331,14 +331,14 @@
             <circle cx="${cx}" cy="${cy}" r="54" fill="#FFFFFF" stroke="${color}" stroke-width="1.6"/>
             <circle cx="${cx}" cy="${cy}" r="46" fill="${color}" fill-opacity="0.04" stroke="${color}" stroke-opacity="0.22" stroke-width="0.9" stroke-dasharray="3 3"/>
             <g transform="translate(${cx - 14}, ${cy - 34})" style="color:${color};">${glyphSvg}</g>
-            <text x="${cx}" y="${cy + 7}" text-anchor="middle" fill="${color}" font-size="9.6" font-weight="600" letter-spacing="0.1em">${esc(
+            <text x="${cx}" y="${cy + 7}" text-anchor="middle" fill="${color}" font-size="11.8" font-weight="600" letter-spacing="0.1em">${esc(
           code
         )}</text>
-            <text x="${cx}" y="${cy + 24}" text-anchor="middle" fill="${C_INK}" font-size="13.8" font-weight="700">${esc(
+            <text x="${cx}" y="${cy + 24}" text-anchor="middle" fill="${C_INK}" font-size="14.2" font-weight="700">${esc(
           title
         )}</text>
           </g>
-          <text x="${cx}" y="${cy + 74}" text-anchor="middle" fill="${C_MUTED}" font-size="11.4">${esc(sub)}</text>
+          <text x="${cx}" y="${cy + 74}" text-anchor="middle" fill="${C_MUTED}" font-size="12.2">${esc(sub)}</text>
         `;
 
         const gPortal = '<rect x="2" y="4" width="24" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="2" y1="9" x2="26" y2="9" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="14.5" r="2" fill="currentColor"/><line x1="13" y1="14.5" x2="22" y2="14.5" stroke="currentColor" stroke-width="1.4"/>';
@@ -361,11 +361,11 @@
           <g filter="url(#artFloat)">
             <rect x="196" y="244" width="508" height="56" rx="28" fill="url(#glassCore)"/>
             ${dawnCapsules(232, 272, 22)}
-            <text x="466" y="269" text-anchor="middle" fill="#FFFFFF" font-size="13.8" font-weight="700">统一身份认证 (IAM)  ·  安全接入网关  ·  机构级 OEM 品牌引擎</text>
-            <text x="466" y="287" text-anchor="middle" fill="#94A3B8" font-size="10.6">OIDC / OAuth2 单点贯通五端  ·  开发者自服务与全局运营账务权限严格隔离</text>
+            <text x="466" y="269" text-anchor="middle" fill="#FFFFFF" font-size="14.2" font-weight="700">统一身份认证 (IAM)  ·  安全接入网关  ·  机构级 OEM 品牌引擎</text>
+            <text x="466" y="287" text-anchor="middle" fill="#E2E8F0" font-size="12.2">OIDC / OAuth2 单点贯通五端  ·  开发者自服务与全局运营账务权限严格隔离</text>
           </g>
 
-          <text x="450" y="34" text-anchor="middle" fill="${C_PRI}" font-size="10.8" font-weight="600" letter-spacing="0.14em">SELF-SERVICE · 敏捷使用与生态门户侧</text>
+          <text x="450" y="34" text-anchor="middle" fill="${C_PRI}" font-size="12.2" font-weight="600" letter-spacing="0.14em">SELF-SERVICE · 敏捷使用与生态门户侧</text>
           ${medallion(276, 118, C_PRI, "PORTAL", "公开服务门户", "品牌定制 · 模型广场与套餐选购", gPortal)}
           ${medallion(624, 118, C_CYN, "CONSOLE", "租户研发工作台", "一键训推 · 资产协作与模型评测", gConsole)}
 
@@ -406,7 +406,7 @@
             code: "L2 · 池化加速", name: "资源池与推理加速", sub: "高利用率 · 低延迟",
             items: [
               ["多资源池治理", "独占 · 分片 · 潮汐"],
-              ["多卡协同调度", "齐步拉起 · 闲时回填"],
+              ["多卡协同调度", "同步拉起 · 闲时回填"],
               ["PD 分池加速", "双生态长文提速"],
               ["百 GB 极速预热", "高速分发 · 秒级起服"]
             ]
@@ -423,12 +423,12 @@
         ];
 
         const renderDeck = (ly) => {
-          const x = 142;
-          const w = 614;
+          const x = 158;
+          const w = 816;
           const n = ly.items.length;
-          const gap = 8;
-          const startX = x + 136;
-          const availW = w - 148;
+          const gap = 10;
+          const startX = x + 178;
+          const availW = w - 192;
           const cardW = (availW - gap * (n - 1)) / n;
           const cards = ly.items
             .map(([t, s], idx) => {
@@ -437,14 +437,14 @@
               const ch = ly.h - 26;
               return `
                 <rect x="${cx.toFixed(1)}" y="${cy}" width="${cardW.toFixed(1)}" height="${ch}" rx="8" fill="#FFFFFF" fill-opacity="${
-                  ly.dark ? "0.10" : "1"
-                }" stroke="${ly.dark ? "#FFFFFF" : "#E2E8F0"}" stroke-opacity="${ly.dark ? "0.24" : "1"}" stroke-width="1"/>
+                  ly.dark ? "0.14" : "1"
+                }" stroke="${ly.dark ? "#E2E8F0" : "#CBD5E1"}" stroke-opacity="${ly.dark ? "0.42" : "1"}" stroke-width="1.1"/>
                 <text x="${(cx + cardW / 2).toFixed(1)}" y="${cy + ch * 0.44}" text-anchor="middle" fill="${
                   ly.dark ? "#FFFFFF" : C_INK
-                }" font-size="12.4" font-weight="700">${esc(t)}</text>
+                }" font-size="13.2" font-weight="700">${esc(t)}</text>
                 <text x="${(cx + cardW / 2).toFixed(1)}" y="${cy + ch * 0.78}" text-anchor="middle" fill="${
-                  ly.dark ? "#CBD5E1" : C_MUTED
-                }" font-size="10.2">${esc(s)}</text>`;
+                  ly.dark ? "#E2E8F0" : C_SLATE
+                }" font-size="11.5" font-weight="${ly.dark ? "500" : "400"}">${esc(s)}</text>`;
             })
             .join("");
 
@@ -459,27 +459,27 @@
                   : `<rect x="${x}" y="${ly.y + 14}" width="3" height="${ly.h - 28}" rx="1.5" fill="${ly.bar}"/>`
               }
             </g>
-            <text x="${x + 16}" y="${ly.y + 24}" fill="${ly.dark ? C_CYN : ly.bar}" font-size="9.8" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.06em">${esc(ly.code)}</text>
-            <text x="${x + 16}" y="${ly.y + 47}" fill="${ly.dark ? "#FFFFFF" : C_INK}" font-size="13.4" font-weight="700">${esc(ly.name)}</text>
-            <text x="${x + 16}" y="${ly.y + 67}" fill="${ly.dark ? "#94A3B8" : C_MUTED}" font-size="10.2">${esc(ly.sub)}</text>
+            <text x="${x + 16}" y="${ly.y + 24}" fill="${ly.dark ? "#67E8F9" : ly.bar}" font-size="11.5" font-family="JetBrains Mono, monospace" font-weight="700" letter-spacing="0.04em">${esc(ly.code)}</text>
+            <text x="${x + 16}" y="${ly.y + 47}" fill="${ly.dark ? "#FFFFFF" : C_INK}" font-size="14" font-weight="700">${esc(ly.name)}</text>
+            <text x="${x + 16}" y="${ly.y + 68}" fill="${ly.dark ? "#F1F5F9" : C_SLATE}" font-size="11.5" font-weight="${ly.dark ? "500" : "400"}">${esc(ly.sub)}</text>
             ${cards}
           `;
         };
 
         const renderPillar = (x, accent, tag, title, bullets) => `
           <g filter="url(#artFloat)">
-            <rect x="${x}" y="54" width="96" height="430" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-opacity="0.9" stroke-width="1.2"/>
-            <line x1="${x + 20}" y1="54" x2="${x + 76}" y2="54" stroke="${accent}" stroke-width="2.6" stroke-linecap="round"/>
+            <rect x="${x}" y="54" width="114" height="430" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-opacity="0.9" stroke-width="1.2"/>
+            <line x1="${x + 24}" y1="54" x2="${x + 90}" y2="54" stroke="${accent}" stroke-width="2.6" stroke-linecap="round"/>
           </g>
-          <text x="${x + 48}" y="78" text-anchor="middle" fill="${accent}" font-size="9.2" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.06em">${esc(tag)}</text>
-          <text x="${x + 48}" y="102" text-anchor="middle" fill="${C_INK}" font-size="13.2" font-weight="700">${esc(title)}</text>
-          <line x1="${x + 16}" y1="116" x2="${x + 80}" y2="116" stroke="#E2E8F0" stroke-width="1"/>
+          <text x="${x + 57}" y="78" text-anchor="middle" fill="${accent}" font-size="11.2" font-family="JetBrains Mono, monospace" font-weight="600" letter-spacing="0.06em">${esc(tag)}</text>
+          <text x="${x + 57}" y="102" text-anchor="middle" fill="${C_INK}" font-size="13.2" font-weight="700">${esc(title)}</text>
+          <line x1="${x + 16}" y1="116" x2="${x + 98}" y2="116" stroke="#E2E8F0" stroke-width="1"/>
           ${bullets
             .map(
               ([bt, bs], i) => `
-              <rect x="${x + 10}" y="${132 + i * 86}" width="76" height="70" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
-              <text x="${x + 48}" y="${162 + i * 86}" text-anchor="middle" fill="${C_INK}" font-size="11.6" font-weight="700">${esc(bt)}</text>
-              <text x="${x + 48}" y="${184 + i * 86}" text-anchor="middle" fill="${C_MUTED}" font-size="9.8">${esc(bs)}</text>`
+              <rect x="${x + 10}" y="${132 + i * 86}" width="94" height="70" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+              <text x="${x + 57}" y="${162 + i * 86}" text-anchor="middle" fill="${C_INK}" font-size="12.4" font-weight="700">${esc(bt)}</text>
+              <text x="${x + 57}" y="${184 + i * 86}" text-anchor="middle" fill="${C_MUTED}" font-size="11">${esc(bs)}</text>`
             )
             .join("")}
         `;
@@ -491,7 +491,7 @@
             ["统一鉴权", "全链路审计"],
             ["专有合规", "纯内网离线"]
           ])}
-          ${renderPillar(774, C_CYN, "RELIABILITY", "全景运维", [
+          ${renderPillar(990, C_CYN, "RELIABILITY", "全景运维", [
             ["3D 孪生", "机房实时可视"],
             ["健康巡检", "故障秒级隔离"],
             ["断网自治", "集群本地闭环"],
@@ -504,8 +504,8 @@
           ${[138, 256, 370]
             .map(
               (cy) => `
-              <line x1="449" y1="${cy + 3}" x2="449" y2="${cy + 25}" stroke="${C_SLATE}" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#arrowSlate)"/>
-              <line x1="569" y1="${cy + 27}" x2="569" y2="${cy + 5}" stroke="${C_PRI}" stroke-opacity="0.72" stroke-width="1.6" marker-end="url(#arrowPri)"/>`
+              <line x1="562" y1="${cy + 3}" x2="562" y2="${cy + 25}" stroke="${C_SLATE}" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#arrowSlate)"/>
+              <line x1="712" y1="${cy + 27}" x2="712" y2="${cy + 5}" stroke="${C_PRI}" stroke-opacity="0.72" stroke-width="1.6" marker-end="url(#arrowPri)"/>`
             )
             .join("")}
         `);
@@ -528,7 +528,7 @@
             .map(
               ([y, lbl]) =>
                 `<line x1="104" y1="${y}" x2="814" y2="${y}" stroke="#E2E8F0" stroke-width="0.9" stroke-dasharray="3 5"/>
-                 <text x="94" y="${y + 4}" text-anchor="end" fill="${C_MUTED}" font-size="10" font-family="JetBrains Mono, monospace">${lbl}</text>`
+                 <text x="94" y="${y + 4}" text-anchor="end" fill="${C_MUTED}" font-size="11.8" font-family="JetBrains Mono, monospace">${lbl}</text>`
             )
             .join("")}
           ${[
@@ -541,36 +541,36 @@
             .map(
               ([x, t]) =>
                 `<line x1="${x}" y1="440" x2="${x}" y2="447" stroke="${C_SLATE}" stroke-width="1.2"/>
-                 <text x="${x}" y="466" text-anchor="middle" fill="${C_MUTED}" font-size="11.4" font-weight="600">${esc(t)}</text>`
+                 <text x="${x}" y="466" text-anchor="middle" fill="${C_MUTED}" font-size="12.2" font-weight="600">${esc(t)}</text>`
             )
             .join("")}
-          <text x="104" y="70" fill="${C_INK}" font-size="12.5" font-weight="700">累计建设与长期运维总拥有成本 (TCO 相对指数)</text>
-          <text x="808" y="70" text-anchor="end" fill="${C_MUTED}" font-size="10.8">对比自建 7~8 套开源散件方案测算</text>
+          <text x="104" y="70" fill="${C_INK}" font-size="13.6" font-weight="700">累计建设与长期运维总拥有成本 (TCO 相对指数)</text>
+          <text x="808" y="70" text-anchor="end" fill="${C_MUTED}" font-size="12.2">对比自建 7~8 套开源散件方案测算</text>
 
           <path d="M 104 416 C 244 370, 434 250, 808 112 L 808 324 C 524 332, 278 352, 278 352 C 228 376, 168 404, 104 416 Z" fill="url(#ribbonMain)" fill-opacity="0.12"/>
 
           <!-- 上曲线：散件拼凑 -->
           <path d="M 104 416 C 244 370, 434 250, 804 114" fill="none" stroke="${C_WARN}" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrowWarn)"/>
           <circle cx="324" cy="318" r="4" fill="#FFFFFF" stroke="${C_WARN}" stroke-width="2"/>
-          <text x="324" y="298" text-anchor="middle" fill="${C_WARN}" font-size="11.4" font-weight="600">异构监控与账号打通二开</text>
+          <text x="324" y="298" text-anchor="middle" fill="${C_WARN}" font-size="12.2" font-weight="600">异构监控与账号打通二开</text>
           <circle cx="564" cy="212" r="4" fill="#FFFFFF" stroke="${C_WARN}" stroke-width="2"/>
-          <text x="552" y="190" text-anchor="end" fill="${C_WARN}" font-size="11.4" font-weight="600">升级兼容踩坑 · 月底人工对账</text>
-          <text x="800" y="96" text-anchor="end" fill="${C_WARN}" font-size="13.2" font-weight="700">开源散件拼凑（周期 9~12 个月）</text>
+          <text x="552" y="190" text-anchor="end" fill="${C_WARN}" font-size="12.2" font-weight="600">升级兼容踩坑 · 月底人工对账</text>
+          <text x="800" y="96" text-anchor="end" fill="${C_WARN}" font-size="13.6" font-weight="700">开源散件拼凑（周期 9~12 个月）</text>
 
           <!-- 下曲线：晓石一体化 -->
           <path d="M 104 416 C 168 404, 228 376, 278 352 C 454 338, 624 330, 804 324" fill="none" stroke="url(#ribbonMain)" stroke-width="3.4" stroke-linecap="round" marker-end="url(#arrowCyn)"/>
           <line x1="278" y1="352" x2="278" y2="440" stroke="${C_PRI}" stroke-width="1.2" stroke-dasharray="3 3"/>
           <circle cx="278" cy="352" r="6" fill="${C_CYN}" fill-opacity="0.22"/>
           <circle cx="278" cy="352" r="3.6" fill="#FFFFFF" stroke="${C_PRI}" stroke-width="2"/>
-          <text x="290" y="374" fill="${C_INK}" font-size="13" font-weight="700">最快 0.5 天全栈私有化交付就绪</text>
-          <text x="290" y="392" fill="${C_MUTED}" font-size="11.2">离线包开箱即用：调度 + 资产仓 + 网关 + 账簿</text>
-          <text x="800" y="350" text-anchor="end" fill="${C_PRI}" font-size="13.2" font-weight="700">破晓石 2.0 四位一体底座</text>
+          <text x="290" y="374" fill="${C_INK}" font-size="13.6" font-weight="700">最快 0.5 天全栈私有化交付就绪</text>
+          <text x="290" y="392" fill="${C_MUTED}" font-size="12.2">离线包开箱即用：调度 + 资产仓 + 网关 + 账簿</text>
+          <text x="800" y="350" text-anchor="end" fill="${C_PRI}" font-size="13.6" font-weight="700">破晓石 2.0 四位一体底座</text>
 
           <line x1="748" y1="140" x2="748" y2="318" stroke="${C_PRI}" stroke-width="1.6"/>
           <circle cx="748" cy="140" r="3.2" fill="${C_PRI}"/>
           <circle cx="748" cy="318" r="3.2" fill="${C_PRI}"/>
           <text x="734" y="226" text-anchor="end" fill="${C_PRI}" font-size="24" font-weight="700">TCO -50%+</text>
-          <text x="734" y="246" text-anchor="end" fill="${C_SLATE}" font-size="11.4" font-weight="600">省去 8~10 人专职集成团队</text>
+          <text x="734" y="246" text-anchor="end" fill="${C_SLATE}" font-size="12.2" font-weight="600">省去 8~10 人专职集成团队</text>
         `);
       }
     }

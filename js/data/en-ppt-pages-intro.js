@@ -80,13 +80,13 @@
           id: "p02-m1",
           value: "1,590 EFLOPS",
           label: "Total National AI Compute Capacity",
-          note: "Public industry statistics; domestic accelerators growing rapidly"
+          note: "MIIT press briefing (China AI compute capacity, as of end-2025); domestic silicon rising"
         },
         {
           id: "p02-m2",
           value: "88% vs <10%",
           label: "Enterprise AI Exploration vs. Production Scale",
-          note: "High pilot adoption, low commercial production conversion"
+          note: "McKinsey 'The State of AI' (2025): adoption in ≥1 function vs. enterprise/agent scale"
         }
       ],
       cards: [
@@ -209,13 +209,13 @@
           id: "p05-m1",
           value: "400 NPUs",
           label: "Dual-DC Ascend 910 Production Cluster · 100+ PFLOPS",
-          note: "24/7 card-level telemetry with zero major incidents"
+          note: "24/7 card-level telemetry, zero major incidents (Sichuan regional center, H2 2025–2026)"
         },
         {
           id: "p05-m2",
           value: "10B+ / mo",
           label: "Monthly Production Commercial Token Throughput",
-          note: "Verified live in regional AI center; >97% gateway health"
+          note: "Same 400-card cluster live telemetry (H2 2025–2026); >97% gateway health"
         }
       ],
       cards: [
@@ -431,13 +431,13 @@
           id: "p09-m1",
           value: "0.5 Days",
           label: "Fastest Full-Stack Air-Gapped Deployment",
-          note: "Replaces 9–12 months of multi-tool custom assembly"
+          note: "Driver-ready hosts via standard offline bundle; replaces 9–12 mo assembly"
         },
         {
           id: "p09-m2",
           value: "50%+",
           label: "Lower Integration & Long-Term Operations TCO",
-          note: "Saves an 8–10 engineer dedicated platform integration team"
+          note: "24-month TCO model vs. DIY 7–8 OSS tools on a 100-card cluster (2026)"
         }
       ],
       cards: [
@@ -487,7 +487,7 @@
         rows: [
           [
             "Sovereignty & OEM",
-            "Cloud black-box; costly private deploy",
+            "Multi-tenant cloud hosted; high private-deploy overhead",
             "Private deploy, but rigid vendor lock-in",
             "Private, lacks unified portal & OEM",
             "Air-gapped offline + 5-portal OEM"

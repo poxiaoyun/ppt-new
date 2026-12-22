@@ -154,7 +154,7 @@
         <line x1="${t0[0]}" y1="${t0[1]}" x2="${t1[0]}" y2="${t1[1]}" stroke="#CBD5E1" stroke-width="3.2" stroke-linecap="round"/>
         <line x1="${t0[0]}" y1="${t0[1]}" x2="${tm[0]}" y2="${tm[1]}" stroke="${warnSlot >= 0 ? C_WARN : selected ? C_CYN : C_PRI}" stroke-width="2.8" stroke-linecap="round"/>
         <line x1="${whip0[0]}" y1="${whip0[1]}" x2="${whip1[0]}" y2="${whip1[1]}" stroke="${selected ? C_CYN : C_PRI}" stroke-width="1.6" stroke-opacity="0.78"/>
-        <text x="${lblPt[0]}" y="${lblPt[1] + 2}" text-anchor="middle" fill="${selected ? C_PRI : C_INK}" font-size="8.4" font-family="JetBrains Mono, monospace" font-weight="700">${esc(
+        <text x="${lblPt[0]}" y="${lblPt[1] + 2}" text-anchor="middle" fill="${selected ? C_PRI : C_INK}" font-size="11.2" font-family="JetBrains Mono, monospace" font-weight="700">${esc(
       opts.code || ""
     )}</text>
       </g>
@@ -190,7 +190,7 @@
         ${gLines}
         <polygon points="${screen}" fill="#0F172A" stroke="${accent}" stroke-width="0.9"/>
         <line x1="${barL[0]}" y1="${barL[1]}" x2="${barR[0]}" y2="${barR[1]}" stroke="${accent}" stroke-width="2.4" stroke-linecap="round"/>
-        <text x="${lbl[0]}" y="${lbl[1] + 2.5}" text-anchor="middle" fill="${C_SLATE}" font-size="8.2" font-family="JetBrains Mono, monospace" font-weight="700">${esc(
+        <text x="${lbl[0]}" y="${lbl[1] + 2.5}" text-anchor="middle" fill="${C_SLATE}" font-size="11.2" font-family="JetBrains Mono, monospace" font-weight="700">${esc(
       opts.code || ""
     )}</text>
       </g>
@@ -262,7 +262,7 @@
       <polygon points="${wallR}" fill="url(#glassWhite)" fill-opacity="0.52" stroke="#CBD5E1" stroke-width="0.9"/>
       <line x1="${hallAnchor[0]}" y1="${hallAnchor[1]}" x2="${hallAnchor[0]}" y2="${hallLineTopY}" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2.5 2"/>
       <circle cx="${hallAnchor[0]}" cy="${hallAnchor[1]}" r="2" fill="${C_SLATE}"/>
-      <text x="${Number((hallAnchor[0] - 34).toFixed(1))}" y="${hallLabelY}" fill="${C_SLATE}" font-size="9.2" font-family="JetBrains Mono, monospace" font-weight="700" letter-spacing="0.07em">CLUSTER-01 · 400-CARD AI COMPUTE HALL</text>
+      <text x="${Number((hallAnchor[0] - 34).toFixed(1))}" y="${hallLabelY}" fill="${C_SLATE}" font-size="11.2" font-family="JetBrains Mono, monospace" font-weight="700" letter-spacing="0.07em">CLUSTER-01 · 400-CARD AI COMPUTE HALL</text>
       ${rowA}
       ${coldFlows}
       <polygon points="${canopyEnd}" fill="${C_CYN}" fill-opacity="0.08" stroke="${C_CYN}" stroke-opacity="0.42" stroke-width="0.85"/>
@@ -272,9 +272,9 @@
       <line x1="${pt(12, 39, 95)[0]}" y1="${pt(12, 39, 95)[1]}" x2="${pt(232, 39, 95)[0]}" y2="${pt(232, 39, 95)[1]}" stroke="${C_PRI}" stroke-width="2.4" stroke-linecap="round"/>
       <line x1="${pt(12, 153, 95)[0]}" y1="${pt(12, 153, 95)[1]}" x2="${pt(232, 153, 95)[0]}" y2="${pt(232, 153, 95)[1]}" stroke="${C_CYN}" stroke-width="2.4" stroke-linecap="round"/>
       <g filter="url(#artFloat)">
-        <rect x="${b04Badge[0] - 58}" y="${b04Badge[1] - 28}" width="116" height="21" rx="10.5" fill="url(#glassCore)"/>
-        <circle cx="${b04Badge[0] - 46}" cy="${b04Badge[1] - 17.5}" r="2.8" fill="${C_WARN}"/>
-        <text x="${b04Badge[0] + 5}" y="${b04Badge[1] - 14}" text-anchor="middle" fill="#FFFFFF" font-size="9.2" font-family="JetBrains Mono, monospace" font-weight="700">B04 · 36.8kW · 61°C</text>
+        <rect x="${b04Badge[0] - 66}" y="${b04Badge[1] - 30}" width="132" height="23" rx="11.5" fill="url(#glassCore)"/>
+        <circle cx="${b04Badge[0] - 54}" cy="${b04Badge[1] - 18.5}" r="2.8" fill="${C_WARN}"/>
+        <text x="${b04Badge[0] + 5}" y="${b04Badge[1] - 14.5}" text-anchor="middle" fill="#FFFFFF" font-size="10.4" font-family="JetBrains Mono, monospace" font-weight="700">B04 · 36.8kW · 61°C</text>
       </g>
     `;
   }
@@ -344,7 +344,7 @@
       ${gpus.join("")}
       ${nvmeBays}
       <circle cx="${alertPt[0]}" cy="${alertPt[1]}" r="9.5" fill="${C_WARN}" fill-opacity="0.18" stroke="${C_WARN}" stroke-width="1.3" stroke-dasharray="2.5 2"/>
-      <text x="${frontTip[0] - 28}" y="${frontTip[1] + 15}" text-anchor="middle" fill="${C_SLATE}" font-size="9.4" font-family="JetBrains Mono, monospace" font-weight="700">NODE B04-U12 · 4U 8×GPU/NPU CHASSIS</text>
+      <text x="${frontTip[0] - 28}" y="${frontTip[1] + 15}" text-anchor="middle" fill="${C_SLATE}" font-size="11.2" font-family="JetBrains Mono, monospace" font-weight="700">NODE B04-U12 · 4U 8×GPU/NPU CHASSIS</text>
     `;
   }
 
@@ -365,7 +365,7 @@
         const anchorRack = pt(228, 39, 54);
         const anchorServer = ptS(76, 0, 22);
         const anchorCard = ptS(113.5, 63, 21.5);
-        const tierNoteOpts = { tagSize: 8.6, titleSize: 12, descSize: 9.8, tagDy: -12, titleDy: 3.5, descDy: 18 };
+        const tierNoteOpts = { tagSize: 10.2, titleSize: 12.8, descSize: 10.8, tagDy: -13, titleDy: 4, descDy: 20 };
 
         return wrapArt(`
           <!-- 左中主视觉：大比例 3D 数据中心机房 + 右前景拉出式 4U 八卡整机剖切 -->
@@ -381,12 +381,12 @@
           <g transform="translate(2, 48)">
             <line x1="0" y1="0" x2="198" y2="0" stroke="${C_PRI}" stroke-width="2"/>
             <circle cx="5" cy="13" r="2.8" fill="${C_SEC}"/>
-            <text x="13" y="16.5" fill="${C_INK}" font-size="9.4" font-family="JetBrains Mono, monospace" font-weight="700">LIVE TELEMETRY</text>
-            <text x="198" y="16.5" text-anchor="end" fill="${C_SEC}" font-size="9.2" font-family="JetBrains Mono, monospace" font-weight="700">PUE 1.16</text>
-            <text x="0" y="35" fill="${C_MUTED}" font-size="9.2">集群算力负载</text>
-            <text x="0" y="51.5" fill="${C_INK}" font-size="14" font-family="JetBrains Mono, monospace" font-weight="700">87.4%</text>
-            <text x="92" y="35" fill="${C_MUTED}" font-size="9.2">总功耗 / 均温</text>
-            <text x="92" y="51.5" fill="${C_PRI}" font-size="12.2" font-family="JetBrains Mono, monospace" font-weight="700">342kW · 56°C</text>
+            <text x="13" y="16.5" fill="${C_INK}" font-size="11.2" font-family="JetBrains Mono, monospace" font-weight="700">LIVE TELEMETRY</text>
+            <text x="198" y="16.5" text-anchor="end" fill="${C_SEC}" font-size="11.2" font-family="JetBrains Mono, monospace" font-weight="700">PUE 1.16</text>
+            <text x="0" y="35" fill="${C_MUTED}" font-size="11.2">集群算力负载</text>
+            <text x="0" y="51.5" fill="${C_INK}" font-size="14.4" font-family="JetBrains Mono, monospace" font-weight="700">87.4%</text>
+            <text x="92" y="35" fill="${C_MUTED}" font-size="11.2">总功耗 / 均温</text>
+            <text x="92" y="51.5" fill="${C_PRI}" font-size="12.8" font-family="JetBrains Mono, monospace" font-weight="700">342kW · 56°C</text>
             <path d="M 0 74 L 25 70 L 50 72 L 74 65 L 99 67 L 124 60 L 148 63 L 173 57 L 198 55 L 198 82 L 0 82 Z" fill="url(#ribbonMain)" fill-opacity="0.16"/>
             <path d="M 0 74 L 25 70 L 50 72 L 74 65 L 99 67 L 124 60 L 148 63 L 173 57 L 198 55" fill="none" stroke="url(#ribbonMain)" stroke-width="1.75" stroke-linecap="round"/>
             <circle cx="198" cy="55" r="2.6" fill="${C_CYN}"/>
@@ -394,15 +394,15 @@
 
           <!-- 左下：机房环控与配电状态栏（冷热风道 / 地板冷水 / 在线机柜） -->
           <g transform="translate(2, 364)">
-            <line x1="0" y1="0" x2="244" y2="0" stroke="#CBD5E1" stroke-width="1"/>
-            <text x="0" y="16" fill="${C_SLATE}" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700" letter-spacing="0.06em">FACILITY &amp; COOLING</text>
-            <text x="244" y="16" text-anchor="end" fill="${C_CYN}" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">8 RACKS · 64 NODES</text>
-            <text x="0" y="36" fill="${C_MUTED}" font-size="9.2">冷通道送风</text>
-            <text x="0" y="52" fill="${C_INK}" font-size="12" font-family="JetBrains Mono, monospace" font-weight="700">19.2°C</text>
-            <text x="86" y="36" fill="${C_MUTED}" font-size="9.2">冷冻水供/回</text>
-            <text x="86" y="52" fill="${C_CYN}" font-size="12" font-family="JetBrains Mono, monospace" font-weight="700">12 / 17°C</text>
-            <text x="178" y="36" fill="${C_MUTED}" font-size="9.2">UPS 负载率</text>
-            <text x="178" y="52" fill="${C_PRI}" font-size="12" font-family="JetBrains Mono, monospace" font-weight="700">74.8%</text>
+            <line x1="0" y1="0" x2="278" y2="0" stroke="#CBD5E1" stroke-width="1"/>
+            <text x="0" y="16" fill="${C_SLATE}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="700" letter-spacing="0.04em">FACILITY &amp; COOLING</text>
+            <text x="278" y="16" text-anchor="end" fill="${C_CYN}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="700">8 RACKS · 64 NODES</text>
+            <text x="0" y="36" fill="${C_MUTED}" font-size="11.2">冷通道送风</text>
+            <text x="0" y="52" fill="${C_INK}" font-size="12.8" font-family="JetBrains Mono, monospace" font-weight="700">19.2°C</text>
+            <text x="86" y="36" fill="${C_MUTED}" font-size="11.2">冷冻水供/回</text>
+            <text x="86" y="52" fill="${C_CYN}" font-size="12.8" font-family="JetBrains Mono, monospace" font-weight="700">12 / 17°C</text>
+            <text x="178" y="36" fill="${C_MUTED}" font-size="11.2">UPS 负载率</text>
+            <text x="178" y="52" fill="${C_PRI}" font-size="12.8" font-family="JetBrains Mono, monospace" font-weight="700">74.8%</text>
           </g>
 
           <!-- 右侧：4 级数字孪生能力引出式标注（收紧字号，保持精致层级） -->
@@ -413,15 +413,15 @@
 
           <!-- 右下：加速卡级实时遥测刻度条 -->
           <g transform="translate(674, 398)">
-            <text x="0" y="9" fill="${C_MUTED}" font-size="8.4" font-family="JetBrains Mono, monospace" font-weight="600">CORE UTIL 87%</text>
+            <text x="0" y="9" fill="${C_MUTED}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">CORE 87%</text>
             <rect x="0" y="14" width="68" height="4.4" rx="2.2" fill="#F1F5F9"/>
             <rect x="0" y="14" width="59" height="4.4" rx="2.2" fill="${C_PRI}"/>
 
-            <text x="78" y="9" fill="${C_MUTED}" font-size="8.4" font-family="JetBrains Mono, monospace" font-weight="600">HBM BW 84%</text>
+            <text x="78" y="9" fill="${C_MUTED}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="600">HBM 84%</text>
             <rect x="78" y="14" width="68" height="4.4" rx="2.2" fill="#F1F5F9"/>
             <rect x="78" y="14" width="57" height="4.4" rx="2.2" fill="${C_CYN}"/>
 
-            <text x="156" y="9" fill="${C_WARN}" font-size="8.4" font-family="JetBrains Mono, monospace" font-weight="700">SLOT #6 · 61°C</text>
+            <text x="156" y="9" fill="${C_WARN}" font-size="10.2" font-family="JetBrains Mono, monospace" font-weight="700">#6 · 61°C</text>
             <rect x="156" y="14" width="72" height="4.4" rx="2.2" fill="#FFE4E6"/>
             <rect x="156" y="14" width="55" height="4.4" rx="2.2" fill="${C_WARN}"/>
           </g>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   English A4 Whitepaper Pages · Cover & 12 Chapters (WP00–WP12, 13 Pages)
+   English A4 Whitepaper Pages · Cover & 10 Chapters (WP00–WP12, 11 Pages)
    ========================================================================== */
 
 (function register(global, factory) {
@@ -51,13 +51,13 @@
           id: "w01-m1",
           value: "1,590 EFLOPS",
           label: "Total National AI Compute Capacity",
-          note: "Public industry statistics; domestic chips rising rapidly"
+          note: "MIIT press briefing (China AI compute scale, end-2025); domestic chips rising"
         },
         {
           id: "w01-m2",
           value: "88% vs <10%",
           label: "Exploration Pilots vs. Scaled Production",
-          note: "Requires an integrated build-and-operate software stack"
+          note: "McKinsey 'The State of AI' (2025): adoption vs. enterprise-wide/agent scaling"
         }
       ],
       cards: [
@@ -102,13 +102,13 @@
           id: "w02-m1",
           value: "400 NPUs",
           label: "Dual-DC Ascend Production Cluster · 100+ PFLOPS",
-          note: "24/7 operation with zero major production incidents"
+          note: "24/7 operation, zero major incidents (H2 2025–2026 live production)"
         },
         {
           id: "w02-m2",
           value: "10B+ / mo",
           label: "Monthly Commercial Token Throughput",
-          note: "Verified live in regional AI center; >97% gateway health"
+          note: "Sichuan regional AI center live telemetry (H2 2025–2026); >97% gateway health"
         }
       ],
       cards: [
@@ -283,31 +283,38 @@
         rows: [
           [
             "Sovereignty & OEM",
-            "Cloud black-box; costly private",
-            "Private, rigid vendor lock-in",
+            "Multi-tenant cloud hosted; high private overhead",
+            "Private deploy, rigid vendor lock-in",
             "Private, no unified OEM portal",
             "Air-gapped offline + 5-portal OEM"
           ],
           [
             "Multi-Silicon Pooling",
-            "Cloud-owned SKUs only",
-            "Single chip vendor only",
+            "Cloud-owned instance SKUs only",
+            "Single chip vendor ecosystem only",
             "Fragmented metrics & custom glue",
             "Unified NVIDIA & domestic pools"
           ],
           [
-            "Warmup & Vaulting",
+            "Cold Start & Vaulting",
             "No private P2P or local vault",
             "Shared storage I/O bottlenecks",
             "No P2P or memory decryption",
             "5–8x P2P warmup + copy-proof vault"
           ],
           [
-            "Hub, Gateway & Billing",
-            "Split into pricey cloud SKUs",
-            "No AI Hub or double-entry ledger",
-            "Siloed auth; manual Excel",
-            "Moha Hub + DB-free gateway + Billing"
+            "AI Hub & Model Gateway",
+            "Split into standalone cloud SKUs",
+            "Hardware-focused; no Hub/gateway",
+            "Siloed auth; no content guardrails",
+            "Moha Hub + DB-free fast gateway"
+          ],
+          [
+            "Commercial Billing",
+            "Cloud bills you, not your tenants",
+            "Ops-only; no commercial ledger",
+            "No double-entry ledger; manual Excel",
+            "Billing Center: GPU-hour + Token ledger"
           ]
         ]
       },
@@ -317,92 +324,61 @@
       },
       media: {
         position: "top",
-        ratio: 44,
+        ratio: 41,
         sourceType: "diagram",
         diagramId: "four-layer-iso",
-        caption: "Fig 04 | Four-layer decoupled architecture with autonomous clusters and fast inference plane"
+        caption: "Fig 03 | Four-layer decoupled architecture with autonomous clusters and fast inference plane"
       }
     },
 
-    /* WP05 Heterogeneous Compute & Scheduling (Page 06) */
+    /* WP05 Rune Compute Platform Core Capabilities (Page 06 — top-media layout aligned with AIRouter) */
     {
       id: "wp-05",
       chapter: "Core Capabilities",
-      eyebrow: "05 · HETEROGENEOUS COMPUTE & SCHEDULING",
-      title: "Guaranteed Quotas & Tidal Borrowing Lift Utilization 40%+",
+      eyebrow: "05 · RUNE COMPUTE PLATFORM",
+      title: "Rune Compute: Heterogeneous Scheduling & Full-Stack AI",
       subtitle:
-        "Unifies mixed GPU and domestic accelerator fleets under strict multi-tenant quotas to maximize effective cluster utilization.",
-      lead: "For enterprises with multi-generation accelerator fleets, RUNE AI normalizes hardware telemetry across vendors, enforces Cluster → Tenant → Workspace 3-tier quotas, and applies tailored policies for multi-node distributed jobs and interactive dev workloads.",
+        "Unifies multi-vendor silicon scheduling and end-to-end AI development, distributed training, and high-throughput inference in one platform.",
+      lead: "Built for mixed accelerator fleets and full-lifecycle AI engineering, Rune Compute unifies NVIDIA and domestic silicon with 3-tier quotas, tidal borrowing, and sync scheduling to lift utilization by 40%+. On the same foundation, it streamlines AI development (persistent RuneBox), distributed training & fine-tuning, dual-ecosystem PD-disaggregated inference, and node-level P2P preheating (5–8x faster cold starts).",
       layout: "wp-standard-page",
       columns: 2,
       accentTone: "blue",
       cards: [
         {
           id: "w05-c1",
-          tag: "Slicing & Tidal Borrowing",
+          tag: "Heterogeneous Scheduling & Pooling",
           tone: "blue",
-          title: "Dedicated & vGPU/vNPU Pools Coexist with Cross-Pool Tidal Borrowing",
-          body: "Real-time fragmentation awareness protects Guaranteed capacity for mission-critical teams while letting fine-tuning and batch jobs borrow off-peak cards—reclaiming them gracefully at peak."
+          title: "Multi-Silicon Pooling, Tidal Borrowing & Sync Launch (+40% Utilization)",
+          body: "Abstracts NVIDIA, Huawei Ascend, Hygon, and MetaX accelerators into dedicated, fractional vGPU/vNPU, and tidal pools under 3-tier Guaranteed quotas; 16–32 card all-or-nothing scheduling and idle dev-container auto-sleep eliminate deadlocks and overnight card waste.",
+          kv: [{ k: "Scheduling", v: "+40% Effective Utilization · Unified Pooling & Auto-Reclaim" }]
         },
         {
           id: "w05-c2",
-          tag: "Sync Launch & Idle Sleep",
+          tag: "AI Dev, Training & Inference",
           tone: "emerald",
-          title: "All-or-Nothing Multi-Card Scheduling & Automated Idle Reclaim",
-          body: "Multi-node jobs launch synchronously only when every card is ready to eliminate idle stalls; idle dev containers auto-sleep to free cards for nightly batch runs with second-level wake-up."
+          title: "End-to-End RuneBox Dev, Distributed Training, PD Inference & P2P Warmup",
+          body: "Spans labeling, coding, training, serving, and evaluation: persistent RuneBox offers SSH-direct IDE access and elastic GPU resizing; 50+ Marketplace templates (Label Studio, LLaMA-Factory, EvalScope) power fine-tuning and benchmarks; native NVIDIA/Ascend PD inference and P2P preheating speed 100GB+ cold starts 5–8x.",
+          kv: [{ k: "Full AI Stack", v: "Dev / Train / Infer / Eval Unified · 5–8x Faster Cold Starts" }]
         }
       ],
+      callout: {
+        label: "Delivery Impact",
+        text: "Unifies heterogeneous scheduling, AI coding, distributed training, and high-throughput inference on one stack—turning mixed silicon fleets into sustained business output."
+      },
       media: {
-        position: "bottom",
-        ratio: 48,
+        position: "top",
+        ratio: 42,
         sourceType: "diagram",
         diagramId: "silicon-tidal-pool",
-        caption: "Fig 05 | Three-pool tidal borrowing and real-time capacity watermark synergy"
+        caption: "Fig 04 | Rune Compute heterogeneous pooling, three-pool tidal synergy & workspace quota watermarks"
       }
     },
 
-    /* WP07 P2P Warmup, Marketplace & RuneBox (Page 07) */
-    {
-      id: "wp-07",
-      chapter: "Core Capabilities",
-      eyebrow: "06 · P2P PREHEATING, MARKETPLACE & RUNEBOX",
-      title: "5–8x Faster Preheating, App Marketplace & Persistent RuneBox",
-      subtitle:
-        "Eliminates storage cold-start bottlenecks while pairing 50+ verified app templates with persistent VM-grade cloud DevBoxes.",
-      lead: "When dozens of nodes pull 100GB+ weights simultaneously, object storage quickly saturates. RUNE AI turns idle local NVMe drives into a peer-to-peer read-only acceleration cache—compressing cold starts to minutes—while RuneBox and the App Marketplace streamline every stage of engineering.",
-      layout: "wp-standard-page",
-      columns: 2,
-      accentTone: "emerald",
-      cards: [
-        {
-          id: "w07-c1",
-          tag: "Zero-Backhaul Cold Start",
-          tone: "emerald",
-          title: "Node-Level P2P Preheating & Hash-Verified Local NVMe Mounts",
-          body: "Origin storage serves just a single seed copy while nodes exchange shards peer-to-peer; after 100% hash verification, containers mount local read-only NVMe volumes with zero network backhaul—5–8x faster scaling."
-        },
-        {
-          id: "w07-c2",
-          tag: "RuneBox & App Marketplace",
-          tone: "blue",
-          title: "SSH-Direct Persistent DevBox & 50+ AI + Cloud-Native Templates",
-          body: "RuneBox supports VS Code/Cursor SSH direct access, full-disk persistence, and one-click snapshots; the Marketplace spans Label Studio, LLaMA-Factory, vLLM, EvalScope, Dify, PostgreSQL & DevOps Toolkits."
-        }
-      ],
-      media: {
-        position: "bottom",
-        ratio: 46,
-        sourceType: "diagram",
-        diagramId: "p2p-constellation",
-        caption: "Fig 06 | Constellation P2P shard transfer, integrity verification & local NVMe direct mount"
-      }
-    },
-
-    /* WP08 AIRouter Gateway Comprehensive Overview (Page 08) */
+    /* WP08 AIRouter Gateway Comprehensive Overview (Page 07) */
     {
       id: "wp-08",
       chapter: "Core Capabilities",
-      eyebrow: "07 · AIROUTER MODEL GATEWAY",
+      eyebrow: "06 · AIROUTER MODEL GATEWAY",
       title: "AIRouter Gateway: Failover, Dual Guardrails & Monetization",
       subtitle:
         "OpenAI & Anthropic-compatible enterprise model gateway unifying smart failover, bidirectional compliance, and commercial subscriptions.",
@@ -428,20 +404,24 @@
           kv: [{ k: "Deduction Order", v: "Voucher → Token Pack → Subscription → Cash Wallet" }]
         }
       ],
+      callout: {
+        label: "Delivery Impact",
+        text: "Governs multi-vendor model routing, compliance guardrails, and commercial metering without changing app code—scaling smoothly from intranet governance to retail Token ops."
+      },
       media: {
         position: "top",
-        ratio: 43,
+        ratio: 42,
         sourceType: "diagram",
         diagramId: "gateway-lenses",
-        caption: "Fig 07 | AIRouter dual security lenses (rate-limit & guardrails) and multi-channel failover routing"
+        caption: "Fig 05 | AIRouter dual security lenses (rate-limit & guardrails) and multi-channel failover routing"
       }
     },
 
-    /* WP09 Moha AI Hub Comprehensive Overview (Page 09) */
+    /* WP09 Moha AI Hub Comprehensive Overview (Page 08) */
     {
       id: "wp-09",
       chapter: "Core Capabilities",
-      eyebrow: "08 · MOHA AI HUB & COPY-PROOF VAULT",
+      eyebrow: "07 · MOHA AI HUB & COPY-PROOF VAULT",
       title: "Moha AI Hub: Four Asset Types, SDK Workflows & Weight Vault",
       subtitle:
         "An on-premises Hugging Face alternative uniting models, datasets, images, and Spaces with team collaboration and copy-proof encryption.",
@@ -467,20 +447,24 @@
           kv: [{ k: "IP Guarantee", v: "Zero Plaintext on Disk · Usable Yet Uncopyable" }]
         }
       ],
+      callout: {
+        label: "Delivery Impact",
+        text: "Combines open-source developer velocity with enterprise IP protection—turning domain datasets, fine-tuned weights, and Spaces into auditable long-term assets."
+      },
       media: {
-        position: "bottom",
-        ratio: 43,
+        position: "top",
+        ratio: 42,
         sourceType: "diagram",
         diagramId: "moha-community-hub",
-        caption: "Fig 08 | Moha AI Hub four asset pillars, Space demos, SDK toolchain & intranet collaboration"
+        caption: "Fig 06 | Moha AI Hub four asset pillars, Space demos, SDK toolchain & intranet collaboration"
       }
     },
 
-    /* WP09-TWIN 3D Digital Twin Comprehensive Overview (Page 10) */
+    /* WP09-TWIN 3D Digital Twin Comprehensive Overview (Page 09) */
     {
       id: "wp-09-twin",
       chapter: "Core Capabilities",
-      eyebrow: "09 · 3D DIGITAL TWIN TELEMETRY",
+      eyebrow: "08 · 3D DIGITAL TWIN TELEMETRY",
       title: "3D Digital Twin: Live Physical Mapping & Card-Level Alerts",
       subtitle:
         "Maps physical data centers directly to logical clusters for zero-touch hardware inventory, 4-level 3D drill-down, and instant slot-level fault isolation.",
@@ -506,72 +490,25 @@
           kv: [{ k: "Alert Loop", v: "Card-Level Telemetry + Instant Fault Slot Isolation" }]
         }
       ],
+      callout: {
+        label: "Delivery Impact",
+        text: "Bridges physical datacenter facilities and logical compute scheduling—built equally for 24/7 NOC fault triage and executive datacenter showcases."
+      },
       media: {
         position: "top",
         ratio: 43,
         sourceType: "diagram",
         diagramId: "digital-twin-telemetry",
-        caption: "Fig 09 | Four-level 3D spatial drill-down (Room → Rack → Node → Card) & tiered alerting"
+        caption: "Fig 07 | Four-level 3D spatial drill-down (Room → Rack → Node → Card) & tiered alerting"
       }
     },
 
-    /* WP10 Solutions (Page 11) */
-    {
-      id: "wp-10",
-      chapter: "Solutions",
-      eyebrow: "10 · INDUSTRY SOLUTIONS",
-      title: "Modular Blueprints for AI Center Monetization & Private Clouds",
-      subtitle:
-        "Composable architectures tailored for regional compute monetization, strict enterprise compliance, and high-concurrency academic research.",
-      lead: "Compute owners pursue distinct goals: regional and telecom AI centers focus on retail monetization and long-tail absorption, while financial enterprises and universities prioritize air-gapped security and concurrent team sharing. RUNE AI's modular portals and engines adapt cleanly to each scenario.",
-      layout: "wp-standard-page",
-      columns: 2,
-      accentTone: "blue",
-      metrics: [
-        {
-          id: "w10-m1",
-          value: "+45%",
-          label: "Higher Regional AI Center Compute Absorption",
-          note: "Container GPU leasing + retail Token APIs combined"
-        },
-        {
-          id: "w10-m2",
-          value: "3–5x",
-          label: "More Concurrent University & Lab Teams Supported",
-          note: "Fine-grained slicing + idle sleep + shared preheating"
-        }
-      ],
-      cards: [
-        {
-          id: "w10-c1",
-          tag: "External Monetization",
-          tone: "blue",
-          title: "Regional & Telecom AI Center Build-and-Operate Blueprint",
-          body: "Pools heterogeneous silicon across rooms to host DeepSeek and Qwen models continuously, selling container GPU-hours and low-barrier Token plans via OEM portals and Billing Center."
-        },
-        {
-          id: "w10-c2",
-          tag: "Internal Secure Sharing",
-          tone: "violet",
-          title: "Compliant Enterprise Private Cloud & University AI Innovation Hub",
-          body: "Delivers air-gapped 3-tier isolation, encrypted models, and bidirectional auditing for enterprises; equips universities with vGPU/vNPU slicing, 3-min VS Code DevBoxes, and shared datasets."
-        }
-      ],
-      media: {
-        position: "bottom",
-        ratio: 44,
-        sourceType: "diagram",
-        diagramId: "dual-scenario-blueprint",
-        caption: "Fig 10 | Enterprise air-gapped 3-tier isolation & university fractional-sharing dual blueprint"
-      }
-    },
-
-    /* WP11 Business Model (Page 12 — aligned with PPT P24) */
+    /* WP11 Business Model (Page 10 — aligned with PPT P24) */
     {
       id: "wp-11",
       chapter: "Business Model",
-      eyebrow: "11 · BUSINESS MODEL & COOPERATION",
-      title: "Tiered Per-Card Licensing, OEM Customization & Co-Development",
+      eyebrow: "09 · BUSINESS MODEL & COOPERATION",
+      title: "Business Model: Tiered Per-Card Licensing, OEM & Co-Dev",
       subtitle:
         "Transparent card-count pricing and flexible partnership models spanning initial POCs to thousand-card production operations.",
       lead: "Poxiaoshi avoids hardware lock-in and opaque enterprise pricing: software is licensed transparently by managed GPU/accelerator count with modular selection and a free offline POC, while white-label OEM customization, industry co-development, and AI appliance partnerships accelerate ecosystem scale.",
@@ -596,21 +533,25 @@
           kv: [{ k: "Partnerships", v: "White-Label OEM · AI Appliances · Joint AI Center Ops" }]
         }
       ],
+      callout: {
+        label: "Recommended Start",
+        text: "Validate heterogeneous scheduling, copy-proof vaulting, and gateway billing via a complimentary air-gapped POC first, then scale smoothly by managed card tiers."
+      },
       media: {
-        position: "bottom",
-        ratio: 44,
+        position: "top",
+        ratio: 43,
         sourceType: "diagram",
         diagramId: "commercial-cooperation-models",
-        caption: "Fig 11 | Tiered per-GPU licensing, white-label OEM customization & ecosystem partnership models"
+        caption: "Fig 08 | Tiered per-GPU licensing, white-label OEM customization & ecosystem partnership models"
       }
     },
 
-    /* WP12 Customer Cases & Closing Contact (Page 13) */
+    /* WP12 Customer Cases & Closing Contact (Page 11) */
     {
       id: "wp-12",
       chapter: "Customer Cases",
-      eyebrow: "12 · PROVEN SUCCESS & CONTACT",
-      title: "400-Card Ascend Center Serving 10B+ Monthly Tokens in Production",
+      eyebrow: "10 · PROVEN SUCCESS & CONTACT",
+      title: "Customer Cases: 400-Card Ascend Center Live at 10B+ Tokens/mo",
       subtitle:
         "Full-stack dual-DC delivery live in commercial operation—powering 24/7 enterprise AI agents across multiple industries.",
       lead: "At a flagship regional AI center in Sichuan, Poxiaoshi delivered the full software stack across 400 Huawei Ascend 910 accelerators spanning two datacenters. Orchestrating 16–32 card PD-disaggregated inference services, the platform processes over 10 billion commercial tokens monthly at >97% gateway health across smart transport, urban logistics, and emergency response.",
@@ -623,22 +564,24 @@
           tag: "Energy, Industry & Cities",
           tone: "blue",
           title: "Private AI Foundations for Oil & Gas, Steel & Smart Cities",
-          body: "Delivers high-reliability hybrid compute and copy-proof model hosting—keeping sensitive data on-premises while powering visual inspection, safety Q&A, customer service, and engineering copilots."
+          body: "Delivers high-reliability hybrid compute and copy-proof model hosting—keeping sensitive data on-premises while powering visual inspection, safety Q&A, customer service, and engineering copilots.",
+          kv: [{ k: "Industry Proof", v: "Energy & Metallurgy · Smart Cities · 100% Private Data" }]
         },
         {
           id: "w12-c2",
           tag: "Academia & Compute Partners",
           tone: "emerald",
           title: "High-Concurrency University Labs & Regional Compute Operators",
-          body: "Enables cross-disciplinary AI teaching across top universities via fractional slicing, 30+ instant dev templates, and preheated datasets, while helping regional operators launch branded commercial portals."
+          body: "Enables cross-disciplinary AI teaching across top universities via fractional slicing, 30+ instant dev templates, and preheated datasets, while helping regional operators launch branded commercial portals.",
+          kv: [{ k: "Ecosystem Proof", v: "University AI Labs · Regional Branded Portals Live" }]
         }
       ],
       media: {
-        position: "bottom",
-        ratio: 42,
+        position: "top",
+        ratio: 40,
         sourceType: "diagram",
         diagramId: "sichuan-benchmark-topology",
-        caption: "Fig 12 | Dual-DC 400-card Ascend production topology & multi-industry commercial deployment"
+        caption: "Fig 09 | Dual-DC 400-card Ascend production topology & multi-industry commercial deployment"
       }
     }
   ]);

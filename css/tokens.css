@@ -202,6 +202,8 @@ textarea {
   font-weight: 700;
   color: var(--brand-primary);
   letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .editorial-spec-key::after {

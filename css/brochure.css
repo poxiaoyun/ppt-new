@@ -376,10 +376,14 @@ body.is-editing .brochure-page.is-selected-page {
 
 .wp-body[data-media-pos="bottom"] {
   flex-direction: column;
+  justify-content: flex-start;
+  gap: 18px;
 }
 
 .wp-body[data-media-pos="top"] {
   flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 18px;
 }
 
 .wp-body[data-media-pos="right"] {
@@ -412,21 +416,106 @@ body.is-editing .brochure-page.is-selected-page {
   flex-direction: column;
 }
 
-/* 无框插画舞台：上下以极细 1px 建筑基准线收束，无灰蓝大圆角盒 */
+/* 无框插画舞台：紧贴矢量图真实纵横比收束，消除上下无效大块白带 */
 .wp-body[data-media-pos="bottom"] .wp-media-pane {
-  flex: 1 1 auto;
-  min-height: 210px;
+  flex: 0 1 auto;
+  min-height: 0;
   width: 100%;
   padding-top: 10px;
   border-top: 1px solid var(--rule-ink);
 }
 
 .wp-body[data-media-pos="top"] .wp-media-pane {
-  flex: 1 1 auto;
-  min-height: 210px;
+  flex: 0 1 auto;
+  min-height: 0;
   width: 100%;
-  padding-bottom: 10px;
+  padding-top: 4px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--rule-ink);
+}
+
+.wp-body[data-media-pos="bottom"] .wp-media-pane .media-slot-box,
+.wp-body[data-media-pos="top"] .wp-media-pane .media-slot-box {
+  height: auto;
+  max-height: 100%;
+  padding: 2px 0;
+}
+
+.wp-body[data-media-pos="bottom"] .wp-media-pane .media-frame[data-source="diagram"],
+.wp-body[data-media-pos="top"] .wp-media-pane .media-frame[data-source="diagram"] {
+  flex: 0 1 auto;
+  height: auto;
+}
+
+.wp-body[data-media-pos="bottom"] .wp-media-pane .diagram-svg-host,
+.wp-body[data-media-pos="top"] .wp-media-pane .diagram-svg-host {
+  width: 100%;
+  height: auto;
+}
+
+.wp-body[data-media-pos="bottom"] .wp-media-pane .diagram-svg-host svg,
+.wp-body[data-media-pos="top"] .wp-media-pane .diagram-svg-host svg {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 390px;
+}
+
+.brochure-page[data-layout="wp-matrix-page"] .wp-media-pane .diagram-svg-host svg {
+  max-height: 295px;
+}
+
+.brochure-page[data-layout="wp-closing-page"] .wp-heading {
+  margin-bottom: 16px;
+}
+
+.brochure-page[data-layout="wp-closing-page"] .wp-lead {
+  font-size: 13.4px;
+  line-height: 1.76;
+  margin-bottom: 16px;
+  padding: 4px 0 4px 15px;
+}
+
+.brochure-page[data-layout="wp-closing-page"] .wp-media-pane .diagram-svg-host svg {
+  max-height: 325px;
+}
+
+.brochure-page[data-layout="wp-closing-page"] .wp-body[data-media-pos="top"] {
+  gap: 22px;
+}
+
+.brochure-page[data-layout="wp-closing-page"] .wp-body[data-media-pos="top"] .wp-media-pane {
+  padding-top: 6px;
+  padding-bottom: 14px;
+}
+
+.brochure-page[data-layout="wp-closing-page"] .wp-points {
+  gap: 28px;
+}
+
+.brochure-page[data-layout="wp-closing-page"] .wp-point {
+  padding: 15px 2px 6px 0;
+  gap: 8px;
+}
+
+.brochure-page[data-layout="wp-closing-page"] .wp-point-title {
+  font-size: 15px;
+  line-height: 1.42;
+}
+
+.brochure-page[data-layout="wp-closing-page"] .wp-point-body {
+  font-size: 12.4px;
+  line-height: 1.74;
+}
+
+.brochure-page[data-layout="wp-closing-page"] .wp-point .editorial-spec-line {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule-ink);
+}
+
+.brochure-page:has(.partner-wall) .wp-media-pane .diagram-svg-host svg {
+  max-height: 235px;
 }
 
 .wp-body[data-media-pos="right"] .wp-media-pane,
@@ -570,6 +659,75 @@ body.is-editing .brochure-page.is-selected-page {
   line-height: 1.66;
 }
 
+/* 专题标准页（无指标轨/无对比表/无伙伴墙，如 B06–B10）：放大出版阅读字阶与呼吸间距，使 A4 上下排布饱满均衡 */
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-heading {
+  margin-bottom: 18px;
+}
+
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-lead {
+  font-size: 13.6px;
+  line-height: 1.78;
+  margin-bottom: 18px;
+  padding: 4px 0 4px 15px;
+}
+
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-body[data-media-pos="top"] {
+  gap: 24px;
+}
+
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-body[data-media-pos="top"] .wp-media-pane {
+  padding-top: 6px;
+  padding-bottom: 16px;
+}
+
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-media-pane .diagram-svg-host svg {
+  max-height: 415px;
+}
+
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-media-pane .media-caption {
+  margin-top: 10px;
+  font-size: 10.6px;
+}
+
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-points {
+  gap: 28px;
+}
+
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-point {
+  padding: 16px 2px 6px 0;
+  gap: 9px;
+}
+
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-point-meta {
+  font-size: 11px;
+}
+
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-point-title {
+  font-size: 15.2px;
+  line-height: 1.42;
+}
+
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-point-body {
+  font-size: 12.5px;
+  line-height: 1.76;
+}
+
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-point .editorial-spec-line {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule-ink);
+}
+
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-callout {
+  margin-top: 14px;
+  padding: 9px 0 9px 14px;
+}
+
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-callout-text {
+  font-size: 12px;
+  line-height: 1.58;
+}
+
 /* 无框三线表 */
 .wp-table-wrap {
   width: 100%;
@@ -626,6 +784,7 @@ body.is-editing .brochure-page.is-selected-page {
   align-items: baseline;
   gap: 8px;
   margin-top: 10px;
+  margin-bottom: 10px;
   flex-shrink: 0;
 }
 
@@ -644,8 +803,9 @@ body.is-editing .brochure-page.is-selected-page {
 }
 
 .wp-closing-cta {
-  margin-top: 10px;
-  padding-top: 12px;
+  margin-top: 14px;
+  margin-bottom: 8px;
+  padding-top: 14px;
   border-top: 1px solid var(--rule-strong);
   display: flex;
   align-items: center;
@@ -657,11 +817,11 @@ body.is-editing .brochure-page.is-selected-page {
 .wp-closing-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .wp-closing-title {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--ink-strong);
 }
@@ -670,6 +830,15 @@ body.is-editing .brochure-page.is-selected-page {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
+}
+
+.wp-closing-qr-label {
+  font-size: 10.5px;
+  color: #56667E;
+  max-width: 168px;
+  text-align: right;
+  line-height: 1.45;
 }
 
 .wp-closing-qr .qr-architectural-frame {
@@ -677,8 +846,8 @@ body.is-editing .brochure-page.is-selected-page {
 }
 
 .wp-closing-qr img {
-  width: 58px;
-  height: 58px;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
   display: block;
 }
@@ -845,7 +1014,7 @@ body.is-editing .brochure-page.is-selected-page {
 }
 
 .brochure-page:has(.partner-wall) .wp-body[data-media-pos="bottom"] .wp-media-pane {
-  min-height: 150px;
+  min-height: 0;
 }
 
 /* 英文版白皮书排版自适应：微调标题、导语与要点字号，保障全 13 页 A4 严格零溢出 */
@@ -891,6 +1060,45 @@ body.is-editing .brochure-page.is-selected-page {
 .brochure-page[data-lang="en"][data-layout="wp-product-cards"] .product-feature-item {
   font-size: 10.6px;
   line-height: 1.4;
+}
+
+/* 英文版标准专题页与封底页紧凑保护：防止英文长段落挤压顶部 SVG */
+.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-lead {
+  font-size: 12.2px;
+  line-height: 1.62;
+  margin-bottom: 12px;
+}
+
+.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-body[data-media-pos="top"] {
+  gap: 16px;
+}
+
+.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-media-pane .diagram-svg-host svg {
+  max-height: 345px;
+}
+
+.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-point {
+  padding: 12px 2px 4px 0;
+  gap: 6px;
+}
+
+.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-point-title {
+  font-size: 13.8px;
+  line-height: 1.34;
+}
+
+.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-point-body {
+  font-size: 11.4px;
+  line-height: 1.58;
+}
+
+.brochure-page[data-lang="en"][data-layout="wp-closing-page"] .wp-media-pane .diagram-svg-host svg {
+  max-height: 290px;
+}
+
+.brochure-page[data-lang="en"][data-layout="wp-closing-page"] .wp-point-body {
+  font-size: 11.4px;
+  line-height: 1.58;
 }
 
 .wp-footer {

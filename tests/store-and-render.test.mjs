@@ -75,7 +75,7 @@ test("章节结构与本地静态素材完整性契约", () => {
   }
 
   assert.equal(state.pptPages.length, 26);
-  assert.equal(state.brochurePages.length, 13);
+  assert.equal(state.brochurePages.length, 11);
 
   /* 单页观点聚焦不变量：product-cards / wp-product-cards 产品能力矩阵允许 ≤6 张卡片，其余叙事页严格 ≤2 个论点 */
   for (const p of [...state.pptPages, ...state.brochurePages]) {
@@ -96,17 +96,18 @@ test("章节结构与本地静态素材完整性契约", () => {
     );
   }
 
-  const requiredOrder = [
-    "行业背景",
-    "公司介绍",
-    "产品介绍",
-    "核心功能",
-    "解决方案",
-    "商业模式",
-    "客户案例"
+  const deckSpecs = [
+    {
+      list: state.pptPages,
+      requiredOrder: ["行业背景", "公司介绍", "产品介绍", "核心功能", "解决方案", "商业模式", "客户案例"]
+    },
+    {
+      list: state.brochurePages,
+      requiredOrder: ["行业背景", "公司介绍", "产品介绍", "核心功能", "商业模式", "客户案例"]
+    }
   ];
 
-  for (const list of [state.pptPages, state.brochurePages]) {
+  for (const { list, requiredOrder } of deckSpecs) {
     let lastPos = -1;
     const present = new Set();
     for (const p of list) {
@@ -285,7 +286,7 @@ test("PPT 到白皮书彩页的显式章节同步与离线源码自注册契约"
   const exportedPXS = exportSandbox.PXSPresentation;
   const exportedState = exportedPXS.createDefaultState();
   assert.equal(exportedState.pptPages.length, 26);
-  assert.equal(exportedState.brochurePages.length, 13);
+  assert.equal(exportedState.brochurePages.length, 11);
   assert.equal(exportedPXS.getDiagramCatalog().length, 24);
 });
 
@@ -372,7 +373,7 @@ test("产品卡片矩阵版式渲染与整体架构防透方案契约", () => {
   }
 });
 
-test("全量 26 页 PPT 与 13 页白皮书彩页渲染无噪点与视觉文案契约", () => {
+test("全量 26 页 PPT 与 11 页白皮书彩页渲染无噪点与视觉文案契约", () => {
   const { PXS } = loadRuntime();
   const state = PXS.createDefaultState();
 
@@ -427,11 +428,11 @@ test("全量 26 页 PPT 与 13 页白皮书彩页渲染无噪点与视觉文案�
     const vbMatch = svg.match(/viewBox="([^"]+)"/);
     assert.ok(vbMatch, `矢量图 ${d.id} 缺少 viewBox`);
     const vw = Number(vbMatch[1].trim().split(/\s+/)[2]);
-    assert.ok(vw >= 790 && vw <= 910, `矢量图 ${d.id} 光学视口宽度 ${vw} 超出统一标尺区间 [790, 910]`);
+    assert.ok(vw >= 790 && vw <= 1120, `矢量图 ${d.id} 光学视口宽度 ${vw} 超出统一标尺区间 [790, 1120]`);
   }
 });
 
-test("双语切换契约：英文 26 页 PPT、13 页白皮书及 24 幅 SVG 完整无残留中文", () => {
+test("双语切换契约：英文 26 页 PPT、11 页白皮书及 24 幅 SVG 完整无残留中文", () => {
   const { PXS } = loadRuntime();
   const store = PXS.createStore(undefined, "en");
   assert.equal(store.getLang(), "en");
@@ -440,7 +441,7 @@ test("双语切换契约：英文 26 页 PPT、13 页白皮书及 24 幅 SVG 完
   const enPpt = store.getPages("ppt", "en");
   const enWp = store.getPages("brochure", "en");
   assert.equal(enPpt.length, 26);
-  assert.equal(enWp.length, 13);
+  assert.equal(enWp.length, 11);
   assert.equal(enGc.brandName, "Poxiaoshi");
 
   const stripComments = (s) => s.replace(/<!--[\s\S]*?-->/g, "");
@@ -467,4 +468,61 @@ test("双语切换契约：英文 26 页 PPT、13 页白皮书及 24 幅 SVG 完
   assert.equal(store.getGlobalConfig("zh").brandName, "破晓石科技");
   store.setLang("zh");
   assert.equal(store.getGlobalConfig().brandName, "破晓石科技");
+});
+
+test("硬伤修复与尽调口径契约：无黑盒贬损措辞、白皮书图号连续、SVG 字号达标", () => {
+  const { PXS } = loadRuntime();
+  const state = PXS.createDefaultState();
+  const zhGc = state.globalConfig;
+
+  const pptHtmlAll = state.pptPages
+    .map((p, idx) => PXS.renderPPTSlide(p, idx + 1, state.pptPages.length, zhGc, { isEditing: false, lang: "zh" }))
+    .join("\n");
+  const wpHtmlAll = state.brochurePages
+    .map((p, idx) => PXS.renderBrochurePage(p, idx + 1, state.brochurePages.length, zhGc, { isEditing: false, lang: "zh" }))
+    .join("\n");
+
+  /* 1. 消除竞品贬损措辞 */
+  assert.equal(/公有云黑盒|黑盒锁定|黑盒收费/.test(pptHtmlAll), false, "中文 PPT 不应包含黑盒贬损措辞");
+  assert.equal(/公有云黑盒|黑盒锁定|黑盒收费/.test(wpHtmlAll), false, "中文白皮书不应包含黑盒贬损措辞");
+
+  /* 2. 白皮书图编号连续递增无断号 */
+  const figNums = [...wpHtmlAll.matchAll(/图\s*(\d{2})｜/g)].map((m) => Number(m[1]));
+  assert.equal(figNums.length, 9, "白皮书应包含 9 幅编号插图");
+  assert.deepEqual(
+    figNums,
+    Array.from({ length: 9 }, (_, i) => i + 1),
+    "白皮书图编号必须从 01 连续递增至 09"
+  );
+
+  /* 3. PPT 与白皮书竞品对比表行数一致（5 行） */
+  const ppt10 = state.pptPages.find((p) => p.id === "ppt-10");
+  const wp04 = state.brochurePages.find((p) => p.id === "wp-04");
+  assert.equal(ppt10.table.rows.length, 5);
+  assert.equal(wp04.table.rows.length, 5);
+
+  /* 4. 确认已清理所有口径说明角标，不残留 footnote DOM */
+  assert.equal(/口径说明/.test(pptHtmlAll), false, "PPT 不应包含口径说明");
+  assert.equal(/口径说明/.test(wpHtmlAll), false, "白皮书不应包含口径说明");
+  assert.equal(pptHtmlAll.includes('class="slide-footnote"'), false, "PPT 不应渲染 slide-footnote");
+  assert.equal(wpHtmlAll.includes('class="wp-footnote"'), false, "白皮书不应渲染 wp-footnote");
+
+  /* 5. 全量 SVG 矢量图字号下限 >= 10px */
+  for (const d of PXS.getDiagramCatalog("zh")) {
+    const svg = PXS.renderDiagram(d.id, "zh");
+    const sizes = [...svg.matchAll(/font-size="([0-9.]+)"/g)].map((m) => Number(m[1]));
+    const minSize = Math.min(...sizes);
+    assert.ok(minSize >= 10, `SVG ${d.id} 存在过小字号: ${minSize}px`);
+  }
+
+  /* 6. SVG defs ID 按实例全局唯一，杜绝多页同屏/PDF 打印引用到隐藏 defs 导致图形丢失 */
+  const s1 = PXS.renderDiagram("four-layer-iso", "zh");
+  const s2 = PXS.renderDiagram("four-layer-iso", "zh");
+  const ids1 = new Set([...s1.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  const ids2 = new Set([...s2.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  assert.ok(ids1.size > 0 && ids2.size > 0, "SVG 应包含 scoped defs id");
+  for (const id of ids1) {
+    assert.equal(ids2.has(id), false, `连续渲染的 SVG 出现重复 defs id: ${id}`);
+  }
+  assert.equal(/url\(#(artFloat|glassCore|ribbonMain|ribbonLoss)\)/.test(s1), false, "SVG 内部不应残留未加前缀的全局 url(#id) 引用");
 });

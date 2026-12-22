@@ -127,7 +127,7 @@
             ${
               globalConfig.qrCodeUrl
                 ? `<div class="wp-closing-qr">
-                    <span style="font-size:10px;color:#56667E;max-width:110px;text-align:right;" ${globalEditAttr(isEditing, "qrCodeLabel")}>${esc(globalConfig.qrCodeLabel)}</span>
+                    <span class="wp-closing-qr-label" ${globalEditAttr(isEditing, "qrCodeLabel")}>${esc(globalConfig.qrCodeLabel)}</span>
                     <div class="qr-architectural-frame">
                       <img src="${esc(globalConfig.qrCodeUrl)}" alt="${esc(qrAlt)}"/>
                     </div>
