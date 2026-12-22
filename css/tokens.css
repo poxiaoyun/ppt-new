@@ -316,10 +316,7 @@ textarea {
   border-radius: 50%;
 }
 
-.media-browser-dot:nth-child(1) {
-  background: #CBD5E1;
-}
-
+.media-browser-dot:nth-child(1),
 .media-browser-dot:nth-child(2) {
   background: #CBD5E1;
 }
