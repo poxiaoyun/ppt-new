@@ -82,6 +82,25 @@
           </footer>`;
   }
 
+  function renderPartnerWall(page) {
+    if (!Array.isArray(page.partners) || page.partners.length === 0) return "";
+    return `
+      <div class="partner-wall">
+        <div class="partner-wall-label">已服务客户与生态伙伴</div>
+        <div class="partner-wall-grid">
+          ${page.partners
+            .slice(0, 12)
+            .map(
+              (pt) => `<div class="partner-wall-item" title="${esc(pt.name)}">
+                <img src="${esc(pt.logoUrl)}" alt="${esc(pt.name)}" loading="lazy"/>
+              </div>`
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
   function renderSlideMetrics(page, isEditing) {
     if (!page.metrics || page.metrics.length === 0) return "";
     const isCompact = page.metrics.every((m) => !/^[+-]?\d/.test(String((m && m.value) || "").trim()));
@@ -148,7 +167,7 @@
                 page.cards.length > 0
                   ? `<div class="cover-theses-row" style="grid-template-columns:repeat(${Math.min(2, page.cards.length)}, minmax(0,1fr));">
                       ${page.cards
-                        .slice(0, 2)
+                        .slice(0, 4)
                         .map(
                           (c, ci) => `<div class="cover-thesis-col">
                             <div class="open-point-meta">
@@ -374,6 +393,7 @@
       page.cards && page.cards.length > 0
         ? `<div class="open-points-grid" style="--card-cols:${page.columns || 1};">${renderSlidePointItems(page, isEditing)}</div>`
         : "";
+    const partnersHtml = renderPartnerWall(page);
     const tableHtml = renderTable(page.table, isEditing, MODE, page.id, "comparison-table", "comparison-table-wrap");
     const effectiveMediaPos = (page.media && page.media.position) || "none";
 
@@ -388,6 +408,7 @@
             ${metricsHtml}
             ${tableHtml}
             ${pointsHtml}
+            ${partnersHtml}
           </div>
           ${
             effectiveMediaPos !== "none"

@@ -102,6 +102,15 @@
               rows: p.table.rows.map((r) => (Array.isArray(r) ? r.map((cell) => String(cell ?? "")) : []))
             }
           : null,
+      partners: Array.isArray(p.partners)
+        ? p.partners
+            .filter((x) => x && typeof x === "object")
+            .map((x, xi) => ({
+              id: (x && x.id) || uid(`pt${xi}`),
+              name: String((x && x.name) ?? ""),
+              logoUrl: String((x && x.logoUrl) ?? "")
+            }))
+        : [],
       callout:
         p.callout && typeof p.callout === "object"
           ? {

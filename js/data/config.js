@@ -80,8 +80,8 @@
     { id: "img-cover-brochure-bg", name: "白皮书封面背景图（破晓亮白 A4）", url: "assets/brand/cover-brochure-bg.jpg" },
     { id: "img-boss-dashboard", name: "BOSS 全局运营大盘", url: "assets/screenshots/boss-dashboard.png" },
     { id: "img-digital-twin", name: "RUNE 3D 机房数字孪生系统", url: "assets/screenshots/digital-twin.png" },
-    { id: "img-app-market", name: "智算应用市场 (50+ 官方模板)", url: "assets/screenshots/rune-app-market.png" },
-    { id: "img-moha-genealogy", name: "魔哈 Moha 模型详情与系谱追踪", url: "assets/screenshots/moha-model-genealogy.png" },
+    { id: "img-app-market", name: "智算应用市场 (50+ 官方模板)", url: "assets/screenshots/rune-app-market-2.png" },
+    { id: "img-moha-genealogy", name: "魔哈 Moha 模型详情与谱系追踪", url: "assets/screenshots/moha-model-genealogy.png" },
     { id: "img-airouter-compare", name: "ChatApp 双模型深度思考同屏对比", url: "assets/screenshots/airouter-compare.png" },
     { id: "img-airouter-market", name: "AIRouter 企业级模型广场", url: "assets/screenshots/airouter-marketplace.png" },
     { id: "img-airouter-pricing", name: "AIRouter 多维 Token 费率表", url: "assets/screenshots/airouter-pricing.png" }
@@ -91,7 +91,7 @@
     logoUrl: "assets/brand/logo.svg",
     brandName: "破晓石科技",
     docTitle: "RUNE AI 企业级智算平台 2.0",
-    docSubtitle: "异构算力调度、私域模型社区、大模型安全网关与独立结算一体交付，最快 0.5 天内网部署上线。",
+    docSubtitle: "异构算力调度、私域模型社区、大模型安全网关与独立结算一体交付，标准场景最快 0.5 天完成内网部署并跑通首个推理服务。",
     companyName: "成都破晓石科技有限公司",
     slogan: "原生无界 · 破晓时刻",
     presenter: "产品与解决方案架构团队",
@@ -101,7 +101,7 @@
     phone: "181-8052-3455",
     qrCodeUrl: "assets/brand/qrcode.jpg",
     qrCodeLabel: "扫码预约 POC 借测与产品演示",
-    confidentialTag: "产品介绍与技术白皮书",
+    confidentialTag: "产品与解决方案白皮书",
     themePreset: "aurora-xiaoshi",
     customColors: {
       primary: "#3B4EFF",
@@ -158,6 +158,7 @@
       hidden: Boolean(spec.hidden),
       metrics: spec.metrics || [],
       cards: (spec.cards || []).map(defineCard),
+      partners: (spec.partners || []).map((x) => ({ id: x.id, name: x.name, logoUrl: x.logoUrl })),
       table: spec.table ?? null,
       callout: spec.callout ?? null,
       media: {

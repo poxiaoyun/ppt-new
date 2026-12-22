@@ -79,7 +79,7 @@ test("章节结构与本地静态素材完整性契约", () => {
 
   /* 单页观点聚焦不变量：product-cards 产品能力矩阵允许 ≤6 张卡片，其余叙事页严格 ≤2 个论点 */
   for (const p of [...state.pptPages, ...state.brochurePages]) {
-    const maxCards = p.layout === "product-cards" ? 6 : 2;
+    const maxCards = p.layout === "product-cards" ? 6 : p.layout === "cover-hero" ? 4 : 2;
     assert.ok(p.title && p.title.trim().length > 0, `页面 ${p.id} 缺少核心观点主标题`);
     assert.ok(
       p.title.trim().length <= 28,
