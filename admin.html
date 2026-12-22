@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RUNE AI 企业级智算平台 2.0 | 管理后台</title>
+  <link rel="icon" href="assets/brand/logo.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="css/tokens.css?v=20261222-37"/>
+  <link rel="stylesheet" href="css/workspace.css?v=20261222-37"/>
+  <link rel="stylesheet" href="css/editor-panels.css?v=20261222-37"/>
+  <link rel="stylesheet" href="css/slides.css?v=20261222-37"/>
+  <link rel="stylesheet" href="css/slides-layouts.css?v=20261222-37"/>
+  <link rel="stylesheet" href="css/brochure.css?v=20261222-37"/>
+  <link rel="stylesheet" href="css/print.css?v=20261222-37"/>
+  <style id="dynamic-print-style"></style>
+</head>
+<body data-app-role="admin" class="is-login-required">
+  <!-- 后台登录门禁（未登录时仅显示此层，避免工作台闪烁） -->
+  <div id="admin-login-gate" class="login-gate is-visible" role="dialog" aria-modal="true" aria-labelledby="login-gate-title">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="assets/brand/logo.svg" alt="晓石 Logo"/>
+        <div>
+          <h1 id="login-gate-title" class="login-title">内容管理后台</h1>
+          <p class="login-subtitle">RUNE AI 企业级智算平台 2.0 · PPT 与白皮书发布中心</p>
+        </div>
+      </div>
+
+      <form id="admin-login-form" class="login-form">
+        <div class="field-row">
+          <label class="field-label" for="login-username">管理员账号</label>
+          <input type="text" id="login-username" name="username" class="field-input" autocomplete="username" value="admin" required/>
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="login-password">密码</label>
+          <input type="password" id="login-password" name="password" class="field-input" autocomplete="current-password" required/>
+        </div>
+        <div id="login-error" class="form-error-banner" role="alert" hidden></div>
+        <button type="submit" id="btn-login-submit" class="ws-btn ws-btn-primary login-submit-btn">
+          登录管理后台
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <a href="/" class="login-back-link">← 返回前台用户展示页</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- 后台顶部操作栏（同行控件严格同高 34px、同字号、同边框） -->
+    <header class="workspace-topbar">
+      <div class="topbar-group">
+        <div class="topbar-brand">
+          <img id="topbar-logo" src="assets/brand/logo.svg" alt="晓石 Logo"/>
+          <span id="topbar-brand-name" class="topbar-brand-title">破晓石科技</span>
+        </div>
+
+        <button type="button" id="btn-toggle-outline" class="ws-btn" aria-pressed="true" title="展开或收起左侧目录">
+          目录
+        </button>
+
+        <div class="segmented-control" role="tablist" aria-label="展示形态切换">
+          <button type="button" id="btn-mode-ppt" class="segmented-btn" role="tab" aria-selected="true">
+            PPT 演示 (16:9)
+          </button>
+          <button type="button" id="btn-mode-brochure" class="segmented-btn" role="tab" aria-selected="false">
+            白皮书彩页 (A4)
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-group">
+        <select id="chapter-jump" class="ws-select" aria-label="按章节快速跳转"></select>
+        <button type="button" id="btn-prev-page" class="ws-btn ws-icon-btn" aria-label="上一页" title="上一页 (←)">←</button>
+        <span id="page-counter" class="page-counter-badge">1 / 26</span>
+        <button type="button" id="btn-next-page" class="ws-btn ws-icon-btn" aria-label="下一页" title="下一页 (→)">→</button>
+      </div>
+
+      <div class="topbar-group">
+        <span id="admin-draft-status" class="draft-status-badge admin-only-ctrl">已同步</span>
+
+        <button type="button" id="btn-undo" class="ws-btn ws-icon-btn edit-only-ctrl" title="撤销 (Cmd/Ctrl+Z)" disabled>↶</button>
+        <button type="button" id="btn-redo" class="ws-btn ws-icon-btn edit-only-ctrl" title="重做 (Cmd/Ctrl+Shift+Z)" disabled>↷</button>
+
+        <button type="button" id="btn-toggle-edit" class="ws-btn edit-only-ctrl" aria-pressed="false">
+          编辑页面
+        </button>
+
+        <button type="button" id="btn-global-config" class="ws-btn edit-only-ctrl">
+          全局配置
+        </button>
+
+        <button type="button" id="btn-open-versions" class="ws-btn admin-only-ctrl">
+          版本管理
+        </button>
+
+        <button type="button" id="btn-open-publish" class="ws-btn ws-btn-primary admin-only-ctrl">
+          保存发布
+        </button>
+
+        <div id="export-dropdown" class="dropdown-wrap">
+          <button type="button" id="btn-export-menu" class="ws-btn">
+            更多 ▾
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <button type="button" class="dropdown-item edit-only-ctrl" data-export-cmd="save-now">
+              <span>保存当前草稿 (Cmd/Ctrl+S)</span>
+              <span class="dropdown-item-desc">仅更新后台草稿，不影响前台线上版本</span>
+            </button>
+            <button type="button" id="btn-fullscreen" class="dropdown-item">
+              <span>全屏预览放映</span>
+              <span class="dropdown-item-desc">按当前草稿进入 16:9 全屏演示</span>
+            </button>
+            <div class="dropdown-divider edit-only-ctrl"></div>
+            <button type="button" class="dropdown-item edit-only-ctrl" data-export-cmd="export-json">
+              <span>导出工程文件 (.json)</span>
+              <span class="dropdown-item-desc">完整备份全部页面文案与布局配置</span>
+            </button>
+            <button type="button" class="dropdown-item edit-only-ctrl" data-export-cmd="import-json">
+              <span>导入工程文件 (.json)</span>
+              <span class="dropdown-item-desc">读取历史工程文件覆盖当前草稿</span>
+            </button>
+            <button type="button" class="dropdown-item edit-only-ctrl" data-export-cmd="export-html">
+              <span>导出独立展示版 HTML</span>
+              <span class="dropdown-item-desc">内嵌全部图片与样式，单文件离线发给客户</span>
+            </button>
+            <button type="button" class="dropdown-item" data-export-cmd="print-pdf">
+              <span>打印 / 导出高清矢量 PDF</span>
+              <span class="dropdown-item-desc">自动适配当前模式（16:9 横版或 A4 竖版）</span>
+            </button>
+            <div class="dropdown-divider admin-only-ctrl"></div>
+            <a href="/" target="_blank" rel="noopener" class="dropdown-item admin-only-ctrl dropdown-link">
+              <span>新窗口打开前台展示页</span>
+              <span class="dropdown-item-desc">以用户视角查看当前已发布版本</span>
+            </a>
+            <button type="button" id="btn-admin-logout" class="dropdown-item dropdown-item-danger admin-only-ctrl">
+              <span>退出登录</span>
+              <span class="dropdown-item-desc">自动保存草稿并注销当前管理员会话</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主工作区：左侧目录大纲 + 中央画布 + 右侧单页元素与布局抽屉 -->
+    <main class="workspace-main">
+      <aside id="outline-rail" class="outline-rail" aria-label="页面大纲导航">
+        <div class="outline-rail-header">
+          <span id="outline-header-count">PPT 共 26 页</span>
+        </div>
+        <div id="outline-list" class="outline-list"></div>
+      </aside>
+
+      <section id="canvas-area" class="canvas-area" data-mode="ppt" aria-label="演示与白皮书画布"></section>
+
+      <aside class="inspector-drawer" aria-label="单页元素与布局编辑器">
+        <div class="inspector-header">
+          <span class="inspector-title">单页元素与布局管理</span>
+          <button type="button" id="btn-close-inspector" class="mini-btn">完成编辑</button>
+        </div>
+        <div class="inspector-tabs" role="tablist">
+          <button type="button" class="inspector-tab" role="tab" data-tab="content" aria-selected="true">版式与内容</button>
+          <button type="button" class="inspector-tab" role="tab" data-tab="media" aria-selected="false">图片与布局</button>
+          <button type="button" class="inspector-tab" role="tab" data-tab="page" aria-selected="false">页面管理</button>
+        </div>
+        <div id="inspector-body" class="inspector-body"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 全局品牌配置中心弹窗 -->
+  <div id="global-config-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="global-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="global-modal-title" class="modal-title">全局品牌与视觉规范配置</h2>
+        <button type="button" id="btn-close-global-modal" class="mini-btn">关闭</button>
+      </div>
+      <div id="global-modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="btn-reset-all-factory" class="mini-btn mini-btn-danger">恢复全套出厂初始内容</button>
+        <button type="button" id="btn-done-global-modal" class="ws-btn ws-btn-primary">应用并完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 保存并发布新版本弹窗 -->
+  <div id="publish-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="publish-modal-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h2 id="publish-modal-title" class="modal-title">保存并发布新版本</h2>
+        <button type="button" id="btn-close-publish-modal" class="mini-btn">关闭</button>
+      </div>
+      <form id="publish-form">
+        <div class="modal-body">
+          <div class="field-row">
+            <label class="field-label" for="publish-version-input">版本号</label>
+            <input type="text" id="publish-version-input" class="field-input" maxlength="40" required/>
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="publish-summary-input">更新说明</label>
+            <textarea id="publish-summary-input" class="field-textarea" maxlength="200"></textarea>
+          </div>
+          <div class="publish-options">
+            <label class="publish-checkbox-row">
+              <input type="checkbox" id="publish-set-default" checked/>
+              设为前台默认展示版本
+            </label>
+            <label class="publish-checkbox-row">
+              <input type="checkbox" id="publish-set-visible" checked/>
+              发布后对前台用户可见（上架）
+            </label>
+          </div>
+          <div id="publish-error" class="form-error-banner" role="alert" hidden></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btn-cancel-publish" class="ws-btn">取消</button>
+          <button type="submit" class="ws-btn ws-btn-primary">确认保存并发布</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 版本管理弹窗 -->
+  <div id="version-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="version-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="version-modal-title" class="modal-title">版本历史与发布管理</h2>
+        <button type="button" id="btn-close-version-modal" class="mini-btn">关闭</button>
+      </div>
+      <div id="version-modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <span class="version-footer-hint">历史版本快照不可篡改；恢复到草稿不会直接修改前台当前展示版</span>
+        <button type="button" id="btn-done-version-modal" class="ws-btn ws-btn-primary">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 隐藏的工程导入控件、打印挂载点与轻提示 -->
+  <input type="file" id="file-input-project" accept=".json,application/json" style="display:none;"/>
+  <div id="print-mount" aria-hidden="true"></div>
+  <div id="ws-toast" class="ws-toast" role="status" aria-live="polite"></div>
+
+  <script defer src="js/core.js?v=20261222-37"></script>
+  <script defer src="js/diagrams/primitives.js?v=20261222-37"></script>
+  <script defer src="js/diagrams/overview.js?v=20261222-37"></script>
+  <script defer src="js/diagrams/compute-platform.js?v=20261222-37"></script>
+  <script defer src="js/diagrams/gateway-business.js?v=20261222-37"></script>
+  <script defer src="js/diagrams/digital-twin.js?v=20261222-37"></script>
+  <script defer src="js/data/config.js?v=20261222-37"></script>
+  <script defer src="js/data/ppt-pages-intro.js?v=20261222-37"></script>
+  <script defer src="js/data/ppt-pages-core.js?v=20261222-37"></script>
+  <script defer src="js/data/ppt-pages-closing.js?v=20261222-37"></script>
+  <script defer src="js/data/brochure-pages.js?v=20261222-37"></script>
+  <script defer src="js/draft-storage.js?v=20261222-37"></script>
+  <script defer src="js/store.js?v=20261222-37"></script>
+  <script defer src="js/renderer-common.js?v=20261222-37"></script>
+  <script defer src="js/renderer-ppt.js?v=20261222-37"></script>
+  <script defer src="js/renderer-brochure.js?v=20261222-37"></script>
+  <script defer src="js/exporter.js?v=20261222-37"></script>
+  <script defer src="js/api-client.js?v=20261222-37"></script>
+  <script defer src="js/inspector.js?v=20261222-37"></script>
+  <script defer src="js/global-config-modal.js?v=20261222-37"></script>
+  <script defer src="js/version-manager.js?v=20261222-37"></script>
+  <script defer src="js/studio.js?v=20261222-37"></script>
+</body>
+</html>

@@ -8,7 +8,20 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
-function loadRuntime() {
+function getHtmlAssetList(htmlFile, attrRegex) {
+  const html = fs.readFileSync(path.join(ROOT, htmlFile), "utf8");
+  const out = [];
+  for (const m of html.matchAll(attrRegex)) {
+    out.push(m[1].split("?")[0]);
+  }
+  return out;
+}
+
+function getIndexAssetList(attrRegex) {
+  return getHtmlAssetList("index.html", attrRegex);
+}
+
+function createSandbox(extraGlobals) {
   const sandbox = {
     console,
     encodeURIComponent,
@@ -21,29 +34,45 @@ function loadRuntime() {
     Object,
     Date,
     Set,
-    Error
+    Error,
+    Promise,
+    ...extraGlobals
   };
   sandbox.globalThis = sandbox;
   sandbox.window = sandbox;
   vm.createContext(sandbox);
+  return sandbox;
+}
 
-  const files = [
-    "js/diagrams.js",
-    "js/default-data.js",
-    "js/store.js",
-    "js/renderer.js"
-  ];
+function loadRuntime(extraGlobals) {
+  const sandbox = createSandbox(extraGlobals);
+  const files = getIndexAssetList(/<script\s+defer\s+src="([^"]+)"/g);
+  assert.ok(files.length > 0, "index.html 未声明任何运行时脚本");
 
   for (const rel of files) {
-    const code = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    const abs = path.join(ROOT, rel);
+    assert.ok(fs.existsSync(abs), `index.html 引用的脚本不存在: ${rel}`);
+    const code = fs.readFileSync(abs, "utf8");
     vm.runInContext(code, sandbox, { filename: rel });
   }
-  return sandbox.PXSPresentation;
+  return { PXS: sandbox.PXSPresentation, scriptFiles: files };
 }
 
 test("章节结构与本地静态素材完整性契约", () => {
-  const PXS = loadRuntime();
+  const { PXS } = loadRuntime();
   const state = PXS.createDefaultState();
+
+  const cssFiles = getIndexAssetList(/<link\s+rel="stylesheet"\s+href="([^"]+)"/g);
+  assert.ok(cssFiles.length > 0, "index.html 未声明任何样式表");
+  for (const rel of cssFiles) {
+    assert.ok(fs.existsSync(path.join(ROOT, rel)), `index.html 引用的样式表不存在: ${rel}`);
+  }
+  for (const rel of getHtmlAssetList("admin.html", /<link\s+rel="stylesheet"\s+href="([^"]+)"/g)) {
+    assert.ok(fs.existsSync(path.join(ROOT, rel)), `admin.html 引用的样式表不存在: ${rel}`);
+  }
+  for (const rel of getHtmlAssetList("admin.html", /<script\s+defer\s+src="([^"]+)"/g)) {
+    assert.ok(fs.existsSync(path.join(ROOT, rel)), `admin.html 引用的脚本不存在: ${rel}`);
+  }
 
   assert.equal(state.pptPages.length, 26);
   assert.equal(state.brochurePages.length, 13);
@@ -52,6 +81,10 @@ test("章节结构与本地静态素材完整性契约", () => {
   for (const p of [...state.pptPages, ...state.brochurePages]) {
     const maxCards = p.layout === "product-cards" ? 6 : 2;
     assert.ok(p.title && p.title.trim().length > 0, `页面 ${p.id} 缺少核心观点主标题`);
+    assert.ok(
+      p.title.trim().length <= 28,
+      `页面 ${p.id} 主标题过长（上限 28 字，当前 ${p.title.trim().length} 字）: ${p.title}`
+    );
     assert.ok(
       p.cards.length <= maxCards,
       `页面 ${p.id} (${p.title}) 超出论点/卡片数量上限（上限 ${maxCards}），当前为 ${p.cards.length} 个`
@@ -103,10 +136,16 @@ test("章节结构与本地静态素材完整性契约", () => {
 
   assert.ok(fs.existsSync(path.join(ROOT, state.globalConfig.logoUrl)));
   assert.ok(fs.existsSync(path.join(ROOT, state.globalConfig.qrCodeUrl)));
+
+  /* 顶部工具栏不得使用会隐式触发 overflow-y:auto 的 overflow-x:auto，避免裁切「保存与导出」下拉菜单 */
+  const workspaceCss = fs.readFileSync(path.join(ROOT, "css/workspace.css"), "utf8");
+  const topbarRuleMatch = workspaceCss.match(/\.workspace-topbar\s*\{[^}]*\}/);
+  assert.ok(topbarRuleMatch, "workspace.css 缺少 .workspace-topbar 样式规则");
+  assert.equal(/overflow-x\s*:\s*auto|overflow\s*:\s*hidden/i.test(topbarRuleMatch[0]), false, ".workspace-topbar 不得裁切保存与导出下拉菜单");
 });
 
 test("全局品牌配置单向同步至 PPT 与白皮书彩页", () => {
-  const PXS = loadRuntime();
+  const { PXS } = loadRuntime();
   const store = PXS.createStore();
 
   store.updateGlobal({
@@ -141,7 +180,7 @@ test("全局品牌配置单向同步至 PPT 与白皮书彩页", () => {
 });
 
 test("标题与正文末尾防孤字：末 4 字（含拉丁数字时 7 字符）以 WORD JOINER 粘连且不改变数据", () => {
-  const PXS = loadRuntime();
+  const { PXS } = loadRuntime();
   const store = PXS.createStore();
   store.updatePageField("ppt", "ppt-24", "subtitle", "最快 1~3 个工作日即可在贵方内网实测全栈能力。");
   store.updatePageField("ppt", "ppt-20", "metrics.0.note", "区别于全局集群利用率 40%+");
@@ -157,7 +196,7 @@ test("标题与正文末尾防孤字：末 4 字（含拉丁数字时 7 字符�
 });
 
 test("单页版式热切换与图片方位/比例/焦点调控无损保留数据", () => {
-  const PXS = loadRuntime();
+  const { PXS } = loadRuntime();
   const store = PXS.createStore();
   const pageId = "ppt-07";
 
@@ -191,7 +230,7 @@ test("单页版式热切换与图片方位/比例/焦点调控无损保留数据
 });
 
 test("撤销重做栈、单页元素增删排序与最少保留一页不变量", () => {
-  const PXS = loadRuntime();
+  const { PXS } = loadRuntime();
   const store = PXS.createStore();
 
   const origTitle = store.getPage("ppt", "ppt-02").title;
@@ -221,7 +260,7 @@ test("撤销重做栈、单页元素增删排序与最少保留一页不变量",
 });
 
 test("PPT 到白皮书彩页的显式章节同步与离线源码自注册契约", () => {
-  const PXS = loadRuntime();
+  const { PXS, scriptFiles } = loadRuntime();
   const store = PXS.createStore();
 
   store.updatePageField("ppt", "ppt-22", "title", "全新定制双轮商业模式标题");
@@ -230,13 +269,46 @@ test("PPT 到白皮书彩页的显式章节同步与离线源码自注册契约"
   assert.equal(store.getPage("brochure", "wp-11").title, "全新定制双轮商业模式标题");
   assert.notEqual(store.getPage("brochure", "wp-01").title, "全新定制双轮商业模式标题");
 
-  /* 确保所有核心模块均已注册离线源码，保证 file:// 下也能导出独立单文件 HTML */
+  /* 确保 index.html 声明的全部运行时模块均已注册离线源码，并可在独立沙箱中自举渲染 */
   assert.equal(Array.isArray(PXS.__sources), true);
-  assert.equal(PXS.__sources.length, 4);
+  assert.equal(PXS.__sources.length, scriptFiles.length);
+
+  const exportSandbox = createSandbox();
+  vm.runInContext(PXS.__sources.join("\n;\n"), exportSandbox, { filename: "standalone-export-bundle.js" });
+  const exportedPXS = exportSandbox.PXSPresentation;
+  const exportedState = exportedPXS.createDefaultState();
+  assert.equal(exportedState.pptPages.length, 26);
+  assert.equal(exportedState.brochurePages.length, 13);
+  assert.equal(exportedPXS.getDiagramCatalog().length, 24);
+});
+
+test("直编占位符识别与草稿存储 localStorage 降级闭环", async () => {
+  const mem = new Map();
+  const fakeLS = {
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v)),
+    removeItem: (k) => mem.delete(k)
+  };
+  const { PXS } = loadRuntime({ localStorage: fakeLS });
+
+  assert.equal(PXS.isEditPlaceholder("media.caption", PXS.EDIT_PLACEHOLDERS.mediaCaption), true);
+  assert.equal(PXS.isEditPlaceholder("lead", PXS.EDIT_PLACEHOLDERS.brochureLead), true);
+  assert.equal(PXS.isEditPlaceholder("lead", PXS.EDIT_PLACEHOLDERS.brochureCoverLead), true);
+  assert.equal(PXS.isEditPlaceholder("lead", "正式白皮书导语内容"), false);
+
+  const store = PXS.createStore();
+  store.updateGlobal({ brandName: "降级持久化测试品牌" });
+  const backend = await store.saveDraftNow();
+  assert.equal(backend, "localstorage");
+
+  const reloaded = PXS.createStore();
+  const loadedFrom = await reloaded.loadSavedDraft();
+  assert.equal(loadedFrom, "draft");
+  assert.equal(reloaded.getState().globalConfig.brandName, "降级持久化测试品牌");
 });
 
 test("产品卡片矩阵版式渲染与整体架构防透方案契约", () => {
-  const PXS = loadRuntime();
+  const { PXS } = loadRuntime();
   const store = PXS.createStore();
   const st = store.getState();
 
@@ -268,7 +340,7 @@ test("产品卡片矩阵版式渲染与整体架构防透方案契约", () => {
 });
 
 test("全量 26 页 PPT 与 13 页白皮书彩页渲染无噪点与视觉文案契约", () => {
-  const PXS = loadRuntime();
+  const { PXS } = loadRuntime();
   const state = PXS.createDefaultState();
 
   const forbiddenTokens = [
@@ -285,7 +357,12 @@ test("全量 26 页 PPT 与 13 页白皮书彩页渲染无噪点与视觉文案�
     "Warmup-CSI",
     "Batch 公平租约",
     "TCM",
-    "Dragonfly"
+    "Dragonfly",
+    "Volcano",
+    "SM4",
+    "AES-256",
+    "KMS",
+    "信封加密"
   ];
   const stripJoiners = (s) => s.replace(/\u2060/g, "").replace(/\u00A0/g, " ");
 

@@ -16,7 +16,7 @@
 
 3. **满幅空间张力与比例铁律（消除大块无效留白与图片缩水）**
    - PPT 主体双栏使用 `align-items: stretch` 全高对齐，并保持足够大的展示字号与图形空间占比（媒体区默认占 `54%~58%`），禁止出现上下大块空洞白带。
-   - **矢量图比例**：所有 SVG 架构与信息设计图必须通过真实渲染 `getBBox()` 测算并在 `js/diagrams.js` 的 `TIGHT_VIEWBOX` 中配置紧致裁剪视口，彻底消除 SVG 内部四周多余白边，使其撑满柔和底纹舞台。
+   - **矢量图比例**：所有 SVG 架构与信息设计图必须通过真实渲染 `getBBox()` 测算并在 `js/diagrams/primitives.js` 的 `TIGHT_VIEWBOX` 中配置紧致裁剪视口，彻底消除 SVG 内部四周多余白边，使其撑满柔和底纹舞台。
    - **真实截图比例**：产品截图使用 `height: auto; max-height: 100%` 严格贴合图片原生宽高比，外框（如极简浏览器壳）紧贴图片边缘，禁止拉伸变形或在窗口内产生上下大白边。
 
 4. **精致无框工业级矢量绘图规范**
@@ -34,19 +34,19 @@
 ## 三、 工程架构与修改规范
 
 - **零构建原生栈**：保持纯原生 HTML5 / CSS3 / JS，不引入 npm 构建链或前端框架；所有 `js/*.js` 模块必须保持自注册包装器（`NS.__sources.push(...)`），以确保在 `file://` 双击打开时也能一键导出内联脚本与图片的独立单文件展示版 HTML。
-- **单一状态源**：所有全局配置与单页内容变更必须经 `js/store.js` 的命令方法写入，视图层 `js/renderer.js` 保持纯渲染投影。
-- **缓存与草稿升级**：调整默认结构或大改出厂页面数据后，需同步递增 `js/store.js` 的 `DB_NAME / DRAFT_KEY / LS_FALLBACK_KEY` 版本号及 `index.html` 的 `?v=` 查询参数，避免浏览器加载过期缓存或旧草稿。
+- **单一状态源**：所有全局配置与单页内容变更必须经 `js/store.js` 的命令方法写入，视图层（`js/renderer-common.js`、`js/renderer-ppt.js`、`js/renderer-brochure.js`）保持纯渲染投影。
+- **缓存与草稿升级**：调整默认结构或大改出厂页面数据后，需同步递增 `js/draft-storage.js` 的 `DB_NAME / DRAFT_KEY / LS_FALLBACK_KEY` 版本号及 `index.html` 的 `?v=` 查询参数，避免浏览器加载过期缓存或旧草稿。
 
 ## 四、 必跑检查与验证命令
 
 每次修改后必须执行：
 
 ```bash
-# 1. JS 语法静态检查
-node --check js/diagrams.js js/default-data.js js/store.js js/renderer.js js/studio.js
+# 1. JS / 服务端语法静态检查
+node --check js/*.js js/diagrams/*.js js/data/*.js server/*.mjs
 
-# 2. 领域契约与渲染回归单测（守护章节顺序、单页 ≤2 论点、无旧卡片、无内部噪点词、图片存在性）
-node --test tests/store-and-render.test.mjs
+# 2. 领域契约、渲染与服务端版本管理回归单测
+node --test tests/store-and-render.test.mjs tests/server-and-versions.test.mjs
 ```
 
 涉及样式、版式或矢量绘图改动时，需启动本地静态服务并用浏览器实机截图核验 PPT（16:9）与白皮书彩页（A4）无溢出、无重叠、无控制台报错。

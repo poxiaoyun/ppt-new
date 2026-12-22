@@ -26,28 +26,56 @@
    - **全局品牌配置**：统一设置 Logo（支持上传 SVG/PNG）、主/副标题、品牌简称、公司名、Slogan、演讲人/版本日期、联系方式与二维码、4 套柔和渐变色预设及自定义色板、页眉页脚开关，PPT 与白皮书彩页实时同步。
    - **单页独立管理**：支持画布内点击文字所见即所得直编；右侧抽屉支持版式切换（不丢数据）、论点与指标增删排序、图片方位（左/右/上/下/全幅/隐藏）与空间占比（28%～68%）无极调节、外框风格、缩放与焦点偏移、本地上传或 `Cmd/Ctrl + V` 直接粘贴剪贴板截图，以及从 PPT 同章节一键同步内容至白皮书。
 
-5. **本地保存与多格式导出**
-   - **自动持久化**：编辑实时存入浏览器 `IndexedDB`（支持多张高分大图，支持 40 步 `Cmd/Ctrl + Z` 撤销/重做）。
-   - **工程文件读写（`.json`）**：支持导出与重新导入 `.json` 工程文件（Chromium 浏览器支持 `File System Access API` 原地覆写保存）。
-   - **独立展示版单文件 HTML**：一键将当前状态、样式与全部图片内联打包为单个只读 `.html` 文件，发给外部客户离线双击即可全屏放映。
-   - **高清矢量 PDF 打印**：自动按当前模式切换 `16:9` 横版或 `A4` 纵向无边距 `@page` 规格打印输出（浏览器打印面板请勾选「背景图形」）。
+5. **前后台分离与版本发布管理（轻量零依赖 Node.js 服务端）**
+   - **前台用户侧（`/`）**：纯只读展示 PPT 与白皮书，支持顶栏版本选择器与 URL `?v=版本号` 直链切换已上架历史版本，不露出编辑与管理入口。
+   - **后台管理侧（`/admin`）**：管理员账号密码登录（通过环境变量 `PXS_ADMIN_USER` / `PXS_ADMIN_PASS` 配置，`scrypt` 校验 + `HttpOnly` Cookie），编辑内容实时保存至服务端草稿（不影响前台），点击「保存发布」固化为不可变新版本；支持上下架控制、切换默认版、回滚历史版本至草稿与删除非默认版。
+   - **离线导出与打印兼容**：仍支持一键导出独立单文件展示版 HTML、工程 `.json` 读写与 `16:9` / `A4` 高清矢量 PDF 打印；直接双击 `index.html` 也可离线降级展示出厂内容。
 
 ## 目录结构
 
 ```text
 .
-├── index.html                    # 双形态工作台入口（零构建直接打开）
+├── index.html                    # 前台用户侧只读入口（/，支持版本切换与离线双击降级）
+├── admin.html                    # 后台管理侧入口（/admin，登录门禁、编辑与版本发布）
+├── Dockerfile                    # 单层轻量 Node 22 容器镜像（挂载 /app/data 卷持久化）
+├── server/                       # 零外部依赖原生 Node.js 轻量服务
+│   ├── index.mjs                 # HTTP 托管、白名单静态资源与公开/后台 API 路由
+│   ├── auth.mjs                  # scrypt 密码验证、HMAC HttpOnly Cookie 与登录限流
+│   ├── repository.mjs            # 版本索引、不可变快照、草稿与图片哈希去重原子存储
+│   └── default-state-loader.mjs  # 复用前端 js/data/* 生成首版 v2.0.0（单一真源）
 ├── css/
 │   ├── tokens.css                # 全局色板、渐晕、柔和底纹舞台与媒体比例规范
-│   ├── workspace.css             # 工作台顶栏、大纲导航与编辑抽屉样式
-│   ├── slides.css                # 16:9 演示 PPT 满幅开放排版系统
-│   └── brochure.css              # A4 纵向书籍级白皮书彩页与 @media print 规则
+│   ├── workspace.css             # 工作台外壳、顶栏统一控件、左侧大纲与画布承载区
+│   ├── editor-panels.css         # 右侧单页检查器抽屉、表单控件、素材库与全局配置弹窗
+│   ├── slides.css                # 16:9 演示 PPT 基础框架、标准双栏与对比矩阵样式
+│   ├── slides-layouts.css        # 16:9 专题版式（封面、天幕舞台、产品卡片矩阵、封底）
+│   ├── brochure.css              # A4 纵向书籍级白皮书彩页样式
+│   └── print.css                 # PPT 与白皮书双模式 @media print 矢量分页规则
 ├── js/
-│   ├── diagrams.js               # 24 幅精密矢量架构与信息设计图（含 TIGHT_VIEWBOX）
-│   ├── default-data.js           # 全局配置、26 页 PPT 与 13 页白皮书默认权威内容
-│   ├── store.js                  # 单一状态源、撤销栈、IndexedDB 与工程文件持久化
-│   ├── renderer.js               # 双画幅无框纯函数渲染引擎（含防孤字与复合词防拆）
-│   └── studio.js                 # 工作台交互、直编、剪贴板贴图、HTML/PDF 导出器
+│   ├── core.js                   # 共享基础工具（HTML 转义、深拷贝、路径读写与编辑占位符）
+│   ├── diagrams/                 # 24 幅精密矢量架构与信息设计图（按职责分 5 模块）
+│   │   ├── primitives.js         # 主题色板、公共几何原语、defs 包装器与 TIGHT_VIEWBOX 注册表
+│   │   ├── overview.js           # 宏观背景、公司实力与产品全景架构图
+│   │   ├── compute-platform.js   # 异构调度、PD 分离、P2P、RuneBox 与魔哈社区图
+│   │   ├── gateway-business.js   # AIRouter 网关、计费结算、行业方案与商业模式图
+│   │   └── digital-twin.js       # 3D 机房数字孪生与服务器三维剖切建模图
+│   ├── data/                     # 全局预设与 26 页 PPT / 13 页白皮书权威数据（按章节分 5 模块）
+│   │   ├── config.js             # 主题预设、章节/版式元数据、内置图库与状态装配器
+│   │   ├── ppt-pages-intro.js    # PPT P01–P10（封面、行业背景、公司与产品介绍）
+│   │   ├── ppt-pages-core.js     # PPT P11–P21（核心功能专题）
+│   │   ├── ppt-pages-closing.js  # PPT P22–P26（解决方案、商业模式、案例与封底）
+│   │   └── brochure-pages.js     # 白皮书 WP00–WP12（独立出版封面与全本 12 节）
+│   ├── draft-storage.js          # IndexedDB / localStorage 浏览器草稿持久化适配器
+│   ├── store.js                  # 单一状态源、Schema 归一化与 40 步撤销重做命令引擎
+│   ├── renderer-common.js        # 双画幅公共防孤字排印、主题换肤、媒体槽与表格原语
+│   ├── renderer-ppt.js           # 16:9 PPT 纯函数渲染引擎
+│   ├── renderer-brochure.js      # A4 白皮书彩页纯函数渲染引擎
+│   ├── exporter.js               # 工程文件读写、单文件 HTML 打包与 PDF 打印导出器
+│   ├── api-client.js             # 前后台轻量 HTTP API 客户端与图片去重上传适配
+│   ├── inspector.js              # 右侧单页检查器三标签页视图与事件委托
+│   ├── global-config-modal.js    # 全局品牌与视觉规范配置弹窗
+│   ├── version-manager.js        # 前台版本选择器、后台登录门禁与发布/版本管理弹窗
+│   └── studio.js                 # 工作台主控与交互协调器（导航、直编、快捷键、自适应缩放）
 ├── docs/
 │   ├── copy-and-visual-optimization-plan.md # 销售+产品双视角文案与口径优化方案
 │   └── visual-system-redesign-plan.md       # 产品视觉总监系统复盘与破晓双脉视觉升级方案
@@ -55,7 +83,8 @@
 │   ├── brand/                    # 晓石官方矢量 Logo 与联系二维码
 │   └── screenshots/              # 精选官方产品界面截图
 ├── tests/
-│   └── store-and-render.test.mjs # 状态契约、单页 ≤2 论点与全量渲染回归测试
+│   ├── store-and-render.test.mjs     # 状态契约、单页 ≤2 论点与全量渲染回归测试
+│   └── server-and-versions.test.mjs  # 服务端鉴权、草稿隔离、版本发布与安全边界集成测试
 ├── DESIGN.md                     # 架构不变量与状态所有权设计契约
 └── AGENTS.md                     # 仓库级 Agent 设计红线与开发验证规范
 ```
@@ -63,10 +92,17 @@
 ## 快速开始与验证
 
 ```bash
-# 1. 启动本地静态服务（或直接用浏览器打开 index.html）
-python3 -m http.server 8090
+# 1. 启动前后台一体化轻量服务（必须通过环境变量配置管理员密码）
+PXS_ADMIN_USER=admin PXS_ADMIN_PASS='请替换为强密码' PORT=8090 node server/index.mjs
+# 前台只读访问：http://127.0.0.1:8090/        （支持 /?v=v2.0.0 直链指定版本）
+# 后台管理登录：http://127.0.0.1:8090/admin
 
-# 2. 运行语法静态检查与契约回归测试
-node --check js/diagrams.js js/default-data.js js/store.js js/renderer.js js/studio.js
-node --test tests/store-and-render.test.mjs
+# 可选：Docker 运行（将 data 卷持久化到宿主机）
+docker build -t pxs-studio .
+docker run -d -p 8090:8090 -v $(pwd)/data:/app/data \
+  -e PXS_ADMIN_USER=admin -e PXS_ADMIN_PASS='请替换为强密码' pxs-studio
+
+# 2. 运行语法静态检查与全量契约/集成回归测试
+node --check js/*.js js/diagrams/*.js js/data/*.js server/*.mjs
+node --test tests/store-and-render.test.mjs tests/server-and-versions.test.mjs
 ```

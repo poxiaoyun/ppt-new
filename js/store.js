@@ -1,5 +1,6 @@
 /* ==========================================================================
-   单一状态源、命令变更、撤销栈与持久化/导出适配器 (store.js)
+   单一状态源、Schema 归一化与命令变更引擎 (store.js)
+   职责：作为 globalConfig / pptPages / brochurePages 的唯一权威所有者，管理撤销重做与命令写入
    ========================================================================== */
 
 (function register(global, factory) {
@@ -11,41 +12,41 @@
   "use strict";
 
   const NS = (global.PXSPresentation = global.PXSPresentation || {});
+  const { deepClone, uid, setByPath } = NS;
 
-  const DB_NAME = "pxs_presentation_studio_v27";
-  const DB_STORE = "workspace";
-  const DRAFT_KEY = "active_workspace_v27";
-  const LS_FALLBACK_KEY = "pxs_presentation_draft_v27";
   const MAX_HISTORY = 40;
+  const VALID_MEDIA_POSITIONS = ["right", "left", "bottom", "top", "full", "background", "none"];
+  const VALID_MEDIA_FRAMES = ["browser", "card", "soft", "clean"];
+  const VALID_ACCENT_TONES = ["auto", "blue", "emerald", "violet", "amber", "clean"];
+  const VALID_CARD_TONES = ["blue", "emerald", "violet", "amber", "rose", "slate"];
+  const CYCLE_CARD_TONES = ["blue", "emerald", "violet", "amber"];
 
-  function deepClone(value) {
-    return JSON.parse(JSON.stringify(value));
+  function clampNumber(raw, min, max, fallback) {
+    const n = Number(raw);
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
   }
 
-  function uid(prefix) {
-    return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+  function reorderItem(list, index, delta) {
+    const targetIdx = index + delta;
+    if (index < 0 || targetIdx < 0 || targetIdx >= list.length) return false;
+    const [moved] = list.splice(index, 1);
+    list.splice(targetIdx, 0, moved);
+    return true;
   }
 
   function normalizeMedia(rawMedia) {
     const m = rawMedia && typeof rawMedia === "object" ? rawMedia : {};
-    const validPositions = ["right", "left", "bottom", "top", "full", "background", "none"];
-    const validFrames = ["browser", "card", "soft", "clean"];
-    const ratioNum = Number(m.ratio);
-    const zoomNum = Number(m.zoom);
-    const fx = Number(m.focalX);
-    const fy = Number(m.focalY);
-
     return {
-      position: validPositions.includes(m.position) ? m.position : "right",
-      ratio: Number.isFinite(ratioNum) ? Math.min(70, Math.max(28, ratioNum)) : 48,
+      position: VALID_MEDIA_POSITIONS.includes(m.position) ? m.position : "right",
+      ratio: clampNumber(m.ratio, 28, 70, 48),
       sourceType: m.sourceType === "image" ? "image" : "diagram",
       diagramId: typeof m.diagramId === "string" && m.diagramId ? m.diagramId : "three-engines-iso",
       imageUrl: typeof m.imageUrl === "string" ? m.imageUrl : "",
       fit: m.fit === "cover" ? "cover" : "contain",
-      zoom: Number.isFinite(zoomNum) ? Math.min(180, Math.max(70, zoomNum)) : 100,
-      focalX: Number.isFinite(fx) ? Math.min(100, Math.max(0, fx)) : 50,
-      focalY: Number.isFinite(fy) ? Math.min(100, Math.max(0, fy)) : 50,
-      frame: validFrames.includes(m.frame) ? m.frame : "clean",
+      zoom: clampNumber(m.zoom, 70, 180, 100),
+      focalX: clampNumber(m.focalX, 0, 100, 50),
+      focalY: clampNumber(m.focalY, 0, 100, 50),
+      frame: VALID_MEDIA_FRAMES.includes(m.frame) ? m.frame : "clean",
       caption: typeof m.caption === "string" ? m.caption : ""
     };
   }
@@ -65,9 +66,7 @@
       lead: typeof p.lead === "string" ? p.lead : "",
       layout: typeof p.layout === "string" && p.layout ? p.layout : defaultLayout,
       columns: [1, 2, 3, 4].includes(cols) ? cols : 2,
-      accentTone: ["auto", "blue", "emerald", "violet", "amber", "clean"].includes(p.accentTone)
-        ? p.accentTone
-        : "auto",
+      accentTone: VALID_ACCENT_TONES.includes(p.accentTone) ? p.accentTone : "auto",
       hidden: Boolean(p.hidden),
       metrics: Array.isArray(p.metrics)
         ? p.metrics.map((m, mi) => ({
@@ -81,9 +80,7 @@
         ? p.cards.map((c, ci) => ({
             id: (c && c.id) || uid(`c${ci}`),
             tag: String((c && c.tag) ?? ""),
-            tone: ["blue", "emerald", "violet", "amber", "rose", "slate"].includes(c && c.tone)
-              ? c.tone
-              : "blue",
+            tone: VALID_CARD_TONES.includes(c && c.tone) ? c.tone : "blue",
             logoUrl: String((c && c.logoUrl) ?? ""),
             logoFit: (c && c.logoFit) === "contain" ? "contain" : "full",
             title: String((c && c.title) ?? ""),
@@ -152,122 +149,52 @@
     };
   }
 
-  function setByPath(target, dotPath, value) {
-    const parts = String(dotPath).split(".");
-    let cur = target;
-    for (let i = 0; i < parts.length - 1; i += 1) {
-      const key = parts[i];
-      const nextKey = parts[i + 1];
-      const idx = Number(key);
-      const prop = Number.isInteger(idx) && Array.isArray(cur) ? idx : key;
-      if (cur[prop] == null || typeof cur[prop] !== "object") {
-        cur[prop] = Number.isInteger(Number(nextKey)) ? [] : {};
-      }
-      cur = cur[prop];
-    }
-    const last = parts[parts.length - 1];
-    const lastIdx = Number(last);
-    if (Number.isInteger(lastIdx) && Array.isArray(cur)) {
-      cur[lastIdx] = value;
-    } else {
-      cur[last] = value;
-    }
-  }
-
-  /* IndexedDB 持久化适配器（支持多张高分辨率上传截图，规避 localStorage 5MB 上限） */
-  function openDraftDB() {
-    return new Promise((resolve, reject) => {
-      if (typeof indexedDB === "undefined") {
-        reject(new Error("IndexedDB unavailable"));
-        return;
-      }
-      const req = indexedDB.open(DB_NAME, 1);
-      req.onupgradeneeded = () => {
-        const db = req.result;
-        if (!db.objectStoreNames.contains(DB_STORE)) {
-          db.createObjectStore(DB_STORE);
+  function createBlankPage(mode, index, id) {
+    const isBrochure = mode === "brochure";
+    return normalizePage(
+      {
+        id,
+        chapter: "核心功能",
+        eyebrow: isBrochure ? "NEW SECTION · 新增白皮书章节" : "CORE TOPIC · 新增专题页",
+        title: "在此输入结论式主标题（点击可直接编辑）",
+        subtitle: "补充 1~2 句支撑观点或核心业务收益描述。",
+        lead: isBrochure
+          ? "在此填写白皮书精读导语段落，脱离现场演讲亦可清晰传达架构设计与业务价值。"
+          : "",
+        layout: isBrochure ? "wp-standard-page" : "split-feature",
+        columns: 2,
+        cards: [
+          {
+            id: uid("card"),
+            tag: "核心亮点 01",
+            tone: "blue",
+            title: "模块能力标题一",
+            body: "围绕客户痛点阐述晓石平台对应的工程能力与量化成效。",
+            kv: [{ k: "关键指标", v: "按需配置" }],
+            bullets: []
+          },
+          {
+            id: uid("card"),
+            tag: "核心亮点 02",
+            tone: "emerald",
+            title: "模块能力标题二",
+            body: "支持随时在右侧面板切换图文位置、宽度比例或上传本地产品截图。",
+            kv: [{ k: "部署特性", v: "100% 私有化闭环" }],
+            bullets: []
+          }
+        ],
+        media: {
+          position: isBrochure ? "bottom" : "right",
+          ratio: 46,
+          sourceType: "diagram",
+          diagramId: "five-portals",
+          frame: "card",
+          caption: "架构与产品界面示意（可在右侧切换或上传图片）"
         }
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  async function writeDraftStorage(state) {
-    const payload = deepClone(state);
-    try {
-      const db = await openDraftDB();
-      await new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, "readwrite");
-        tx.objectStore(DB_STORE).put(payload, DRAFT_KEY);
-        tx.oncomplete = () => {
-          db.close();
-          resolve();
-        };
-        tx.onerror = () => {
-          db.close();
-          reject(tx.error);
-        };
-      });
-      return "indexeddb";
-    } catch (_) {
-      if (typeof localStorage !== "undefined") {
-        localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify(payload));
-        return "localstorage";
-      }
-      return "memory";
-    }
-  }
-
-  async function readDraftStorage() {
-    try {
-      const db = await openDraftDB();
-      const result = await new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, "readonly");
-        const req = tx.objectStore(DB_STORE).get(DRAFT_KEY);
-        req.onsuccess = () => {
-          db.close();
-          resolve(req.result || null);
-        };
-        req.onerror = () => {
-          db.close();
-          reject(req.error);
-        };
-      });
-      if (result) return result;
-    } catch (_) {
-      // Fall through to localStorage
-    }
-    if (typeof localStorage !== "undefined") {
-      const raw = localStorage.getItem(LS_FALLBACK_KEY);
-      if (raw) {
-        return JSON.parse(raw);
-      }
-    }
-    return null;
-  }
-
-  async function clearDraftStorage() {
-    try {
-      const db = await openDraftDB();
-      await new Promise((resolve) => {
-        const tx = db.transaction(DB_STORE, "readwrite");
-        tx.objectStore(DB_STORE).delete(DRAFT_KEY);
-        tx.oncomplete = () => {
-          db.close();
-          resolve();
-        };
-        tx.onerror = () => {
-          db.close();
-          resolve();
-        };
-      });
-    } catch (_) {
-      // Ignore
-    }
-    if (typeof localStorage !== "undefined") {
-      localStorage.removeItem(LS_FALLBACK_KEY);
-    }
+      },
+      index,
+      mode
+    );
   }
 
   function createStore(initialState) {
@@ -292,7 +219,7 @@
       if (typeof setTimeout === "undefined") return;
       if (saveTimer) clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
-        writeDraftStorage(state).catch(() => {});
+        NS.draftStorage.write(state).catch(() => {});
       }, 280);
     }
 
@@ -310,6 +237,15 @@
       scheduleAutoSave();
       notify(reason || "mutation");
       return true;
+    }
+
+    function commitPage(mode, pageId, mutator, reason) {
+      const listKey = getPagesKey(mode);
+      return commit((draft) => {
+        const page = draft[listKey].find((p) => p.id === pageId);
+        if (!page) return false;
+        return mutator(page, draft);
+      }, reason);
     }
 
     return {
@@ -383,13 +319,15 @@
       },
 
       updatePageField(mode, pageId, dotPath, value) {
-        const listKey = getPagesKey(mode);
-        return commit((draft) => {
-          const page = draft[listKey].find((p) => p.id === pageId);
-          if (!page) return false;
-          setByPath(page, dotPath, value);
-          return true;
-        }, "update-page-field");
+        return commitPage(
+          mode,
+          pageId,
+          (page) => {
+            setByPath(page, dotPath, value);
+            return true;
+          },
+          "update-page-field"
+        );
       },
 
       addPage(mode, afterPageId) {
@@ -399,51 +337,7 @@
           const list = draft[listKey];
           const idx = list.findIndex((p) => p.id === afterPageId);
           createdId = uid(mode);
-          const newPage = normalizePage(
-            {
-              id: createdId,
-              chapter: "核心功能",
-              eyebrow: mode === "brochure" ? "NEW SECTION · 新增白皮书章节" : "CORE TOPIC · 新增专题页",
-              title: "在此输入结论式主标题（点击可直接编辑）",
-              subtitle: "补充 1~2 句支撑观点或核心业务收益描述。",
-              lead:
-                mode === "brochure"
-                  ? "在此填写白皮书精读导语段落，脱离现场演讲亦可清晰传达架构设计与业务价值。"
-                  : "",
-              layout: mode === "brochure" ? "wp-standard-page" : "split-feature",
-              columns: 2,
-              cards: [
-                {
-                  id: uid("card"),
-                  tag: "核心亮点 01",
-                  tone: "blue",
-                  title: "模块能力标题一",
-                  body: "围绕客户痛点阐述晓石平台对应的工程能力与量化成效。",
-                  kv: [{ k: "关键指标", v: "按需配置" }],
-                  bullets: []
-                },
-                {
-                  id: uid("card"),
-                  tag: "核心亮点 02",
-                  tone: "emerald",
-                  title: "模块能力标题二",
-                  body: "支持随时在右侧面板切换图文位置、宽度比例或上传本地产品截图。",
-                  kv: [{ k: "部署特性", v: "100% 私有化闭环" }],
-                  bullets: []
-                }
-              ],
-              media: {
-                position: mode === "brochure" ? "bottom" : "right",
-                ratio: 46,
-                sourceType: "diagram",
-                diagramId: "five-portals",
-                frame: "card",
-                caption: "架构与产品界面示意（可在右侧切换或上传图片）"
-              }
-            },
-            list.length,
-            mode
-          );
+          const newPage = createBlankPage(mode, list.length, createdId);
           if (idx >= 0) {
             list.splice(idx + 1, 0, newPage);
           } else {
@@ -478,11 +372,7 @@
         return commit((draft) => {
           const list = draft[listKey];
           const idx = list.findIndex((p) => p.id === pageId);
-          const targetIdx = idx + delta;
-          if (idx < 0 || targetIdx < 0 || targetIdx >= list.length) return false;
-          const [moved] = list.splice(idx, 1);
-          list.splice(targetIdx, 0, moved);
-          return true;
+          return reorderItem(list, idx, delta);
         }, "move-page");
       },
 
@@ -513,126 +403,135 @@
       },
 
       async resetAllToDefault() {
-        await clearDraftStorage();
+        await NS.draftStorage.clear();
         return this.replaceState(NS.createDefaultState(), "reset-all");
       },
 
       addCard(mode, pageId) {
-        const listKey = getPagesKey(mode);
-        return commit((draft) => {
-          const page = draft[listKey].find((p) => p.id === pageId);
-          if (!page) return false;
-          page.cards.push({
-            id: uid("card"),
-            tag: `模块 ${String(page.cards.length + 1).padStart(2, "0")}`,
-            tone: ["blue", "emerald", "violet", "amber"][page.cards.length % 4],
-            title: "新增内容卡片标题",
-            body: "在此输入卡片正文描述，所有同行卡片会自动保持容器级等高对齐。",
-            kv: [],
-            bullets: []
-          });
-          return true;
-        }, "add-card");
+        return commitPage(
+          mode,
+          pageId,
+          (page) => {
+            page.cards.push({
+              id: uid("card"),
+              tag: `模块 ${String(page.cards.length + 1).padStart(2, "0")}`,
+              tone: CYCLE_CARD_TONES[page.cards.length % CYCLE_CARD_TONES.length],
+              title: "新增内容卡片标题",
+              body: "在此输入卡片正文描述，所有同行卡片会自动保持容器级等高对齐。",
+              kv: [],
+              bullets: []
+            });
+            return true;
+          },
+          "add-card"
+        );
       },
 
       removeCard(mode, pageId, cardIndex) {
-        const listKey = getPagesKey(mode);
-        return commit((draft) => {
-          const page = draft[listKey].find((p) => p.id === pageId);
-          if (!page || cardIndex < 0 || cardIndex >= page.cards.length) return false;
-          page.cards.splice(cardIndex, 1);
-          return true;
-        }, "remove-card");
+        return commitPage(
+          mode,
+          pageId,
+          (page) => {
+            if (cardIndex < 0 || cardIndex >= page.cards.length) return false;
+            page.cards.splice(cardIndex, 1);
+            return true;
+          },
+          "remove-card"
+        );
       },
 
       moveCard(mode, pageId, cardIndex, delta) {
-        const listKey = getPagesKey(mode);
-        return commit((draft) => {
-          const page = draft[listKey].find((p) => p.id === pageId);
-          if (!page) return false;
-          const targetIdx = cardIndex + delta;
-          if (cardIndex < 0 || targetIdx < 0 || targetIdx >= page.cards.length) return false;
-          const [item] = page.cards.splice(cardIndex, 1);
-          page.cards.splice(targetIdx, 0, item);
-          return true;
-        }, "move-card");
+        return commitPage(
+          mode,
+          pageId,
+          (page) => reorderItem(page.cards, cardIndex, delta),
+          "move-card"
+        );
       },
 
       addMetric(mode, pageId) {
-        const listKey = getPagesKey(mode);
-        return commit((draft) => {
-          const page = draft[listKey].find((p) => p.id === pageId);
-          if (!page) return false;
-          page.metrics.push({
-            id: uid("metric"),
-            value: "99.9%",
-            label: "新增关键指标",
-            note: "指标口径或业务收益说明"
-          });
-          return true;
-        }, "add-metric");
+        return commitPage(
+          mode,
+          pageId,
+          (page) => {
+            page.metrics.push({
+              id: uid("metric"),
+              value: "99.9%",
+              label: "新增关键指标",
+              note: "指标口径或业务收益说明"
+            });
+            return true;
+          },
+          "add-metric"
+        );
       },
 
       removeMetric(mode, pageId, metricIndex) {
-        const listKey = getPagesKey(mode);
-        return commit((draft) => {
-          const page = draft[listKey].find((p) => p.id === pageId);
-          if (!page || metricIndex < 0 || metricIndex >= page.metrics.length) return false;
-          page.metrics.splice(metricIndex, 1);
-          return true;
-        }, "remove-metric");
+        return commitPage(
+          mode,
+          pageId,
+          (page) => {
+            if (metricIndex < 0 || metricIndex >= page.metrics.length) return false;
+            page.metrics.splice(metricIndex, 1);
+            return true;
+          },
+          "remove-metric"
+        );
       },
 
       toggleCallout(mode, pageId, enabled) {
-        const listKey = getPagesKey(mode);
-        return commit((draft) => {
-          const page = draft[listKey].find((p) => p.id === pageId);
-          if (!page) return false;
-          if (enabled) {
-            page.callout = page.callout || {
-              label: "核心洞察",
-              text: "在此输入本页底部价值总结或差异化结论。"
-            };
-          } else {
-            page.callout = null;
-          }
-          return true;
-        }, "toggle-callout");
+        return commitPage(
+          mode,
+          pageId,
+          (page) => {
+            page.callout = enabled
+              ? page.callout || {
+                  label: "核心洞察",
+                  text: "在此输入本页底部价值总结或差异化结论。"
+                }
+              : null;
+            return true;
+          },
+          "toggle-callout"
+        );
       },
 
       syncChapterFromPPT(brochurePageId, chapterName) {
-        return commit((draft) => {
-          const wpPage = draft.brochurePages.find((p) => p.id === brochurePageId);
-          if (!wpPage) return false;
-          const targetChapter = chapterName || wpPage.chapter;
-          const matchedSlides = draft.pptPages.filter((s) => s.chapter === targetChapter && !s.hidden);
-          if (matchedSlides.length === 0) return false;
+        return commitPage(
+          "brochure",
+          brochurePageId,
+          (wpPage, draft) => {
+            const targetChapter = chapterName || wpPage.chapter;
+            const matchedSlides = draft.pptPages.filter((s) => s.chapter === targetChapter && !s.hidden);
+            if (matchedSlides.length === 0) return false;
 
-          const primarySlide = matchedSlides[0];
-          wpPage.title = primarySlide.title;
-          wpPage.subtitle = primarySlide.subtitle;
+            const primarySlide = matchedSlides[0];
+            wpPage.title = primarySlide.title;
+            wpPage.subtitle = primarySlide.subtitle;
 
-          const mergedMetrics = [];
-          const mergedCards = [];
-          matchedSlides.forEach((slide) => {
-            slide.metrics.forEach((m) => {
-              if (mergedMetrics.length < 2) {
-                mergedMetrics.push({ ...deepClone(m), id: uid("wpm") });
-              }
+            const mergedMetrics = [];
+            const mergedCards = [];
+            matchedSlides.forEach((slide) => {
+              slide.metrics.forEach((m) => {
+                if (mergedMetrics.length < 2) {
+                  mergedMetrics.push({ ...deepClone(m), id: uid("wpm") });
+                }
+              });
+              slide.cards.forEach((c) => {
+                if (mergedCards.length < 2) {
+                  mergedCards.push({ ...deepClone(c), id: uid("wpc") });
+                }
+              });
             });
-            slide.cards.forEach((c) => {
-              if (mergedCards.length < 2) {
-                mergedCards.push({ ...deepClone(c), id: uid("wpc") });
-              }
-            });
-          });
 
-          if (mergedMetrics.length > 0) wpPage.metrics = mergedMetrics;
-          if (mergedCards.length > 0) wpPage.cards = mergedCards;
-          if (primarySlide.table) wpPage.table = deepClone(primarySlide.table);
-          if (primarySlide.callout) wpPage.callout = deepClone(primarySlide.callout);
-          return true;
-        }, "sync-chapter-from-ppt");
+            if (mergedMetrics.length > 0) wpPage.metrics = mergedMetrics;
+            if (mergedCards.length > 0) wpPage.cards = mergedCards;
+            if (primarySlide.table) wpPage.table = deepClone(primarySlide.table);
+            if (primarySlide.callout) wpPage.callout = deepClone(primarySlide.callout);
+            return true;
+          },
+          "sync-chapter-from-ppt"
+        );
       },
 
       async loadSavedDraft() {
@@ -640,7 +539,7 @@
           this.replaceState(global.__PXS_EMBEDDED_STATE__, "load-embedded", true);
           return "embedded";
         }
-        const saved = await readDraftStorage();
+        const saved = await NS.draftStorage.read();
         if (saved) {
           this.replaceState(saved, "load-draft", true);
           return "draft";
@@ -649,7 +548,7 @@
       },
 
       async saveDraftNow() {
-        return writeDraftStorage(state);
+        return NS.draftStorage.write(state);
       }
     };
   }

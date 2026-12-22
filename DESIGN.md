@@ -11,7 +11,7 @@
      - `globalConfig`：品牌 Logo、产品正副标题、品牌简称、公司名称、Slogan、演讲人/版本日期、联系方式、二维码、4 套柔和渐变配色预设及自定义主题色、页眉/页脚/页码策略。
      - `pptPages[]`：16:9（`1920 × 1080`）演示文稿页面有序集合。
      - `brochurePages[]`：A4（`210mm × 297mm`）白皮书彩页有序集合。
-   - **单向数据流**：画布内所见即所得直编（`data-edit-path` / `data-edit-global`）与右侧检查器表单只向 `WorkspaceStore` 发送命令；视图层（`js/renderer.js`）是 `WorkspaceStore.getState()` 的纯投影，不持有独立业务状态副本。
+   - **单向数据流**：画布内所见即所得直编（`data-edit-path` / `data-edit-global`）与右侧检查器表单（`js/inspector.js`、`js/global-config-modal.js`）只向 `WorkspaceStore` 发送命令；视图层（`js/renderer-common.js`、`js/renderer-ppt.js`、`js/renderer-brochure.js`）是 `WorkspaceStore.getState()` 的纯投影，不持有独立业务状态副本。
 
 2. **双画幅同源分治（Dual-Canvas Projection）**
    - PPT 与白皮书彩页共享 `globalConfig`、主题 CSS 变量（`css/tokens.css`）、媒体素材目录与正交页面结构契约 `PageSpec`，但维护各自适配画幅阅读密度的页面序列与版式预设。
@@ -22,14 +22,14 @@
    - 切换 `layout`、`columns` 或 `media.position` 只改变布局容器投影，不清空未在当前版式显示的槽位数据。
 
 4. **媒体比例、主题换肤联动与统一光学视口契约**
-   - **矢量架构图（`js/diagrams.js`）**：全部 24 幅工业级矢量图全面绑定 CSS 主题变量（`var(--brand-primary / --brand-accent / --brand-cyan / --brand-secondary)`），切换全局主题预设时与全站版式 100% 实时联动换肤；`TIGHT_VIEWBOX` 统一规范在 `800 ~ 890` 光学视口宽度带，确保跨页图内字号标尺严格一致。
+   - **矢量架构图（`js/diagrams/`）**：全部 24 幅工业级矢量图全面绑定 CSS 主题变量（`var(--brand-primary / --brand-accent / --brand-cyan / --brand-secondary)`），切换全局主题预设时与全站版式 100% 实时联动换肤；`js/diagrams/primitives.js` 中的 `TIGHT_VIEWBOX` 统一规范在 `800 ~ 890` 光学视口宽度带，确保跨页图内字号标尺严格一致。
    - **真去卡片化舞台**：矢量图容器 `media-slot-box[data-media-kind="diagram"]` 与论点栏、数字轨全面采用纯透明基底 + `1px` 建筑基准细线 + 官方 Logo 衍生的「破晓双脉」不对称双胶囊超级符号，无灰蓝圆角色块堆叠。
    - **产品界面截图**：`media-frame[data-media-kind="image"]` 按图片原生宽高比自适应高度（`height: auto; max-height: 100%`），浏览器视窗外壳紧贴截图边缘。
 
-5. **持久化与导出边界**
-   - 自动草稿优先写入浏览器 `IndexedDB`（当前版本 `pxs_presentation_studio_v27`），规避上传多张高分截图触发 `localStorage` 5MB 配额溢出；不可用时降级到 `localStorage`。
-   - 本地工程文件支持 `File System Access API` 原地覆写保存 `.json` 与传统下载/导入回退。
-   - 全部核心 JS 模块采用自注册工厂模式（`NS.__sources`），使「导出独立展示版 HTML」即使在 `file://` 协议下也能离线内联样式、脚本、状态与转嵌为 DataURL 的本地图片，输出只读单文件 HTML（`__PXS_READONLY_EXPORT__ = true`）。
+5. **前后台分离、不可变版本与持久化边界**
+   - **角色与路由边界**：前台 `/`（`index.html`，`data-app-role="viewer"`）为纯只读展示，仅消费公开只读版本接口，支持顶栏版本下拉与 `?v=版本号` 直链；后台 `/admin`（`admin.html`，`data-app-role="admin"`）经 `server/auth.mjs`（环境变量凭据 + `scrypt` 校验 + `HttpOnly` Cookie）鉴权门控后开放编辑、草稿保存与版本发布。
+   - **草稿与版本快照隔离**：`server/repository.mjs` 是版本索引（`data/versions.json`）、不可变版本快照（`data/snapshots/<id>.json`）、编辑草稿（`data/draft.json`）与哈希去重图片（`data/uploads/<hash>.<ext>`）的唯一权威所有者；所有落盘走进程内串行队列 + 临时文件原子替换。未点击「保存发布」前草稿不影响前台；已发布快照不可篡改，历史回滚仅恢复至草稿；禁止下架或删除当前前台默认版及唯一上架版。
+   - **离线降级与单文件导出**：离线 `file://` 打开时保留 `js/draft-storage.js`（当前版本 `pxs_presentation_studio_v30`）与出厂内容降级；本地工程文件保存、单文件 HTML 打包与 PDF 打印由 `js/exporter.js` 统一承载，导出单文件 HTML 时自动剔除后台登录层与管理弹窗，输出只读展示版（`__PXS_READONLY_EXPORT__ = true`）。
    - 打印导出通过动态注入 `@page` 规格（PPT 模式 `1920px × 1080px` 无边距；白皮书彩页模式 `A4 portrait` 无边距）输出原生矢量 PDF。
 
 6. **视觉与观点密度不变量**
