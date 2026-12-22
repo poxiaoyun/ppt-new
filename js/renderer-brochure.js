@@ -25,15 +25,17 @@
     renderCoverBackground,
     renderMediaSlot,
     renderSpecLine,
-    renderTable
+    renderTable,
+    renderPartnerWall,
+    renderProductCardItem
   } = NS._renderKit;
 
   const MODE = "brochure";
 
-  function renderBrochureCoverPage(page, globalConfig, titles, auroraHtml, isEditing, isSelected) {
+  function renderBrochureCoverPage(page, globalConfig, titles, auroraHtml, isEditing, isSelected, lang) {
     const coverBgHtml = renderCoverBackground(page, "wp-cover");
     return `
-        <article class="brochure-page ${isSelected ? "is-selected-page" : ""}" data-layout="wp-cover-page" ${
+        <article class="brochure-page ${isSelected ? "is-selected-page" : ""}" data-layout="wp-cover-page" data-lang="${esc(lang)}" ${
           coverBgHtml ? 'data-has-bg="1"' : ""
         } data-page-id="${esc(page.id)}">
           ${coverBgHtml || auroraHtml}
@@ -105,22 +107,29 @@
           </div>`;
   }
 
-  function renderBrochureClosingCta(globalConfig, isEditing) {
+  function renderBrochureClosingCta(globalConfig, isEditing, lang) {
+    const ctaTitle = NS.t
+      ? NS.t("closingCtaHeader", lang, globalConfig.companyName)
+      : `${globalConfig.companyName} · 预约产品演示与私有化 POC 借测`;
+    const lblWeb = NS.t ? NS.t("contactWebsiteShort", lang) : "官网";
+    const lblEmail = NS.t ? NS.t("contactEmailShort", lang) : "邮箱";
+    const lblPhone = NS.t ? NS.t("contactPhoneShort", lang) : "电话";
+    const qrAlt = NS.t ? NS.t("qrAlt", lang) : "联系二维码";
     return `<div class="wp-closing-cta">
             <div class="wp-closing-info">
-              <div class="wp-closing-title" ${globalEditAttr(isEditing, "companyName")}>${esc(globalConfig.companyName)} · 预约产品演示与私有化 POC 借测</div>
+              <div class="wp-closing-title" ${globalEditAttr(isEditing, "companyName")}>${esc(ctaTitle)}</div>
               <div class="editorial-spec-line" style="gap:16px;">
-                <span class="editorial-spec-item" style="font-size:10.5px;"><span class="editorial-spec-key">官网</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "website")}>${esc(globalConfig.website)}</span></span>
-                <span class="editorial-spec-item" style="font-size:10.5px;"><span class="editorial-spec-key">邮箱</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "email")}>${esc(globalConfig.email)}</span></span>
-                <span class="editorial-spec-item" style="font-size:10.5px;"><span class="editorial-spec-key">电话</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "phone")}>${esc(globalConfig.phone)}</span></span>
+                <span class="editorial-spec-item" style="font-size:10.5px;"><span class="editorial-spec-key">${esc(lblWeb)}</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "website")}>${esc(globalConfig.website)}</span></span>
+                <span class="editorial-spec-item" style="font-size:10.5px;"><span class="editorial-spec-key">${esc(lblEmail)}</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "email")}>${esc(globalConfig.email)}</span></span>
+                <span class="editorial-spec-item" style="font-size:10.5px;"><span class="editorial-spec-key">${esc(lblPhone)}</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "phone")}>${esc(globalConfig.phone)}</span></span>
               </div>
             </div>
             ${
               globalConfig.qrCodeUrl
                 ? `<div class="wp-closing-qr">
-                    <span style="font-size:10px;color:#56667E;max-width:98px;text-align:right;" ${globalEditAttr(isEditing, "qrCodeLabel")}>${esc(globalConfig.qrCodeLabel)}</span>
+                    <span style="font-size:10px;color:#56667E;max-width:110px;text-align:right;" ${globalEditAttr(isEditing, "qrCodeLabel")}>${esc(globalConfig.qrCodeLabel)}</span>
                     <div class="qr-architectural-frame">
-                      <img src="${esc(globalConfig.qrCodeUrl)}" alt="联系二维码"/>
+                      <img src="${esc(globalConfig.qrCodeUrl)}" alt="${esc(qrAlt)}"/>
                     </div>
                   </div>`
                 : ""
@@ -131,12 +140,13 @@
   function renderBrochurePage(page, pageNumber, totalPages, globalConfig, opts) {
     const isEditing = Boolean(opts && opts.isEditing);
     const isSelected = Boolean(opts && opts.isSelected);
+    const lang = NS.normalizeLang ? NS.normalizeLang((opts && opts.lang) || NS._activeLang) : "zh";
     const titles = resolveTitleBinding(page, globalConfig, MODE, isEditing);
     const auroraHtml = `<div class="page-aurora" data-accent="${esc(page.accentTone || "auto")}"></div>`;
     const numStr = String(pageNumber).padStart(2, "0");
 
     if (page.layout === "wp-cover-page") {
-      return renderBrochureCoverPage(page, globalConfig, titles, auroraHtml, isEditing, isSelected);
+      return renderBrochureCoverPage(page, globalConfig, titles, auroraHtml, isEditing, isSelected, lang);
     }
 
     const runningHeader = renderBrochureRunningHeader(page, numStr, globalConfig, titles, isEditing);
@@ -164,6 +174,7 @@
 
     const tableHtml = renderTable(page.table, isEditing, MODE, page.id, "wp-table", "wp-table-wrap");
 
+    const defaultPoint = NS.t ? NS.t("defaultPointTag", lang) : "论点";
     const pointsHtml =
       page.cards && page.cards.length > 0
         ? `<div class="wp-points" style="--card-cols:${page.columns || Math.min(2, page.cards.length)};">
@@ -174,7 +185,7 @@
                     <span class="wp-point-num">0${ci + 1}</span>
                     ${
                       c.tag || isEditing
-                        ? `<span class="wp-point-tag" ${editAttr(isEditing, MODE, page.id, `cards.${ci}.tag`)}>${esc(c.tag || "论点")}</span>`
+                        ? `<span class="wp-point-tag" ${editAttr(isEditing, MODE, page.id, `cards.${ci}.tag`)}>${esc(c.tag || defaultPoint)}</span>`
                         : ""
                     }
                   </div>
@@ -200,7 +211,9 @@
         </div>`
       : "";
 
-    const closingCtaHtml = page.layout === "wp-closing-page" ? renderBrochureClosingCta(globalConfig, isEditing) : "";
+    const partnerWallHtml = renderPartnerWall(page, lang);
+
+    const closingCtaHtml = page.layout === "wp-closing-page" ? renderBrochureClosingCta(globalConfig, isEditing, lang) : "";
 
     const footerHtml =
       globalConfig.showFooterMeta || globalConfig.showPageNumber
@@ -221,8 +234,28 @@
           </footer>`
         : "";
 
+    if (page.layout === "wp-product-cards") {
+      const cardCols = page.columns || 2;
+      const productCardsHtml = (page.cards || [])
+        .map((c, ci) => renderProductCardItem(page, c, ci, MODE, isEditing, lang))
+        .join("");
+      return `
+        <article class="brochure-page ${isSelected ? "is-selected-page" : ""}" data-layout="wp-product-cards" data-lang="${esc(lang)}" data-page-id="${esc(page.id)}">
+          ${auroraHtml}
+          ${runningHeader}
+          ${page.lead ? leadHtml : ""}
+          <div class="wp-product-cards-stage">
+            ${metricsHtml}
+            <div class="wp-product-cards-grid" style="--card-cols:${cardCols};">${productCardsHtml}</div>
+          </div>
+          ${calloutHtml}
+          ${footerHtml}
+        </article>
+      `;
+    }
+
     return `
-      <article class="brochure-page ${isSelected ? "is-selected-page" : ""}" data-layout="${esc(page.layout)}" data-page-id="${esc(page.id)}">
+      <article class="brochure-page ${isSelected ? "is-selected-page" : ""}" data-layout="${esc(page.layout)}" data-lang="${esc(lang)}" data-page-id="${esc(page.id)}">
         ${auroraHtml}
         ${runningHeader}
         ${leadHtml}
@@ -234,10 +267,11 @@
           </div>
           ${
             mediaPos !== "none"
-              ? `<div class="wp-media-pane">${renderMediaSlot(page, MODE, isEditing)}</div>`
+              ? `<div class="wp-media-pane">${renderMediaSlot(page, MODE, isEditing, lang)}</div>`
               : ""
           }
         </div>
+        ${partnerWallHtml}
         ${calloutHtml}
         ${closingCtaHtml}
         ${footerHtml}

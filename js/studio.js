@@ -23,6 +23,8 @@
       btnModeBrochure: document.getElementById("btn-mode-brochure"),
       btnToggleOutline: document.getElementById("btn-toggle-outline"),
       versionSelector: document.getElementById("version-selector"),
+      btnLangZh: document.getElementById("btn-lang-zh"),
+      btnLangEn: document.getElementById("btn-lang-en"),
       btnPrevPage: document.getElementById("btn-prev-page"),
       btnNextPage: document.getElementById("btn-next-page"),
       pageCounter: document.getElementById("page-counter"),
@@ -65,7 +67,8 @@
       document.body.classList.add("is-readonly-export");
     }
 
-    const store = NS.createStore();
+    const initialLang = typeof NS.readInitialLangFromUrl === "function" ? NS.readInitialLangFromUrl() : "zh";
+    const store = NS.createStore(undefined, initialLang);
     global.__pxsStore = store;
 
     const ui = {
@@ -135,7 +138,7 @@
       const newText = el.innerText.replace(/\r/g, "").replace(/\u2060/g, "").replace(/\u00A0/g, " ").trim();
       if (el.hasAttribute("data-edit-global")) {
         const key = el.getAttribute("data-edit-global");
-        const curVal = String(store.getState().globalConfig[key] ?? "").trim();
+        const curVal = String(store.getGlobalConfig()[key] ?? "").trim();
         if (newText !== curVal) {
           store.updateGlobal({ [key]: newText });
         }
@@ -189,17 +192,41 @@
     }
 
     function renderTopbarAndOutline() {
-      const state = store.getState();
-      const gc = state.globalConfig;
+      const lang = store.getLang();
+      const t = (k, arg) => (typeof NS.t === "function" ? NS.t(k, lang, arg) : k);
+      const gc = store.getGlobalConfig();
       NS.applyThemeVariables(gc);
+      document.documentElement.setAttribute("lang", lang === "en" ? "en" : "zh-CN");
+      document.body.setAttribute("data-lang", lang);
 
-      document.title = isAdmin ? `${gc.docTitle} | 管理后台` : `${gc.docTitle} | ${gc.brandName}`;
+      document.title = isAdmin ? `${gc.docTitle} | ${t("adminSuffix")}` : `${gc.docTitle} | ${gc.brandName}`;
       if (els.topbarLogo) els.topbarLogo.src = gc.logoUrl || NS.INLINE_LOGO_SVG;
       if (els.topbarBrandName) els.topbarBrandName.textContent = gc.brandName;
 
       els.btnModePPT.setAttribute("aria-selected", String(ui.mode === "ppt"));
       els.btnModeBrochure.setAttribute("aria-selected", String(ui.mode === "brochure"));
-      if (els.btnToggleEdit) els.btnToggleEdit.setAttribute("aria-pressed", String(ui.isEditing));
+      els.btnModePPT.textContent = t("modePpt");
+      els.btnModeBrochure.textContent = t("modeBrochure");
+      if (els.btnLangZh) els.btnLangZh.setAttribute("aria-selected", String(lang === "zh"));
+      if (els.btnLangEn) els.btnLangEn.setAttribute("aria-selected", String(lang === "en"));
+      if (els.btnToggleOutline) {
+        els.btnToggleOutline.textContent = t("outlineBtn");
+        els.btnToggleOutline.setAttribute("title", t("outlineToggleTitle"));
+      }
+      if (els.btnPrevPage) els.btnPrevPage.setAttribute("title", t("prevPageTitle"));
+      if (els.btnNextPage) els.btnNextPage.setAttribute("title", t("nextPageTitle"));
+      if (els.btnFullscreen) {
+        els.btnFullscreen.textContent = document.body.classList.contains("is-fullscreen")
+          ? t("exitPresentBtn")
+          : t("presentBtn");
+      }
+      if (els.btnPrintPdfDirect) els.btnPrintPdfDirect.textContent = t("exportPdfBtn");
+      if (els.btnToggleEdit) {
+        els.btnToggleEdit.textContent = t("editModeBtn");
+        els.btnToggleEdit.setAttribute("aria-pressed", String(ui.isEditing));
+      }
+      if (els.btnGlobalConfig) els.btnGlobalConfig.textContent = t("globalConfigBtn");
+      if (els.btnExportMenu) els.btnExportMenu.textContent = t("exportMenuBtn");
       els.btnToggleOutline.setAttribute("aria-pressed", String(!ui.outlineCollapsed));
       els.outlineRail.classList.toggle("is-collapsed", ui.outlineCollapsed);
       document.body.classList.toggle("is-editing", isAdmin && ui.isEditing);
@@ -215,7 +242,7 @@
       els.btnPrevPage.disabled = activeIdx <= 0;
       els.btnNextPage.disabled = activeIdx >= pages.length - 1;
       els.outlineHeaderCount.textContent =
-        ui.mode === "ppt" ? `PPT 共 ${pages.length} 页` : `白皮书 共 ${pages.length} 页`;
+        ui.mode === "ppt" ? t("outlinePptCount", pages.length) : t("outlineBrochureCount", pages.length);
 
       const seenChapters = [];
       pages.forEach((p) => {
@@ -224,7 +251,9 @@
       els.chapterJump.innerHTML = seenChapters
         .map(
           (ch) =>
-            `<option value="${esc(ch)}" ${activePage && activePage.chapter === ch ? "selected" : ""}>章节：${esc(ch)}</option>`
+            `<option value="${esc(ch)}" ${activePage && activePage.chapter === ch ? "selected" : ""}>${esc(
+              t("chapterPrefix") + ch
+            )}</option>`
         )
         .join("");
 
@@ -233,9 +262,9 @@
           const titleText = p.useGlobalTitle ? gc.docTitle : p.title;
           const chapterLabel =
             p.layout === "wp-cover-page"
-              ? "封面"
+              ? t("coverLabel")
               : p.layout === "wp-masthead-page"
-              ? `封面 · ${p.chapter}`
+              ? `${t("coverPrefix")}${p.chapter}`
               : p.chapter;
           return `
             <button type="button" class="outline-item ${activePage && p.id === activePage.id ? "is-active" : ""} ${
@@ -243,7 +272,7 @@
           }" data-jump-id="${esc(p.id)}">
               <span class="outline-num">${String(idx + 1).padStart(2, "0")}</span>
               <span class="outline-meta">
-                <div class="outline-chapter">${esc(chapterLabel)}${p.hidden ? " · 已隐藏" : ""}</div>
+                <div class="outline-chapter">${esc(chapterLabel)}${p.hidden ? t("hiddenSuffix") : ""}</div>
                 <div class="outline-title">${esc(titleText)}</div>
               </span>
             </button>
@@ -253,8 +282,8 @@
     }
 
     function renderCanvas() {
-      const state = store.getState();
-      const gc = state.globalConfig;
+      const lang = store.getLang();
+      const gc = store.getGlobalConfig();
       const pages = getVisiblePages(ui.mode);
       const activePage = ensureActivePage(ui.mode);
       const editable = isAdmin && ui.isEditing;
@@ -266,14 +295,15 @@
           return;
         }
         const activeIdx = pages.findIndex((p) => p.id === activePage.id);
-        const slideHtml = NS.renderPPTSlide(activePage, activeIdx + 1, pages.length, gc, { isEditing: editable });
+        const slideHtml = NS.renderPPTSlide(activePage, activeIdx + 1, pages.length, gc, { isEditing: editable, lang });
         els.canvasArea.innerHTML = `<div class="ppt-stage-scaler">${slideHtml}</div>`;
       } else {
         const deckHtml = pages
           .map((p, idx) =>
             NS.renderBrochurePage(p, idx + 1, pages.length, gc, {
               isEditing: editable,
-              isSelected: Boolean(activePage && p.id === activePage.id)
+              isSelected: Boolean(activePage && p.id === activePage.id),
+              lang
             })
           )
           .join("");
@@ -411,6 +441,21 @@
         const active = ensureActivePage("brochure");
         if (active) scrollBrochurePageIntoView(active.id);
       });
+
+      const switchLang = (nextLang) => {
+        flushActiveInlineEdit();
+        if (store.setLang(nextLang)) {
+          if (typeof NS.syncLangToUrl === "function") NS.syncLangToUrl(nextLang);
+          renderAll(false);
+          if (ui.mode === "brochure") {
+            const active = ensureActivePage("brochure");
+            if (active) scrollBrochurePageIntoView(active.id);
+          }
+          if (typeof NS.t === "function") showToast(NS.t("langSwitchedToast", nextLang));
+        }
+      };
+      if (els.btnLangZh) els.btnLangZh.addEventListener("click", () => switchLang("zh"));
+      if (els.btnLangEn) els.btnLangEn.addEventListener("click", () => switchLang("en"));
 
       els.btnToggleOutline.addEventListener("click", () => {
         ui.outlineCollapsed = !ui.outlineCollapsed;

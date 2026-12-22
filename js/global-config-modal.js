@@ -164,7 +164,7 @@
     } = deps;
 
     function render() {
-      modalBodyEl.innerHTML = renderGlobalConfigHtml(store.getState().globalConfig, NS.THEME_PRESETS || {});
+      modalBodyEl.innerHTML = renderGlobalConfigHtml(store.getGlobalConfig(), NS.THEME_PRESETS || {});
     }
 
     function open() {

@@ -13,12 +13,12 @@
   const NS = (global.PXSPresentation = global.PXSPresentation || {});
 
   NS._dataKit.registerPptSection("core", [
-    /* P11 核心功能 · 异构算力统一池化，跨池潮汐调度减少排队与空转 */
+    /* P11 核心功能 · 多池协同调度：异构算力池化，跨池潮汐减少空转 */
     {
       id: "ppt-11",
       chapter: "核心功能",
       eyebrow: "CORE ENGINE 01 · 多资源池与协同调度",
-      title: "异构算力统一池化，跨池潮汐调度减少排队与空转",
+      title: "多池协同调度：异构算力池化，跨池潮汐减少空转",
       subtitle: "屏蔽 NVIDIA 与国产芯片底层差异，按业务 SLA 切分多算力资源池，并与协同调度引擎实时联动实现波峰波谷自动互补。",
       layout: "split-feature",
       columns: 1,
@@ -53,12 +53,12 @@
       }
     },
 
-    /* P12 核心功能 · 多卡齐步编排配合空闲休眠，有效算力利用率提升 */
+    /* P12 核心功能 · 同步调度与休眠：消除空等闲置，有效算力提升 40%+ */
     {
       id: "ppt-12",
       chapter: "核心功能",
-      eyebrow: "CORE ENGINE 02 · 齐步编排与空闲休眠",
-      title: "多卡齐步编排配合空闲休眠，有效算力利用率提升 40%+",
+      eyebrow: "CORE ENGINE 02 · 同步调度与空闲休眠",
+      title: "同步调度与休眠：消除空等闲置，有效算力提升 40%+",
       subtitle: "解决多机多卡启动互锁空等与开发容器下班占卡空转两类常见算力浪费。",
       layout: "split-feature",
       columns: 1,
@@ -72,7 +72,7 @@
         },
         {
           id: "p12-m2",
-          value: "100% 齐步就绪",
+          value: "100%",
           label: "16~32 卡分布式任务全部资源就绪后同步启动",
           note: "避免半卡互锁与部分卡空等"
         }
@@ -82,7 +82,7 @@
           id: "p12-c1",
           tag: "分布式拓扑编排",
           tone: "blue",
-          title: "多卡齐步批调度与物理拓扑紧凑排布",
+          title: "多卡同步批调度与物理拓扑紧凑排布",
           body: "16~32 卡分布式微调或 PD 分离推理任务仅在全部节点资源就齐时同步启动，避免部分卡空等浪费；结合碎片整理，优先在同一交换机与单机拓扑内排满，减少跨节点通信。"
         },
         {
@@ -101,12 +101,12 @@
       }
     },
 
-    /* P13 核心功能 · 英伟达与昇腾双生态 PD 分离，兼得高吞吐与 */
+    /* P13 核心功能 · PD 分离推理：NVIDIA/昇腾兼得高吞吐与低延迟 */
     {
       id: "ppt-13",
       chapter: "核心功能",
       eyebrow: "CORE ENGINE 03 · 双生态 PD 分离推理",
-      title: "NVIDIA 与昇腾 PD 分离，兼得高吞吐与低延迟",
+      title: "PD 分离推理：NVIDIA/昇腾兼得高吞吐与低延迟",
       subtitle: "在 NVIDIA 与华为昇腾 GPU 集群上均支持 Prefill 与 Decode 双池独立扩缩，避免长文输入阻塞流式输出。",
       layout: "split-feature",
       columns: 1,
@@ -141,12 +141,12 @@
       }
     },
 
-    /* P14 核心功能 · 节点级 P2P 并发预热，大模型冷启动提速  */
+    /* P14 核心功能 · 节点级 P2P 预热：大模型冷启动与扩容提速 5~8 倍 */
     {
       id: "ppt-14",
       chapter: "核心功能",
       eyebrow: "CORE ENGINE 04 · 节点级 P2P 数据预热",
-      title: "节点级 P2P 星群预热，大模型冷启动提速 5~8 倍",
+      title: "节点级 P2P 预热：大模型冷启动与扩容提速 5~8 倍",
       subtitle: "解决多节点并发扩容拉取百 GB 模型权重时的对象存储 I/O 拥塞，预热后由本地 NVMe 直接读取，运行期零跨节点回源。",
       layout: "split-feature",
       columns: 1,
@@ -189,30 +189,30 @@
       }
     },
 
-    /* P15 核心功能 · 预置 50+ 官方模板覆盖训推全流程，省去环 */
+    /* P15 核心功能 · 智算应用市场：覆盖 AI 全流程，兼容云原生生态应用 */
     {
       id: "ppt-15",
       chapter: "核心功能",
-      eyebrow: "CORE ENGINE 05 · 全流程训推工作台",
-      title: "预置 50+ 官方验证模板覆盖训推全流程，省去环境搭建",
-      subtitle: "从交互式开发调试到夜间大规模离线批量推理，在同一个工作空间内完成模型迭代。",
+      eyebrow: "CORE ENGINE 05 · 智算应用市场",
+      title: "智算应用市场：覆盖 AI 全流程，兼容云原生生态应用",
+      subtitle: "预置 50+ 官方验证应用模板，一键拉起从数据标注、模型开发到训推评测的完整 AI 链路，并无缝承载企业级云原生生态。",
       layout: "split-feature",
       columns: 1,
       accentTone: "blue",
       cards: [
         {
           id: "p15-c1",
-          tag: "交互式开发与微调",
+          tag: "AI 全流程管理",
           tone: "blue",
-          title: "3 分钟拉起 30+ 开发环境并支持 VS Code 直连，衔接微调与标注",
-          body: "内置 PyTorch、Claude Code、Codex 等开发套件并支持 OpenSSH 安全直连；工作空间默认对接魔哈存储，覆盖数据标注、LoRA/SFT 微调与实验指标可视化追踪。"
+          title: "贯穿数据标注、模型开发、训推一体与多维评测，全链路一键编排",
+          body: "按生命周期预置 Label Studio（多模态标注）、Jupyter / PyTorch（模型开发）、LLaMA-Factory（微调训练）、vLLM / SGLang / MindIE（多芯推理）及 EvalScope（能力评测与压测），并搭配 Aim / TrackIO 追踪实验指标，全流程衔接魔哈资产仓实现模型迭代闭环。"
         },
         {
           id: "p15-c2",
-          tag: "评测与离线批推理",
-          tone: "amber",
-          title: "内置多维基准压测辅助选型，离线批推理按配额排队消纳夜间算力",
-          body: "提供性能压测与多领域评测对比报告；独立离线批量推理引擎支持多团队按配额公平排队、超时自动回收与断点续跑，直连对象存储高吞吐处理海量非实时数据。"
+          tag: "云原生全生态应用",
+          tone: "emerald",
+          title: "兼容智能体与云原生生态，不止于 AI 更覆盖企业全场景应用",
+          body: "除 Dify、Coze Studio、MaxKB、Open WebUI 与 Claude Code / Codex 等 AI 智能体及编程应用外，同步支持 PostgreSQL、MinIO 等基础软件、Cordys CRM 等企业应用及多语言开发与 DevOps 工具箱，助力企业在一套云原生底座上统一交付各类业务系统。"
         }
       ],
       media: {
@@ -222,7 +222,7 @@
         diagramId: "three-engines-iso",
         imageUrl: "assets/screenshots/rune-app-market-2.png",
         frame: "browser",
-        caption: "智算应用市场（支持机构级 OEM 品牌定制，左上“晓石云”为默认示例）：预置 vLLM、YOLO、Claude Code 等 50+ 官方核验模板"
+        caption: "智算应用市场（支持机构级 OEM 品牌定制，左上“晓石云”为默认示例）：覆盖标注、训推、评测、智能体及基础软件等 50+ 官方核验模板"
       }
     },
 
@@ -245,9 +245,9 @@
         },
         {
           id: "p15rb-m2",
-          value: "重启不丢数据",
-          label: "重启、休眠释卡与升降配全盘数据持久化",
-          note: "系统依赖包、配置文件与代码目录完整留存"
+          value: "全盘持久化",
+          label: "重启、休眠释卡与升降配环境无损留存",
+          note: "系统依赖包、配置文件与代码目录完整保留"
         }
       ],
       cards: [
@@ -274,13 +274,13 @@
       }
     },
 
-    /* P17 核心功能 · 多渠道毫秒级故障切换与双向内容合规，稳住生产 */
+    /* P17 核心功能 · AIRouter 安全网关：毫秒级容灾，双向合规审查 */
     {
       id: "ppt-16",
       chapter: "核心功能",
       eyebrow: "AIROUTER GATEWAY 01 · 智能容灾与合规护栏",
-      title: "多渠道毫秒级故障切换与双向内容合规审查，保障生产调用",
-      subtitle: "兼容 OpenAI 与 Anthropic 标准协议，让内部智能体无需修改业务代码即可接入私有模型及受控外部模型池。",
+      title: "AIRouter 安全网关：毫秒级容灾，双向合规审查",
+      subtitle: "",
       layout: "panoramic-stage",
       columns: 2,
       accentTone: "violet",
@@ -308,12 +308,12 @@
       }
     },
 
-    /* P18 核心功能 · 内置订阅套餐、分级限速与卡券核销，开箱即可商 */
+    /* P18 核心功能 · AIRouter 商业运营：内置订阅限速与卡券核销 */
     {
       id: "ppt-17",
       chapter: "核心功能",
       eyebrow: "AIROUTER GATEWAY 02 · 订阅套餐、限速与充值券",
-      title: "内置订阅套餐、分级限速与卡券核销，开箱即可商业运营",
+      title: "AIRouter 商业运营：内置订阅限速与卡券核销",
       subtitle: "从体验券获客、周期订阅到企业阶梯套餐与分级限速策略，在网关层统一管理大模型商业化计费。",
       layout: "split-feature",
       columns: 1,
@@ -342,12 +342,12 @@
       }
     },
 
-    /* P19 核心功能 · 四维资产托管加 SDK 接入，把开源社区体验 */
+    /* P19 核心功能 · 魔哈 AI 社区：四类资产统一托管，SDK 内网协作 */
     {
       id: "ppt-17-moha-community",
       chapter: "核心功能",
       eyebrow: "MOHA COMMUNITY 01 · 四类 AI 资源与 SDK 协作",
-      title: "四类 AI 资产统一托管，SDK 把开源协作体验带入内网",
+      title: "魔哈 AI 社区：四类资产统一托管，SDK 内网协作",
       subtitle: "在管住模型与语料资产的同时，方便团队在内网查找、下载与复用模型、数据集、镜像与在线应用。",
       layout: "split-feature",
       columns: 1,
@@ -382,12 +382,12 @@
       }
     },
 
-    /* P20 核心功能 · 资产血缘可追溯，全程密文保护模型可用不可拷 */
+    /* P20 核心功能 · 魔哈资产防拷：血缘全程可溯，密文保护可用不可拷 */
     {
       id: "ppt-18",
       chapter: "核心功能",
       eyebrow: "MOHA COMMUNITY 02 · 资产血缘与模型防拷",
-      title: "资产血缘可追溯，全链路密文保护模型“可用不可拷”",
+      title: "魔哈资产防拷：血缘全程可溯，密文保护可用不可拷",
       subtitle: "在企业内网提供对标 Hugging Face 的版本协作体验，同时保护高价值行业微调模型的知识产权不外泄。",
       layout: "split-feature",
       columns: 1,
@@ -422,12 +422,12 @@
       }
     },
 
-    /* P21 核心功能 · 三维物理机房映射逻辑集群，单卡温功耗与负载一 */
+    /* P21 核心功能 · 3D 机房数字孪生：物理集群映射，单卡状态一屏穿透 */
     {
       id: "ppt-19",
       chapter: "核心功能",
       eyebrow: "DIGITAL TWIN · 四级空间穿透与卡级预警",
-      title: "三维物理机房映射逻辑集群，单卡温度、功耗与负载一屏穿透",
+      title: "3D 机房数字孪生：物理集群映射，单卡状态一屏穿透",
       subtitle: "",
       layout: "panoramic-stage",
       columns: 2,

@@ -90,6 +90,13 @@
           }
         }
       }
+      if (Array.isArray(p.partners)) {
+        for (const pt of p.partners) {
+          if (pt && pt.logoUrl) {
+            pt.logoUrl = await imageUrlToDataUrl(pt.logoUrl);
+          }
+        }
+      }
     }
   }
 
@@ -135,10 +142,18 @@
       showToast("正在打包内嵌图片与样式，请稍候...");
 
       const snapshot = deepClone(store.getState());
+      const activeLang = typeof store.getLang === "function" ? store.getLang() : "zh";
+      const activeGc = typeof store.getGlobalConfig === "function" ? store.getGlobalConfig() : snapshot.globalConfig;
       snapshot.globalConfig.logoUrl = await imageUrlToDataUrl(snapshot.globalConfig.logoUrl);
       snapshot.globalConfig.qrCodeUrl = await imageUrlToDataUrl(snapshot.globalConfig.qrCodeUrl);
       await embedPageImages(snapshot.pptPages);
       await embedPageImages(snapshot.brochurePages);
+      if (snapshot.locales && snapshot.locales.en) {
+        snapshot.locales.en.globalConfig.logoUrl = await imageUrlToDataUrl(snapshot.locales.en.globalConfig.logoUrl);
+        snapshot.locales.en.globalConfig.qrCodeUrl = await imageUrlToDataUrl(snapshot.locales.en.globalConfig.qrCodeUrl);
+        await embedPageImages(snapshot.locales.en.pptPages || []);
+        await embedPageImages(snapshot.locales.en.brochurePages || []);
+      }
 
       const cssBundle = collectActiveStylesheetsText();
       const jsBundle = Array.isArray(NS.__sources) ? NS.__sources.join("\n;\n") : "";
@@ -172,26 +187,30 @@
 
       const htmlOut = "<!DOCTYPE html>\n" + docClone.outerHTML;
       const blob = new Blob([htmlOut], { type: "text/html;charset=utf-8" });
-      downloadBlob(blob, `${snapshot.globalConfig.brandName.replace(/\s+/g, "-")}-产品PPT与白皮书.html`, 2000);
-      showToast("已导出独立单文件展示版 HTML");
+      const filename =
+        typeof NS.t === "function"
+          ? NS.t("exportStandAloneFilename", activeLang, activeGc.brandName.replace(/\s+/g, "-"))
+          : `${activeGc.brandName.replace(/\s+/g, "-")}-产品PPT与白皮书.html`;
+      downloadBlob(blob, filename, 2000);
+      showToast(activeLang === "en" ? "Exported standalone HTML presentation" : "已导出独立单文件展示版 HTML");
     }
 
     function printCurrentModePDF() {
       flushInlineEdit();
-      const state = store.getState();
-      const gc = state.globalConfig;
+      const lang = typeof store.getLang === "function" ? store.getLang() : "zh";
+      const gc = typeof store.getGlobalConfig === "function" ? store.getGlobalConfig() : store.getState().globalConfig;
       const mode = getMode();
-      const visiblePages = state[mode === "brochure" ? "brochurePages" : "pptPages"].filter((p) => !p.hidden);
+      const visiblePages = store.getPages(mode).filter((p) => !p.hidden);
 
       if (mode === "ppt") {
         dynamicPrintStyle.textContent = `@page { size: 1920px 1080px; margin: 0; }`;
         printMount.innerHTML = visiblePages
-          .map((p, idx) => NS.renderPPTSlide(p, idx + 1, visiblePages.length, gc, { isEditing: false }))
+          .map((p, idx) => NS.renderPPTSlide(p, idx + 1, visiblePages.length, gc, { isEditing: false, lang }))
           .join("");
       } else {
         dynamicPrintStyle.textContent = `@page { size: A4 portrait; margin: 0; }`;
         printMount.innerHTML = visiblePages
-          .map((p, idx) => NS.renderBrochurePage(p, idx + 1, visiblePages.length, gc, { isEditing: false }))
+          .map((p, idx) => NS.renderBrochurePage(p, idx + 1, visiblePages.length, gc, { isEditing: false, lang }))
           .join("");
       }
 

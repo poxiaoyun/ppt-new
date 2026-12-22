@@ -509,3 +509,48 @@ body.is-fullscreen .ppt-slide {
   filter: grayscale(1);
   opacity: 0.8;
 }
+
+/* 英文版排版自适应：略收紧字号与行高，确保拉丁文案与中文拥有同等呼吸感与零溢出 */
+.ppt-slide[data-lang="en"] .slide-title {
+  font-size: 38px;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.ppt-slide[data-lang="en"] .slide-subtitle {
+  font-size: 18px;
+  line-height: 1.48;
+}
+
+.ppt-slide[data-lang="en"] .open-metric-value {
+  font-size: 50px;
+}
+
+.ppt-slide[data-lang="en"] .open-point-title {
+  font-size: 20.5px;
+  line-height: 1.3;
+}
+
+.ppt-slide[data-lang="en"] .open-point-body {
+  font-size: 15.8px;
+  line-height: 1.5;
+}
+
+.ppt-slide[data-lang="en"] .product-card-title {
+  font-size: 22px;
+}
+
+.ppt-slide[data-lang="en"] .product-card-body {
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+.ppt-slide[data-lang="en"] .product-feature-item {
+  font-size: 14.5px;
+  line-height: 1.38;
+}
+
+.ppt-slide[data-lang="en"] .cover-main-title {
+  font-size: 58px;
+  line-height: 1.12;
+}

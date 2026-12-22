@@ -44,8 +44,9 @@
 
   function renderContentTab(page, mode) {
     const layouts = NS.LAYOUT_OPTIONS[mode] || [];
-    const chapters = NS.CHAPTER_OPTIONS || [];
-    const isProductCards = page.layout === "product-cards";
+    const activeLang = typeof NS._activeLang === "string" ? NS._activeLang : "zh";
+    const chapters = (NS.CHAPTER_OPTIONS_BY_LANG && NS.CHAPTER_OPTIONS_BY_LANG[activeLang]) || NS.CHAPTER_OPTIONS || [];
+    const isProductCards = page.layout === "product-cards" || page.layout === "wp-product-cards";
 
     return `
       <div class="form-section">

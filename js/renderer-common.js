@@ -70,6 +70,9 @@
   /* 正文/标题防孤字与防拆词：直编回写时由 studio 统一剥离 U+2060 与 U+00A0，零污染底层数据 */
   function glueTail(str) {
     const raw = String(str ?? "");
+    if (!/[\u4e00-\u9fff]/.test(raw)) {
+      return raw;
+    }
     const chars = Array.from(raw);
     if (chars.length === 0) return "";
 
@@ -137,20 +140,25 @@
     return `${esc(m[1])}<span class="metric-unit-accent">${esc(m[2])}</span>`;
   }
 
-  /* 主标题双阶焦点提亮（仅非编辑态启用：提亮短主题冒号前缀与关键量化数字） */
+  /* 主标题双阶焦点提亮（仅非编辑态启用：中英双语均支持冒号主题前缀与关键量化数字提亮） */
   function formatHeadlineHtml(title, isEditing) {
     const raw = String(title ?? "");
     if (isEditing || !raw) return escT(raw);
 
     let prefixHtml = "";
     let rest = raw;
-    const colonIdx = raw.indexOf("：");
-    if (colonIdx > 0 && colonIdx <= 11) {
-      prefixHtml = `<span class="title-prefix-accent">${escT(raw.slice(0, colonIdx + 1))}</span>`;
-      rest = raw.slice(colonIdx + 1);
+    const isEn = !/[\u4e00-\u9fff]/.test(raw);
+    const colonIdx = isEn ? raw.indexOf(": ") : raw.indexOf("：");
+    const maxColonPos = isEn ? 26 : 11;
+    if (colonIdx > 0 && colonIdx <= maxColonPos) {
+      const cut = isEn ? colonIdx + 1 : colonIdx + 1;
+      prefixHtml = `<span class="title-prefix-accent">${escT(raw.slice(0, cut))}</span>`;
+      rest = raw.slice(cut);
     }
 
-    const numTokenRe = /([+-]?<\s*\d+(?:\.\d+)?%|\d+(?:\.\d+)?(?:\s*[~～-]\s*\d+(?:\.\d+)?)?\s*(?:%\+|%|倍|卡|天|周|亿\+|亿|分钟|个?月|\+))/g;
+    const numTokenRe = isEn
+      ? /([+-]?<\s*\d+(?:\.\d+)?%|\d+(?:\.\d+)?(?:\s*[~–-]\s*\d+(?:\.\d+)?)?\s*(?:%\+|%|x|×|\+|B\+|M\+|ms|s|min|days?|GPUs?|NPUs?|PFLOPS|EFLOPS))/g
+      : /([+-]?<\s*\d+(?:\.\d+)?%|\d+(?:\.\d+)?(?:\s*[~～-]\s*\d+(?:\.\d+)?)?\s*(?:%\+|%|倍|卡|天|周|亿\+|亿|分钟|个?月|\+))/g;
     const parts = rest.split(numTokenRe);
     if (parts.length === 1) {
       return prefixHtml + escT(rest);
@@ -258,10 +266,11 @@
     `;
   }
 
-  function renderMediaSlot(page, mode, isEditing) {
+  function renderMediaSlot(page, mode, isEditing, lang) {
     const m = page.media || {};
     if (m.position === "none") return "";
 
+    const effectiveLang = NS.normalizeLang ? NS.normalizeLang(lang || NS._activeLang) : lang || "zh";
     const isImage = m.sourceType === "image" && Boolean(m.imageUrl);
     const mediaKind = isImage ? "image" : "diagram";
 
@@ -274,10 +283,11 @@
         m.fit || "contain"
       )}" style="object-fit:${esc(m.fit || "contain")};object-position:${fx}% ${fy}%;transform:scale(${zoomScale});transform-origin:${fx}% ${fy}%;"/>`;
     } else if (m.sourceType === "image" && !m.imageUrl && isEditing) {
-      innerVisual = `<div style="padding:24px;text-align:center;color:#5B6B82;font-size:14px;border:1px dashed #CBD5E1;border-radius:12px;width:90%;">当前未选择图片，请在右侧「图片与布局」上传本地图片或从内置截图库选择</div>`;
+      const hintText = NS.t ? NS.t("missingImageHint", effectiveLang) : "当前未选择图片，请在右侧「图片与布局」上传本地图片或从内置截图库选择";
+      innerVisual = `<div style="padding:24px;text-align:center;color:#5B6B82;font-size:14px;border:1px dashed #CBD5E1;border-radius:12px;width:90%;">${esc(hintText)}</div>`;
     } else {
       const scale = (Number(m.zoom) || 100) / 100;
-      innerVisual = `<div class="diagram-svg-host" style="transform:scale(${scale});">${NS.renderDiagram(m.diagramId)}</div>`;
+      innerVisual = `<div class="diagram-svg-host" style="transform:scale(${scale});">${NS.renderDiagram(m.diagramId, effectiveLang)}</div>`;
     }
 
     const effectiveFrame = !isImage && m.frame === "browser" ? "clean" : m.frame || "clean";
@@ -457,6 +467,85 @@
     `;
   }
 
+  function renderPartnerWall(page, lang) {
+    if (!Array.isArray(page.partners) || page.partners.length === 0) return "";
+    const effectiveLang = NS.normalizeLang ? NS.normalizeLang(lang || NS._activeLang) : lang || "zh";
+    const wallLabel = NS.t ? NS.t("partnerWallLabel", effectiveLang) : "已服务客户与生态伙伴";
+    return `
+      <div class="partner-wall">
+        <div class="partner-wall-label">${esc(wallLabel)}</div>
+        <div class="partner-wall-grid">
+          ${page.partners
+            .slice(0, 12)
+            .map(
+              (pt) => `<div class="partner-wall-item" title="${esc(pt.name)}">
+                <img src="${esc(pt.logoUrl)}" alt="${esc(pt.name)}"/>
+              </div>`
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderProductCardItem(page, c, ci, mode, isEditing, lang) {
+    const effectiveLang = NS.normalizeLang ? NS.normalizeLang(lang || NS._activeLang) : lang || "zh";
+    const fallbackLogoSvg = PRODUCT_APP_LOGOS[ci % PRODUCT_APP_LOGOS.length];
+    const logoFit = c.logoFit === "contain" ? "contain" : "full";
+    const logoInnerHtml =
+      c.logoUrl && String(c.logoUrl).trim()
+        ? `<img src="${esc(c.logoUrl)}" alt="${esc(c.title || "Product Logo")}" class="appstore-logo-img"/>`
+        : fallbackLogoSvg;
+    const defaultTag = NS.t ? NS.t("defaultProductTag", effectiveLang, ci + 1) : `核心产品 0${ci + 1}`;
+    const cleanTag = String(c.tag || "").replace(/^\d+\s*[·•-]\s*/, "").trim() || defaultTag;
+    const bullets = Array.isArray(c.bullets) ? c.bullets.filter((b) => isEditing || String(b || "").trim()) : [];
+    const bulletsHtml =
+      bullets.length > 0
+        ? `<ul class="product-feature-list">
+                  ${bullets
+                    .map(
+                      (b, bi) => `<li class="product-feature-item">
+                        <span class="product-feature-check" aria-hidden="true"></span>
+                        <span ${editAttr(isEditing, mode, page.id, `cards.${ci}.bullets.${bi}`)}>${escT(b)}</span>
+                      </li>`
+                    )
+                    .join("")}
+                </ul>`
+        : "";
+    const firstKv = Array.isArray(c.kv) && c.kv.length > 0 ? c.kv[0] : null;
+    const defaultHighlight = NS.t ? NS.t("defaultHighlightKey", effectiveLang) : "核心亮点";
+    const footerStripHtml =
+      firstKv && (firstKv.k || firstKv.v || isEditing)
+        ? `<div class="appstore-footer-strip">
+                  <span class="appstore-footer-key" ${editAttr(isEditing, mode, page.id, `cards.${ci}.kv.0.k`)}>${esc(
+                    firstKv.k || defaultHighlight
+                  )}</span>
+                  <span class="appstore-footer-val" ${editAttr(isEditing, mode, page.id, `cards.${ci}.kv.0.v`)}>${esc(
+                    firstKv.v || ""
+                  )}</span>
+                </div>`
+        : "";
+    return `
+            <article class="product-module-card" data-tone="${esc(c.tone || "blue")}">
+              <div class="appstore-card-header">
+                <div class="appstore-logo" data-logo-fit="${esc(logoFit)}" aria-hidden="true">${logoInnerHtml}</div>
+                <div class="appstore-title-group">
+                  <div class="appstore-meta-row">
+                    <span class="appstore-cat-badge" ${editAttr(isEditing, mode, page.id, `cards.${ci}.tag`)}>${esc(
+                      isEditing ? c.tag || cleanTag : cleanTag
+                    )}</span>
+                    <span class="product-card-num">${String(ci + 1).padStart(2, "0")}</span>
+                  </div>
+                  <h3 class="product-card-title" ${editAttr(isEditing, mode, page.id, `cards.${ci}.title`)}>${escT(c.title)}</h3>
+                </div>
+              </div>
+              <p class="product-card-body" ${editAttr(isEditing, mode, page.id, `cards.${ci}.body`)}>${escT(c.body)}</p>
+              ${bulletsHtml}
+              ${footerStripHtml}
+            </article>
+          `;
+  }
+
   NS.INLINE_LOGO_SVG = INLINE_LOGO_SVG;
   NS.applyThemeVariables = applyThemeVariables;
   NS._renderKit = {
@@ -471,6 +560,8 @@
     renderCoverBackground,
     renderMediaSlot,
     renderSpecLine,
-    renderTable
+    renderTable,
+    renderPartnerWall,
+    renderProductCardItem
   };
 });

@@ -14,7 +14,6 @@
   const NS = (global.PXSPresentation = global.PXSPresentation || {});
   const esc = NS.esc;
   const {
-    PRODUCT_APP_LOGOS,
     escT,
     formatMetricValueHtml,
     formatHeadlineHtml,
@@ -25,7 +24,9 @@
     renderCoverBackground,
     renderMediaSlot,
     renderSpecLine,
-    renderTable
+    renderTable,
+    renderPartnerWall,
+    renderProductCardItem
   } = NS._renderKit;
 
   const MODE = "ppt";
@@ -82,25 +83,6 @@
           </footer>`;
   }
 
-  function renderPartnerWall(page) {
-    if (!Array.isArray(page.partners) || page.partners.length === 0) return "";
-    return `
-      <div class="partner-wall">
-        <div class="partner-wall-label">已服务客户与生态伙伴</div>
-        <div class="partner-wall-grid">
-          ${page.partners
-            .slice(0, 12)
-            .map(
-              (pt) => `<div class="partner-wall-item" title="${esc(pt.name)}">
-                <img src="${esc(pt.logoUrl)}" alt="${esc(pt.name)}" loading="lazy"/>
-              </div>`
-            )
-            .join("")}
-        </div>
-      </div>
-    `;
-  }
-
   function renderSlideMetrics(page, isEditing) {
     if (!page.metrics || page.metrics.length === 0) return "";
     const isCompact = page.metrics.every((m) => !/^[+-]?\d/.test(String((m && m.value) || "").trim()));
@@ -119,8 +101,9 @@
           </div>`;
   }
 
-  function renderSlidePointItems(page, isEditing) {
+  function renderSlidePointItems(page, isEditing, lang) {
     if (!page.cards || page.cards.length === 0) return "";
+    const defaultPoint = NS.t ? NS.t("defaultPointTag", lang) : "论点";
     return page.cards
       .map(
         (c, ci) => `
@@ -129,7 +112,7 @@
               <span class="open-point-num">${String(ci + 1).padStart(2, "0")}</span>
               ${
                 c.tag || isEditing
-                  ? `<span class="open-point-tag" ${editAttr(isEditing, MODE, page.id, `cards.${ci}.tag`)}>${esc(c.tag || "论点")}</span>`
+                  ? `<span class="open-point-tag" ${editAttr(isEditing, MODE, page.id, `cards.${ci}.tag`)}>${esc(c.tag || defaultPoint)}</span>`
                   : ""
               }
             </div>
@@ -146,12 +129,12 @@
       .join("");
   }
 
-  function renderCoverHeroSlide(page, globalConfig, titles, auroraHtml, isEditing) {
+  function renderCoverHeroSlide(page, globalConfig, titles, auroraHtml, isEditing, lang) {
     const coverBgHtml = renderCoverBackground(page, "cover");
     const hasCoverMedia =
       page.media && page.media.position !== "none" && page.media.position !== "background";
     return `
-        <section class="ppt-slide" data-layout="cover-hero" ${coverBgHtml ? 'data-has-bg="1"' : ""} data-page-id="${esc(page.id)}">
+        <section class="ppt-slide" data-layout="cover-hero" data-lang="${esc(lang)}" ${coverBgHtml ? 'data-has-bg="1"' : ""} data-page-id="${esc(page.id)}">
           ${coverBgHtml || auroraHtml}
           <div class="cover-hero-wrap" style="${page.media && page.media.position === "left" ? "flex-direction:row-reverse;" : ""}">
             <div class="cover-hero-left">
@@ -175,7 +158,7 @@
                               <span class="open-point-tag" ${editAttr(isEditing, MODE, page.id, `cards.${ci}.tag`)}>${esc(c.tag)}</span>
                             </div>
                             <div class="cover-thesis-title" ${editAttr(isEditing, MODE, page.id, `cards.${ci}.title`)}>${escT(c.title)}</div>
-                            <div class="cover-thesis-desc" ${editAttr(isEditing, MODE, page.id, `cards.${ci}.body`)}>${escT(c.body)}</div>
+                            ${c.body || isEditing ? `<div class="cover-thesis-desc" ${editAttr(isEditing, MODE, page.id, `cards.${ci}.body`)}>${escT(c.body)}</div>` : ""}
                           </div>`
                         )
                         .join("")}
@@ -186,7 +169,7 @@
             ${
               hasCoverMedia
                 ? `<div style="width:${page.media.ratio || 48}%;height:780px;display:flex;flex-direction:column;">
-                    ${renderMediaSlot(page, MODE, isEditing)}
+                    ${renderMediaSlot(page, MODE, isEditing, lang)}
                   </div>`
                 : ""
             }
@@ -199,9 +182,13 @@
       `;
   }
 
-  function renderClosingCtaSlide(page, globalConfig, titles, chrome, isEditing) {
+  function renderClosingCtaSlide(page, globalConfig, titles, chrome, isEditing, lang) {
+    const lblWeb = NS.t ? NS.t("contactWebsite", lang) : "官方网站";
+    const lblEmail = NS.t ? NS.t("contactEmail", lang) : "商务邮箱";
+    const lblPhone = NS.t ? NS.t("contactPhone", lang) : "咨询专线";
+    const qrAlt = NS.t ? NS.t("qrAlt", lang) : "联系二维码";
     return `
-        <section class="ppt-slide" data-layout="closing-cta" data-page-id="${esc(page.id)}">
+        <section class="ppt-slide" data-layout="closing-cta" data-lang="${esc(lang)}" data-page-id="${esc(page.id)}">
           ${chrome.auroraHtml}
           ${chrome.topbarHtml}
           <div class="closing-open-stage">
@@ -232,16 +219,16 @@
                   : ""
               }
               <div class="editorial-spec-line" style="margin-top:12px;gap:32px;">
-                <span class="editorial-spec-item" style="font-size:15.5px;"><span class="editorial-spec-key">官方网站</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "website")}>${esc(globalConfig.website)}</span></span>
-                <span class="editorial-spec-item" style="font-size:15.5px;"><span class="editorial-spec-key">商务邮箱</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "email")}>${esc(globalConfig.email)}</span></span>
-                <span class="editorial-spec-item" style="font-size:15.5px;"><span class="editorial-spec-key">咨询专线</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "phone")}>${esc(globalConfig.phone)}</span></span>
+                <span class="editorial-spec-item" style="font-size:15.5px;"><span class="editorial-spec-key">${esc(lblWeb)}</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "website")}>${esc(globalConfig.website)}</span></span>
+                <span class="editorial-spec-item" style="font-size:15.5px;"><span class="editorial-spec-key">${esc(lblEmail)}</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "email")}>${esc(globalConfig.email)}</span></span>
+                <span class="editorial-spec-item" style="font-size:15.5px;"><span class="editorial-spec-key">${esc(lblPhone)}</span><span class="editorial-spec-val" ${globalEditAttr(isEditing, "phone")}>${esc(globalConfig.phone)}</span></span>
               </div>
             </div>
             ${
               globalConfig.qrCodeUrl
                 ? `<div class="closing-qr-minimal">
                     <div class="qr-architectural-frame">
-                      <img src="${esc(globalConfig.qrCodeUrl)}" alt="联系二维码"/>
+                      <img src="${esc(globalConfig.qrCodeUrl)}" alt="${esc(qrAlt)}"/>
                     </div>
                     <div class="closing-qr-label" ${globalEditAttr(isEditing, "qrCodeLabel")}>${esc(globalConfig.qrCodeLabel)}</div>
                   </div>`
@@ -253,63 +240,13 @@
       `;
   }
 
-  function renderProductCardItem(page, c, ci, isEditing) {
-    const fallbackLogoSvg = PRODUCT_APP_LOGOS[ci % PRODUCT_APP_LOGOS.length];
-    const logoFit = c.logoFit === "contain" ? "contain" : "full";
-    const logoInnerHtml =
-      c.logoUrl && String(c.logoUrl).trim()
-        ? `<img src="${esc(c.logoUrl)}" alt="${esc(c.title || "产品 Logo")}" class="appstore-logo-img"/>`
-        : fallbackLogoSvg;
-    const cleanTag = String(c.tag || "").replace(/^\d+\s*[·•-]\s*/, "").trim() || `核心产品 0${ci + 1}`;
-    const bullets = Array.isArray(c.bullets) ? c.bullets.filter((b) => isEditing || String(b || "").trim()) : [];
-    const bulletsHtml =
-      bullets.length > 0
-        ? `<ul class="product-feature-list">
-                  ${bullets
-                    .map(
-                      (b, bi) => `<li class="product-feature-item">
-                        <span class="product-feature-check" aria-hidden="true"></span>
-                        <span ${editAttr(isEditing, MODE, page.id, `cards.${ci}.bullets.${bi}`)}>${escT(b)}</span>
-                      </li>`
-                    )
-                    .join("")}
-                </ul>`
-        : "";
-    const firstKv = Array.isArray(c.kv) && c.kv.length > 0 ? c.kv[0] : null;
-    const footerStripHtml =
-      firstKv && (firstKv.k || firstKv.v || isEditing)
-        ? `<div class="appstore-footer-strip">
-                  <span class="appstore-footer-key" ${editAttr(isEditing, MODE, page.id, `cards.${ci}.kv.0.k`)}>${esc(
-                    firstKv.k || "核心亮点"
-                  )}</span>
-                  <span class="appstore-footer-val" ${editAttr(isEditing, MODE, page.id, `cards.${ci}.kv.0.v`)}>${esc(
-                    firstKv.v || ""
-                  )}</span>
-                </div>`
-        : "";
-    return `
-            <article class="product-module-card" data-tone="${esc(c.tone || "blue")}">
-              <div class="appstore-card-header">
-                <div class="appstore-logo" data-logo-fit="${esc(logoFit)}" aria-hidden="true">${logoInnerHtml}</div>
-                <div class="appstore-title-group">
-                  <div class="appstore-meta-row">
-                    <span class="appstore-cat-badge" ${editAttr(isEditing, MODE, page.id, `cards.${ci}.tag`)}>${esc(
-                      isEditing ? c.tag || cleanTag : cleanTag
-                    )}</span>
-                    <span class="product-card-num">${String(ci + 1).padStart(2, "0")}</span>
-                  </div>
-                  <h3 class="product-card-title" ${editAttr(isEditing, MODE, page.id, `cards.${ci}.title`)}>${escT(c.title)}</h3>
-                </div>
-              </div>
-              <p class="product-card-body" ${editAttr(isEditing, MODE, page.id, `cards.${ci}.body`)}>${escT(c.body)}</p>
-              ${bulletsHtml}
-              ${footerStripHtml}
-            </article>
-          `;
+  function renderPPTProductCardItem(page, c, ci, isEditing, lang) {
+    return renderProductCardItem(page, c, ci, MODE, isEditing, lang);
   }
 
   function renderPPTSlide(page, pageNumber, totalPages, globalConfig, opts) {
     const isEditing = Boolean(opts && opts.isEditing);
+    const lang = NS.normalizeLang ? NS.normalizeLang((opts && opts.lang) || NS._activeLang) : "zh";
     const titles = resolveTitleBinding(page, globalConfig, MODE, isEditing);
     const numStr = String(pageNumber).padStart(2, "0");
 
@@ -322,11 +259,11 @@
     const footbarHtml = renderSlideFootbar(numStr, totalPages, globalConfig);
 
     if (page.layout === "cover-hero") {
-      return renderCoverHeroSlide(page, globalConfig, titles, auroraHtml, isEditing);
+      return renderCoverHeroSlide(page, globalConfig, titles, auroraHtml, isEditing, lang);
     }
 
     if (page.layout === "closing-cta") {
-      return renderClosingCtaSlide(page, globalConfig, titles, { auroraHtml, topbarHtml, footbarHtml }, isEditing);
+      return renderClosingCtaSlide(page, globalConfig, titles, { auroraHtml, topbarHtml, footbarHtml }, isEditing, lang);
     }
 
     const headingHtml = `
@@ -346,7 +283,7 @@
     if (page.layout === "panoramic-stage") {
       const panoCols = Math.max(1, Math.min(2, (page.cards && page.cards.length) || 2));
       return `
-        <section class="ppt-slide" data-layout="panoramic-stage" data-page-id="${esc(page.id)}">
+        <section class="ppt-slide" data-layout="panoramic-stage" data-lang="${esc(lang)}" data-page-id="${esc(page.id)}">
           ${auroraHtml}
           ${watermarkHtml}
           ${topbarHtml}
@@ -354,13 +291,13 @@
           <div class="panoramic-stage-wrap">
             ${
               page.media && page.media.position !== "none"
-                ? `<div class="panoramic-hero-canvas">${renderMediaSlot(page, MODE, isEditing)}</div>`
+                ? `<div class="panoramic-hero-canvas">${renderMediaSlot(page, MODE, isEditing, lang)}</div>`
                 : ""
             }
             ${metricsHtml}
             ${
               page.cards && page.cards.length > 0
-                ? `<div class="panoramic-bottom-rail" style="--pano-cols:${panoCols};">${renderSlidePointItems(page, isEditing)}</div>`
+                ? `<div class="panoramic-bottom-rail" style="--pano-cols:${panoCols};">${renderSlidePointItems(page, isEditing, lang)}</div>`
                 : ""
             }
           </div>
@@ -372,9 +309,9 @@
 
     if (page.layout === "product-cards") {
       const cardCols = [2, 3, 4].includes(Number(page.columns)) ? Number(page.columns) : 3;
-      const cardsHtml = (page.cards || []).map((c, ci) => renderProductCardItem(page, c, ci, isEditing)).join("");
+      const cardsHtml = (page.cards || []).map((c, ci) => renderPPTProductCardItem(page, c, ci, isEditing, lang)).join("");
       return `
-        <section class="ppt-slide" data-layout="product-cards" data-page-id="${esc(page.id)}">
+        <section class="ppt-slide" data-layout="product-cards" data-lang="${esc(lang)}" data-page-id="${esc(page.id)}">
           ${auroraHtml}
           ${watermarkHtml}
           ${topbarHtml}
@@ -391,14 +328,14 @@
 
     const pointsHtml =
       page.cards && page.cards.length > 0
-        ? `<div class="open-points-grid" style="--card-cols:${page.columns || 1};">${renderSlidePointItems(page, isEditing)}</div>`
+        ? `<div class="open-points-grid" style="--card-cols:${page.columns || 1};">${renderSlidePointItems(page, isEditing, lang)}</div>`
         : "";
-    const partnersHtml = renderPartnerWall(page);
+    const partnersHtml = renderPartnerWall(page, lang);
     const tableHtml = renderTable(page.table, isEditing, MODE, page.id, "comparison-table", "comparison-table-wrap");
     const effectiveMediaPos = (page.media && page.media.position) || "none";
 
     return `
-      <section class="ppt-slide" data-layout="${esc(page.layout)}" data-page-id="${esc(page.id)}">
+      <section class="ppt-slide" data-layout="${esc(page.layout)}" data-lang="${esc(lang)}" data-page-id="${esc(page.id)}">
         ${auroraHtml}
         ${watermarkHtml}
         ${topbarHtml}
@@ -412,7 +349,7 @@
           </div>
           ${
             effectiveMediaPos !== "none"
-              ? `<div class="slide-media-pane">${renderMediaSlot(page, MODE, isEditing)}</div>`
+              ? `<div class="slide-media-pane">${renderMediaSlot(page, MODE, isEditing, lang)}</div>`
               : ""
           }
         </div>

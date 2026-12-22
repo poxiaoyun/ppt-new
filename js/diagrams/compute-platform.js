@@ -146,13 +146,13 @@
       }
     },
 
-    /* 10. 分布式协同调度：Volcano Gang 齐步时序矩阵与空闲休眠回收图 */
+    /* 10. 分布式协同调度：多卡同步时序矩阵与空闲休眠回收图 */
     "volcano-gang-matrix": {
-      name: "多卡齐步批调度时序装填矩阵与空闲休眠波形图",
+      name: "多卡同步批调度时序装填矩阵与空闲休眠波形图",
       render() {
         return wrapArt(`
           <text x="72" y="62" fill="${C_INK}" font-size="15.5" font-weight="700">多机多卡分布式训推时序装填对比（Node 01 ~ Node 04）</text>
-          <text x="72" y="83" fill="${C_MUTED}" font-size="11.8">齐步拉起消除半数节点空等互锁，碎片整理将零散卡槽压实为整机可用块</text>
+          <text x="72" y="83" fill="${C_MUTED}" font-size="11.8">同步拉起消除半数节点空等互锁，碎片整理将零散卡槽压实为整机可用块</text>
 
           <text x="72" y="116" fill="${C_WARN}" font-size="12" font-weight="700">传统调度：部分卡挂起死等 + 跨机碎片闲置（利用率 ~32%）</text>
           <g transform="translate(72, 128)">
@@ -167,7 +167,7 @@
               .join("")}
           </g>
 
-          <text x="476" y="116" fill="${C_PRI}" font-size="12" font-weight="700">破晓石协同编排：多卡齐步启动 + 紧凑无碎片（提效 40%+）</text>
+          <text x="476" y="116" fill="${C_PRI}" font-size="12" font-weight="700">破晓石协同编排：多卡同步启动 + 紧凑无碎片（提效 40%+）</text>
           <g transform="translate(476, 128)">
             ${[0, 1, 2, 3]
               .map(
