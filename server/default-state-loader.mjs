@@ -9,11 +9,17 @@ import vm from "node:vm";
 
 const STATE_RUNTIME_FILES = [
   "js/core.js",
+  "js/i18n.js",
   "js/data/config.js",
   "js/data/ppt-pages-intro.js",
   "js/data/ppt-pages-core.js",
   "js/data/ppt-pages-closing.js",
   "js/data/brochure-pages.js",
+  "js/data/en-config.js",
+  "js/data/en-ppt-pages-intro.js",
+  "js/data/en-ppt-pages-core.js",
+  "js/data/en-ppt-pages-closing.js",
+  "js/data/en-brochure-pages.js",
   "js/draft-storage.js",
   "js/store.js"
 ];

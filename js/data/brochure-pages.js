@@ -83,7 +83,7 @@
       }
     },
 
-    /* WP02 公司介绍 · 十年云原生与信创积淀，打造百 P 集群验证的 */
+    /* WP02 公司介绍 · 十年云原生积淀，打造百 PFLOPS 级验证的中立底座 */
     {
       id: "wp-02",
       chapter: "公司介绍",
@@ -124,52 +124,204 @@
           body: "已在区域大型智算中心、油气能源、钢铁冶金、智慧城市与重点高校规模落地，提供架构规划、国产算力模型调优与商业化运营全套原厂交付保障。"
         }
       ],
+      partners: [
+        {
+          id: "w02-pt1",
+          name: "巴士拉石油公司（BOC）",
+          logoUrl: "assets/customers/basra.png"
+        },
+        {
+          id: "w02-pt2",
+          name: "安东石油",
+          logoUrl: "assets/customers/anton.png"
+        },
+        {
+          id: "w02-pt3",
+          name: "中国移动",
+          logoUrl: "assets/customers/china-mobile.png"
+        },
+        {
+          id: "w02-pt4",
+          name: "NVIDIA",
+          logoUrl: "assets/customers/nvidia.png"
+        },
+        {
+          id: "w02-pt5",
+          name: "中国地震台网中心",
+          logoUrl: "assets/customers/cenc.png"
+        },
+        {
+          id: "w02-pt6",
+          name: "西南财经大学",
+          logoUrl: "assets/customers/swufe.png"
+        },
+        {
+          id: "w02-pt7",
+          name: "西安交通大学",
+          logoUrl: "assets/customers/swjtu.png"
+        },
+        {
+          id: "w02-pt8",
+          name: "达闼机器人",
+          logoUrl: "assets/customers/cloudminds.png"
+        },
+        {
+          id: "w02-pt9",
+          name: "万物智联",
+          logoUrl: "assets/customers/wanwuzhilian.png"
+        }
+      ],
       media: {
         position: "bottom",
-        ratio: 44,
+        ratio: 40,
         sourceType: "diagram",
         diagramId: "dual-cluster-pulse",
         caption: "图 02｜跨双机房 400 卡国产算力池化与月均百亿 Token 生产吞吐实测"
       }
     },
 
-    /* WP03 产品介绍 · 六大产品矩阵与五端门户协同，一套平台建运一体 */
+    /* WP03 产品介绍 · 产品全貌：六大核心产品集成，一套软件交付全栈智算 */
     {
       id: "wp-03",
       chapter: "产品介绍",
-      eyebrow: "03 · PRODUCT LANDSCAPE",
-      title: "六大产品矩阵与五端门户协同，一套平台建运一体",
-      subtitle: "在后端贯通算力调度、云原生开发机、私域模型社区、大模型安全网关与独立结算，在前端清晰分离开发者自服务与运营、财务的全局治理。",
-      lead: "破晓石 RUNE AI 2.0 解决了传统平台“算力不管模型、模型不管网关、网关不管计费”的割裂问题。平台集成 Rune Compute 智算调度引擎、RuneBox 云原生开发机、魔哈（Moha）模型社区与资产仓、AIRouter 大模型安全网关、Billing 独立结算中心与 3D 机房数字孪生六大核心产品；前端拆分为五端独立门户，支持机构级 OEM 品牌定制。",
-      layout: "wp-standard-page",
+      eyebrow: "03 · PRODUCT OVERVIEW",
+      title: "产品全貌：六大核心产品集成，一套软件交付全栈智算",
+      subtitle: "从多元异构算力池化、RuneBox 云原生开发机、私域模型社区到商业化模型网关、独立结算与 3D 机房数字孪生，开箱即用、彼此贯通。",
+      lead: "",
+      layout: "wp-product-cards",
       columns: 2,
-      accentTone: "violet",
+      accentTone: "blue",
       cards: [
         {
           id: "w03-c1",
-          tag: "后端六大产品贯通",
+          tag: "01 · 算力调度引擎",
           tone: "blue",
-          title: "算力调度、云原生开发机、私域社区与网关、结算贯通",
-          body: "模型版本与加密权重在魔哈归档后经节点级 P2P 预热直接挂载至 Rune Compute 与 RuneBox 开发机；推理服务一键注册至 AIRouter，即可获得合规护栏，并由 Billing 自动出账。"
+          logoUrl: "assets/brand/products/rune.svg",
+          logoFit: "contain",
+          title: "Rune Compute 智算调度引擎",
+          body: "屏蔽 NVIDIA 与国产加速卡差异，统一池化管理并提升集群有效算力利用率。",
+          kv: [
+            {
+              k: "核心成效",
+              v: "有效算力利用率提升 40%+"
+            }
+          ],
+          bullets: [
+            "NVIDIA 与华为昇腾、海光 DCU 等异构芯片统一纳管",
+            "多算力资源池精细治理，潮汐借用兼顾保底配额与弹性扩展",
+            "NVIDIA 与昇腾双生态 PD 分离加速及百 GB 模型快速预热"
+          ]
         },
         {
           id: "w03-c2",
-          tag: "前端五门户分治",
+          tag: "02 · 云原生开发机",
+          tone: "emerald",
+          logoUrl: "assets/brand/products/runebox.png",
+          logoFit: "contain",
+          title: "RuneBox 云原生开发机",
+          body: "兼具容器秒级启动与虚拟机级独立系统环境，算法工程师直接上手写代码。",
+          kv: [
+            {
+              k: "核心特色",
+              v: "SSH 直连 · 全盘持久化"
+            }
+          ],
+          bullets: [
+            "VS Code / Cursor / JetBrains / OpenSSH 终端原生直连",
+            "全盘系统与数据持久化，重启、休眠、改配均无损留存",
+            "一键环境快照固化、秒级回滚与跨团队一键克隆"
+          ]
+        },
+        {
+          id: "w03-c3",
+          tag: "03 · 私域 AI 社区",
           tone: "violet",
-          title: "使用侧极简自服务与管理侧全局运营账务互不干扰",
-          body: "Portal 与 Console 服务生态访客与算法研发；BOSS、Billing 独立结算中心与 3D 机房数字孪生分别供平台运营、财务与基础设施团队日常治理使用。"
+          logoUrl: "assets/brand/products/moha.svg",
+          logoFit: "contain",
+          title: "魔哈（Moha）模型社区与资产仓",
+          body: "对标 Hugging Face 的企业内网私域社区，集成四类 AI 资产托管、SDK 工具链、内部社区协作与密文防拷。",
+          kv: [
+            {
+              k: "安全承诺",
+              v: "四类资产托管 · 可用不可拷"
+            }
+          ],
+          bullets: [
+            "模型、数据集、容器镜像与“魔空间（Space）”在线应用统一托管",
+            "Moha Python SDK / CLI 快速拉取与团队讨论评审共享",
+            "密文存储与内存态授权解密，防止核心模型权重外泄"
+          ]
+        },
+        {
+          id: "w03-c4",
+          tag: "04 · 大模型安全网关",
+          tone: "amber",
+          logoUrl: "assets/brand/products/airouter.svg",
+          logoFit: "contain",
+          title: "AIRouter 大模型安全网关",
+          body: "企业级高可用模型路由与商业化运营中枢，兼顾稳定容灾、内容合规与多维变现。",
+          kv: [
+            {
+              k: "商业能力",
+              v: "订阅套餐 · 分级限速 · 卡券核销"
+            }
+          ],
+          bullets: [
+            "多渠道自动故障切换与双向敏感词拦截，保障服务连续性",
+            "支持多维 Token 计量、周期订阅计划与阶梯流量套餐包",
+            "按套餐等级实施分级 RPM/TPM 限速，支持充值券与兑换码全周期核销"
+          ]
+        },
+        {
+          id: "w03-c5",
+          tag: "05 · 独立财务结算",
+          tone: "blue",
+          logoUrl: "assets/brand/products/billing.png",
+          logoFit: "contain",
+          title: "Billing 独立结算中心",
+          body: "替代月底人工导表对账，把底层卡时消耗与上层 Token 计费统一到同一套账簿。",
+          kv: [
+            {
+              k: "账务精度",
+              v: "复式账簿 · 实时可追溯"
+            }
+          ],
+          bullets: [
+            "同一账簿并行支撑卡时租赁、在线 Token 与订阅包月",
+            "支持预付费充值、阶梯折扣、成本分摊与余额自动预警",
+            "财务级明细对账单自动生成，适配内部核算与对外运营"
+          ]
+        },
+        {
+          id: "w03-c6",
+          tag: "06 · 3D 机房运维",
+          tone: "slate",
+          logoUrl: "assets/brand/products/digital-twin.png",
+          logoFit: "contain",
+          title: "3D 机房数字孪生",
+          body: "把三维物理机房与集群运行状态实时对应，硬件台账自动采集，无需人工维护。",
+          kv: [
+            {
+              k: "运维体验",
+              v: "机房 → 机柜 → 整机 → 单卡穿透"
+            }
+          ],
+          bullets: [
+            "四级三维空间穿透，实时掌控单卡温度、功耗与负载热力",
+            "硬件台账与健康度全自动采集，故障卡秒级定位与隔离",
+            "对接多集群全局运营视角，支撑展厅汇报与日常值守"
+          ]
         }
       ],
       media: {
-        position: "top",
+        position: "none",
         ratio: 46,
         sourceType: "diagram",
-        diagramId: "three-engines-iso",
-        caption: "图 03｜异构算力引擎、魔哈私域模型社区与 AIRouter 安全网关核心能力协同模型"
+        diagramId: "three-engines-iso"
       }
     },
 
-    /* WP04 产品介绍 · 控制面与高速推理面解耦，综合拥有成本降低 5 */
+    /* WP04 产品介绍 · 控制面与高速推理面解耦，总拥有成本降低 50%+ */
     {
       id: "wp-04",
       chapter: "产品介绍",
@@ -269,47 +421,11 @@
       }
     },
 
-    /* WP06 核心功能 · 英伟达与昇腾双生态 PD 分离，避免长上下文 */
-    {
-      id: "wp-06",
-      chapter: "核心功能",
-      eyebrow: "06 · DISAGGREGATED PD INFERENCE",
-      title: "NVIDIA 与昇腾双生态 PD 分离，避免阻塞流式输出",
-      subtitle: "同一套机制兼容 NVIDIA（vLLM / SGLang / TensorRT-LLM）与华为昇腾（MindIE / vLLM-Ascend），两类生态均可实现 PD 分池独立扩缩。",
-      lead: "传统单体大模型推理实例将预填充（Prefill）与逐字解码（Decode）混跑在同一批加速卡上，长文档请求涌入时容易导致正在流式输出的会话卡顿。破晓石 RUNE AI 2.0 支持两阶段分池独立编排与 KV-Cache（注意力状态缓存）跨池直传，显著提升高并发吞吐，保持长上下文首字延迟稳定。",
-      layout: "wp-standard-page",
-      columns: 2,
-      accentTone: "violet",
-      cards: [
-        {
-          id: "w06-c1",
-          tag: "双池独立弹性编排",
-          tone: "blue",
-          title: "Prefill 计算密集池与 Decode 访存密集池按业务负载灵活配比",
-          body: "前端由智能前缀缓存（Prefix-Cache）亲和路由统一分发，两池经 RDMA 高速传输 KV-Cache，各自按负载水位独立扩缩，最大化单卡有效吞吐。"
-        },
-        {
-          id: "w06-c2",
-          tag: "多卡推理服务管理",
-          tone: "violet",
-          title: "单工作区可编排 16~32 卡实例，支持 LoRA 热挂载与一键注册网关",
-          body: "通过可视化界面即可完成多机多卡分布式编排、引擎运行参数在线调整、实例健康自愈，并按公开/租户/私有三级可见性一键注册至大模型网关。"
-        }
-      ],
-      media: {
-        position: "top",
-        ratio: 46,
-        sourceType: "diagram",
-        diagramId: "pd-optical-split",
-        caption: "图 06｜智能前缀亲和路由、Prefill/Decode 分池并行与 RDMA KV-Cache 直传链路"
-      }
-    },
-
-    /* WP07 核心功能 · P2P 预热配合 RuneBox，冷启动快  */
+    /* WP07 核心功能 · P2P 预热配合 RuneBox，冷启动快 5~8 倍 */
     {
       id: "wp-07",
       chapter: "核心功能",
-      eyebrow: "07 · P2P DATA WARMUP & RUNEBOX WORKBENCH",
+      eyebrow: "06 · P2P DATA WARMUP & RUNEBOX WORKBENCH",
       title: "节点预热提速 5~8 倍，RuneBox 打通训推全流程",
       subtitle: "从节点级预热缓解存储瓶颈，到 RuneBox 全盘持久化开发机与 50+ 官方验证模板，把环境准备压至分钟级。",
       lead: "针对百亿至千亿参数模型在多计算节点并发拉起时的对象存储带宽瓶颈，平台自研节点级 P2P 星群并发预热机制，将计算节点闲置的本地高速 NVMe 盘转化为分布式只读加速缓存，把冷启动从数十分钟压至分钟级；同时配套 50+ 官方验证应用市场，减少繁琐环境编译。",
@@ -326,10 +442,10 @@
         },
         {
           id: "w07-c2",
-          tag: "RuneBox 与训推一体化",
+          tag: "RuneBox 与应用市场",
           tone: "blue",
-          title: "RuneBox SSH 直连且重启不丢数据，衔接微调与批推理",
-          body: "RuneBox 云原生开发机支持 VS Code / Cursor 等 IDE 通过 SSH 直连、全盘数据持久化与一键环境快照；配套 50+ 官方验证模板贯通数据标注、SFT/LoRA 微调与夜间离线批量推理。"
+          title: "RuneBox SSH 直连且全盘持久化，应用市场贯通全流程",
+          body: "RuneBox 云原生开发机支持 VS Code / Cursor 等 IDE 通过 SSH 直连、全盘数据持久化与一键环境快照；智算应用市场预置 50+ 官方验证模板，贯通数据标注、模型开发、训推评测与云原生生态应用。"
         }
       ],
       media: {
@@ -337,76 +453,148 @@
         ratio: 48,
         sourceType: "diagram",
         diagramId: "p2p-constellation",
-        caption: "图 07｜节点间 P2P 分片互传、全节点一致性校验与本地 NVMe 只读挂载"
+        caption: "图 06｜节点间 P2P 分片互传、全节点一致性校验与本地 NVMe 只读挂载"
       }
     },
 
-    /* WP08 核心功能 · 毫秒级容灾、双向合规与订阅卡券，构建商业级模 */
+    /* WP08 核心功能 · AIRouter 网关全面介绍 */
     {
       id: "wp-08",
       chapter: "核心功能",
-      eyebrow: "08 · AIROUTER GATEWAY & MONETIZATION",
-      title: "毫秒级容灾与双向内容合规，构建可运营的商业级模型网关",
-      subtitle: "统一接入企业内外部大模型调用，兼顾业务高可用 SLA、双向内容合规与订阅套餐商业化运营。",
-      lead: "随着企业应用从单轮对话演进为高频调用外部工具的多步智能体（Agent），缺乏治理的直连调用将带来严重的数据泄密与单点故障风险。AIRouter 以不依赖数据库查询的高速转发面统一兼容 OpenAI 与 Anthropic 协议，构建起企业级大模型流量中枢。",
+      eyebrow: "07 · AIROUTER MODEL GATEWAY",
+      title: "AIRouter 网关：毫秒级容灾、双向合规与商业运营",
+      subtitle: "兼容 OpenAI 与 Anthropic 标准协议，将智能路由容灾、双向内容合规护栏与多维订阅套餐运营融为一体。",
+      lead: "面向企业级智能体（Agent）高并发与多源模型治理场景，AIRouter 大模型安全网关采用不依赖数据库查询的高速转发架构，支持零代码接入私有推理集群与受控外部模型池，在网关层统一提供高可用容灾切换、双向敏感词合规审查、精细化 Token 计量、分级限速与充值卡券核销，让模型调用既安全可控又开箱即可商业运营。",
       layout: "wp-standard-page",
       columns: 2,
       accentTone: "violet",
       cards: [
         {
           id: "w08-c1",
-          tag: "高可用与内容合规",
+          tag: "智能路由与双向合规护栏",
           tone: "violet",
-          title: "多渠道优先级选路容灾 + 双向敏感词实时拦截审计",
-          body: "自动探测上游健康度并在异常时毫秒级无感切换；按租户与 API Key 执行 RPM/TPM 精细流控，对输入与流式输出双向过滤敏感词并全量留痕。"
+          title: "多渠道优先级选路、毫秒级无感容灾与全链路内容安全审计",
+          body: "实时探测上游集群健康度并自动识别视觉、推理、工具调用等能力标签，主渠道拥塞或异常时毫秒级切换至备选池；支持租户与 API Key 级 RPM/TPM 精细限流、IP 白名单、输入提示词与流式输出双向敏感词实时拦截及全量调用日志留痕。",
+          kv: [
+            {
+              k: "协议与性能",
+              v: "兼容 OpenAI / Anthropic 协议 · 转发面无数据库单点瓶颈"
+            }
+          ]
         },
         {
           id: "w08-c2",
-          tag: "订阅套餐与卡券运营",
+          tag: "计量计费与商业化运营",
           tone: "blue",
-          title: "多维 Token 计量、周期订阅套餐、分级限速与充值券核销",
-          body: "支持输入/输出/缓存/思维链精细费率、周期订阅计划与流量套餐包；按套餐等级动态联动 RPM/TPM 限流，并支持批量签发充值券、体验券与兑换码一键核销。"
+          title: "多维 Token 计量、周期订阅套餐、分级限速与充值卡券闭环",
+          body: "按模型精细区分输入、输出、缓存命中与思维链阶梯费率；支持按月/按年订阅计划、弹性流量加油包与多成员共享套餐，按套餐等级自动匹配差异化限速与防透支熔断，并提供体验券、充值券与兑换码批量签发核销，无缝对接 Billing 独立复式账簿出账。",
+          kv: [
+            {
+              k: "抵扣与变现",
+              v: "体验券 → 套餐包 → 订阅额度 → 现金余额自动顺序抵扣"
+            }
+          ]
         }
       ],
       media: {
         position: "top",
-        ratio: 46,
+        ratio: 44,
         sourceType: "diagram",
         diagramId: "gateway-lenses",
-        caption: "图 08｜经过流控与敏感词双重校验的高速智能选路及多源模型供给架构"
+        caption: "图 07｜AIRouter 双安全透镜（限流/合规）与多渠道智能容灾转发架构"
       }
     },
 
-    /* WP09 核心功能 · 魔哈私域社区守护模型“可用不可拷”，三维机房 */
+    /* WP09 核心功能 · 魔哈 AI 社区与资产仓全面介绍 */
     {
       id: "wp-09",
       chapter: "核心功能",
-      eyebrow: "09 · MOHA COMMUNITY VAULT & 3D DIGITAL TWIN",
-      title: "核心资产看得见、管得住：模型可用不可拷，机房一屏穿透",
-      subtitle: "在模型侧以版本化社区与密文防拷守护知识资产，在机房侧以四级三维孪生实现卡级状态可视与秒级预警。",
-      lead: "企业核心的 AI 竞争壁垒在于私有行业语料与精调垂直模型。魔哈（Moha）将开源社区协作体验引入企业内网，统一托管四类 AI 资产并配套 Moha Python SDK / CLI，以密文存储与内存态解密防止权重外流；3D 数字孪生则将底层机房运维升级为四级三维可视。",
+      eyebrow: "08 · MOHA AI COMMUNITY & VAULT",
+      title: "魔哈 AI 社区：四类资产托管、SDK 协作与密文防拷",
+      subtitle: "对标 Hugging Face 的企业内网私域 AI 社区，打通模型、数据集、镜像与魔空间托管、开发者协作与全链路防拷保护。",
+      lead: "企业的核心 AI 资产沉淀在私有行业语料、微调权重与实验谱系中。魔哈（Moha）模型社区与资产仓将开源社区高效的协作体验完整引入企业内网，统一托管四类核心 AI 资产并配套 Python SDK / CLI 工具链与组织讨论评审机制，同时通过全链路密文存储与推理内存态即时解密，守护高价值行业模型“可用不可拷”。",
       layout: "wp-standard-page",
       columns: 2,
       accentTone: "emerald",
       cards: [
         {
           id: "w09-c1",
-          tag: "魔哈社区与密文防拷",
-          tone: "emerald",
-          title: "四类 AI 资产与 SDK 协作 + 内存态即时解密防拷",
-          body: "统一托管模型、数据集、容器镜像与“魔空间（Space）”交互应用，配套 Moha SDK 一行代码高速拉取与社区评审；加密模型从落盘到分发全程保持密文，仅在授权推理容器启动瞬间于内存态解密运行。"
+          tag: "四类资产与内网开发者社区",
+          tone: "violet",
+          title: "模型、数据集、镜像与魔空间统一治理，Moha SDK 高速接入",
+          body: "一站托管大语言/多模态模型权重（含昇腾量化权重）、训练评测数据集、OCI 容器镜像及“魔空间（Space）”免部署 Gradio / Streamlit 在线演示应用；提供 Moha Python SDK 与 CLI 支持分片断点续传与本地加速缓存，内置模型卡片文档、讨论区、评审点赞与跨部门组织权限。",
+          kv: [
+            {
+              k: "开发体验",
+              v: "一行 Moha SDK 代码拉取资产 · 支持定时同步外部开源社区"
+            }
+          ]
         },
         {
           id: "w09-c2",
-          tag: "3D 机房数字孪生",
-          tone: "blue",
-          title: "机房—机柜—整机—加速卡四级三维穿透与秒级预警",
-          body: "硬件台账与核心利用率、HBM 带宽、整机功耗、最高温度统一由平台采集代理自动采集，无需人工维护台账；加速卡掉线或过热时，多通道分级告警秒级定位至机柜槽位。"
+          tag: "资产血缘与全链路密文防拷",
+          tone: "emerald",
+          title: "版本冻结与模型谱系可追溯，内存态授权解密防止核心权重外泄",
+          body: "完整记录基座模型、微调实验、量化压缩与数据集的血缘谱系并支持不可变版本冻结；高价值行业模型从落盘存储到网络分发全程保持密文状态，运维或外包人员接触硬盘亦无法拷走复用，仅授权推理容器在启动瞬间于内存态即时解密运行。",
+          kv: [
+            {
+              k: "安全承诺",
+              v: "磁盘不留明文权重 · 守护核心行业模型知识产权"
+            }
+          ]
         }
       ],
       media: {
         position: "bottom",
-        ratio: 46,
+        ratio: 44,
+        sourceType: "diagram",
+        diagramId: "moha-community-hub",
+        caption: "图 08｜魔哈（Moha）四类 AI 资产托管、魔空间演示、SDK 接入与组织协作全景"
+      }
+    },
+
+    /* WP09-TWIN 核心功能 · 3D 机房数字孪生全面介绍 */
+    {
+      id: "wp-09-twin",
+      chapter: "核心功能",
+      eyebrow: "09 · 3D DIGITAL TWIN TELEMETRY",
+      title: "3D 机房数字孪生：物理集群实时映射，单卡一屏穿透",
+      subtitle: "将底层物理机房与受管逻辑算力集群一一对应，实现硬件台账全自动采集、四级空间穿透巡检与卡级异常秒级定位。",
+      lead: "面对百卡至千卡规模的多品牌异构机房，传统表格监控难以直观定位物理机柜槽位与局部散热瓶颈。破晓石 3D 机房数字孪生面向每个受管算力集群自动程序化生成独立三维数字机房，无需人工维护硬件台账，让基础设施与运维团队在一屏之内完成从全局机房巡检到单张加速卡实时健康度诊断的穿透式治理。",
+      layout: "wp-standard-page",
+      columns: 2,
+      accentTone: "blue",
+      cards: [
+        {
+          id: "w09t-c1",
+          tag: "四级三维空间穿透",
+          tone: "blue",
+          title: "自动生成“机房—机柜—整机—加速卡”四级三维数字机房",
+          body: "受管集群自动映射为三维物理机房与机柜布局，硬件台账与拓扑关系由采集代理全自动同步；运维人员可在三维空间自由漫游巡检，点击任意机柜与服务器节点即可逐级下钻，实时查看处理器、加速卡槽位、电源模块与风扇运行状态。",
+          kv: [
+            {
+              k: "运维效率",
+              v: "硬件台账零人工维护 · 兼顾展厅大屏汇报与日常值守"
+            }
+          ]
+        },
+        {
+          id: "w09t-c2",
+          tag: "多芯归一化遥测与秒级预警",
+          tone: "emerald",
+          title: "单卡负载、HBM 带宽、功耗与温度秒级监控，故障精准定位到槽位",
+          body: "统一口径归一化 NVIDIA 与华为昇腾、海光等异构加速卡遥测曲线，实时监测核心利用率、显存/HBM 带宽、整机功耗与最高温度热力分布；结合容器流式日志与多通道分级告警规则，在掉卡、显存 ECC 异常或局部过热时秒级预警并直接高亮定位故障槽位。",
+          kv: [
+            {
+              k: "告警闭环",
+              v: "卡级实时遥测 + 故障卡秒级定位隔离，保障 7×24 稳定运行"
+            }
+          ]
+        }
+      ],
+      media: {
+        position: "top",
+        ratio: 44,
         sourceType: "diagram",
         diagramId: "digital-twin-telemetry",
         caption: "图 09｜机房—机柜—整机—加速卡四级三维空间穿透与卡级遥测分级预警联动"
@@ -463,39 +651,51 @@
       }
     },
 
-    /* WP11 商业模式 · 独立复式账簿贯通卡时与 Token，按卡阶梯 */
+    /* WP11 商业模式 · 按加速卡规模阶梯授权，支持 OEM 定制与生态联合开发 */
     {
       id: "wp-11",
       chapter: "商业模式",
-      eyebrow: "11 · COMMERCIAL MODEL & LICENSING",
-      title: "独立复式账簿贯通卡时与 Token，按卡阶梯授权灵活起步",
-      subtitle: "为客户提供对外商业收费与对内核算的财务账簿，并针对不同规模集群提供模块化授权与合作模式。",
-      lead: "破晓石 RUNE AI 2.0 将 Billing 独立结算中心定位为平台级核心应用，以复式资金账簿替代传统智算中心月底人工导表对账的低效做法；同时面向客户提供按加速卡规模阶梯计价的授权模式，以及机构级 OEM 深度定制与生态联合开发。",
+      eyebrow: "11 · BUSINESS MODEL & COOPERATION",
+      title: "按加速卡规模阶梯授权，支持 OEM 定制与生态联合开发",
+      subtitle: "针对不同规模算力中心与政企客户的建设阶段，提供按加速卡数量阶梯计价和多种合作模式。",
+      lead: "破晓石 RUNE AI 2.0 面向不同建设体量的算力中心、政企专有云与生态伙伴，摒弃硬件强绑定或黑盒收费方式：一方面按实际纳管 GPU / 加速卡规模与选购模块透明阶梯授权，支持先做免费内网 POC 验证并平滑扩容；另一方面提供机构级 OEM 深度定制、行业专版联合研发与一体机生态合作，陪伴客户从百卡起步演进至千卡运营。",
       layout: "wp-standard-page",
       columns: 2,
       accentTone: "amber",
       cards: [
         {
           id: "w11-c1",
-          tag: "内置计费系统（对外创收 · 对内核算）",
+          tag: "按 GPU 数量阶梯授权",
           tone: "blue",
-          title: "跨服务价格规则、预付费/政企授信与自动化财务对账",
-          body: "统一编排智算容器卡时、网关输入/输出/缓存/思维链 Token 与周期套餐包定价；支持优惠卡券核销、政企授信、欠费自动熔断与恢复及 ERP 对账单导出。"
+          title: "以纳管 GPU / 加速卡数量透明计价，按需选配模块并平滑扩容",
+          body: "按实际纳管的加速卡规模阶梯授权，可按需选择智算调度、RuneBox、魔哈社区、AIRouter 网关、Billing 结算与 3D 数字孪生模块；兼容年度订阅或永久买断，支持先做免费 POC（概念验证）验证，同一架构可从百卡平滑扩展至千卡集群。",
+          kv: [
+            {
+              k: "起步方式",
+              v: "按卡透明阶梯计价 · 支持免费 POC 验证与订阅/买断"
+            }
+          ]
         },
         {
           id: "w11-c2",
-          tag: "按卡阶梯授权（客户按需选购模块）",
+          tag: "深度定制与合作开发",
           tone: "emerald",
-          title: "按加速卡数量阶梯授权，支持 OEM 深度定制与联合开发",
-          body: "按实际纳管 GPU/加速卡规模与所选功能模块签发离线许可，支持年度订阅或永久买断；并提供机构级 OEM 品牌定制、财务认证对接与一体机联合运营。"
+          title: "支持机构级 OEM 深度定制、行业专版交付与生态联合开发",
+          body: "面向大型政企、算力运营商与国产硬件伙伴，提供全栈五端品牌 OEM 深度定制、现有认证/财务系统对接、专属功能联合研发，以及训推一体机预装与智算中心联合运营等合作模式。",
+          kv: [
+            {
+              k: "生态合作",
+              v: "机构级 OEM 定制 · 一体机预装 · 区域智算联合运营"
+            }
+          ]
         }
       ],
       media: {
         position: "bottom",
-        ratio: 48,
+        ratio: 46,
         sourceType: "diagram",
-        diagramId: "billing-dual-stream",
-        caption: "图 11｜算力卡时与网关 Token 双计量流汇聚至独立复式资金账簿的结算流程"
+        diagramId: "commercial-cooperation-models",
+        caption: "图 11｜按 GPU 数量阶梯授权、机构级 OEM 深度定制与生态联合开发商业合作模式"
       }
     },
 

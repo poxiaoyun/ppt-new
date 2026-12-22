@@ -57,6 +57,21 @@
     "封底"
   ];
 
+  NS.CHAPTER_OPTIONS_BY_LANG = {
+    zh: NS.CHAPTER_OPTIONS,
+    en: [
+      "Cover",
+      "Industry Context",
+      "Company Profile",
+      "Product Overview",
+      "Core Capabilities",
+      "Solutions",
+      "Business Model",
+      "Customer Cases",
+      "Closing"
+    ]
+  };
+
   NS.LAYOUT_OPTIONS = {
     ppt: [
       { id: "cover-hero", name: "画廊封面（核心主张 + 双支撑主线 + 右侧无框光棱雕塑）" },
@@ -68,6 +83,7 @@
     ],
     brochure: [
       { id: "wp-cover-page", name: "白皮书独立出版封面（全出血背景图 + 标题 + 副标题 + 简短说明）" },
+      { id: "wp-product-cards", name: "白皮书产品卡片矩阵（核心主张 + 2×3 六大产品能力卡片）" },
       { id: "wp-masthead-page", name: "白皮书首屏刊头页（双线书刊头 + 深度导语 + ≤2 论点 + 插画）" },
       { id: "wp-standard-page", name: "白皮书深度专题页（1 个核心观点 + 叙事长文 + ≤2 论点 + 插画）" },
       { id: "wp-matrix-page", name: "白皮书架构对比页（立体架构图 + 无框三线对比表）" },
@@ -172,6 +188,10 @@
   const PPT_SECTION_ORDER = ["intro", "core", "closing"];
   let brochurePageDefs = [];
 
+  const localeGlobalConfigs = {};
+  const localePptSections = {};
+  const localeBrochureDefs = {};
+
   function registerPptSection(key, pages) {
     pptSections[key] = pages.map(definePage);
   }
@@ -180,13 +200,54 @@
     brochurePageDefs = pages.map(definePage);
   }
 
-  function createDefaultState() {
-    const pptPages = PPT_SECTION_ORDER.flatMap((key) => pptSections[key] || []);
+  function registerLocaleGlobalConfig(lang, config) {
+    localeGlobalConfigs[lang] = deepClone(config);
+  }
+
+  function registerLocalePptSection(lang, key, pages) {
+    localePptSections[lang] = localePptSections[lang] || {};
+    localePptSections[lang][key] = pages.map(definePage);
+  }
+
+  function registerLocaleBrochurePages(lang, pages) {
+    localeBrochureDefs[lang] = pages.map(definePage);
+  }
+
+  function buildLocaleBundle(lang, fallback) {
+    const sections = localePptSections[lang] || {};
+    const pptList = PPT_SECTION_ORDER.flatMap((key) => sections[key] || []);
+    const brochureList = localeBrochureDefs[lang] || [];
+    const gc = localeGlobalConfigs[lang] || {};
     return {
-      schemaVersion: 1,
+      globalConfig: deepClone({
+        ...DEFAULT_GLOBAL_CONFIG,
+        ...gc,
+        customColors: {
+          ...DEFAULT_GLOBAL_CONFIG.customColors,
+          ...(gc.customColors || {})
+        }
+      }),
+      pptPages: deepClone(pptList.length > 0 ? pptList : fallback.pptPages),
+      brochurePages: deepClone(brochureList.length > 0 ? brochureList : fallback.brochurePages)
+    };
+  }
+
+  function createDefaultState() {
+    const pptPages = deepClone(PPT_SECTION_ORDER.flatMap((key) => pptSections[key] || []));
+    const brochurePages = deepClone(brochurePageDefs);
+    const baseBundle = {
       globalConfig: deepClone(DEFAULT_GLOBAL_CONFIG),
-      pptPages: deepClone(pptPages),
-      brochurePages: deepClone(brochurePageDefs)
+      pptPages,
+      brochurePages
+    };
+    return {
+      schemaVersion: 2,
+      globalConfig: baseBundle.globalConfig,
+      pptPages: baseBundle.pptPages,
+      brochurePages: baseBundle.brochurePages,
+      locales: {
+        en: buildLocaleBundle("en", baseBundle)
+      }
     };
   }
 
@@ -194,7 +255,10 @@
     definePage,
     defineCard,
     registerPptSection,
-    registerBrochurePages
+    registerBrochurePages,
+    registerLocaleGlobalConfig,
+    registerLocalePptSection,
+    registerLocaleBrochurePages
   };
   NS.createDefaultState = createDefaultState;
 });

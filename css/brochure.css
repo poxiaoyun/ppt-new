@@ -683,6 +683,216 @@ body.is-editing .brochure-page.is-selected-page {
   display: block;
 }
 
+/* ==========================================================================
+   白皮书产品全貌卡片矩阵 (wp-product-cards) —— A4 纵向 2×3 App Store 精选卡矩阵
+   ========================================================================== */
+.brochure-page[data-layout="wp-product-cards"] {
+  padding: 32px 42px 24px;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .wp-header {
+  margin-bottom: 12px;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .wp-heading {
+  margin-bottom: 12px;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .wp-title {
+  font-size: 21.5px;
+  line-height: 1.28;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .wp-subtitle {
+  font-size: 11.4px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+.wp-product-cards-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.wp-product-cards-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--card-cols, 2), minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 15px 16px;
+  align-items: stretch;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .product-module-card {
+  border-radius: 16px;
+  padding: 17px 18px 15px;
+  gap: 10px;
+  box-shadow:
+    0 1px 4px rgba(15, 23, 42, 0.025),
+    0 10px 24px -14px rgba(15, 23, 42, 0.085);
+}
+
+.brochure-page[data-layout="wp-product-cards"] .product-module-card::after {
+  top: -26px;
+  right: -26px;
+  width: 112px;
+  height: 112px;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .appstore-card-header {
+  gap: 12px;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .appstore-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  box-shadow:
+    0 6px 16px -6px rgba(15, 23, 42, 0.2),
+    0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.brochure-page[data-layout="wp-product-cards"] .appstore-logo[data-logo-fit="contain"] {
+  padding: 5.5px;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .appstore-title-group {
+  gap: 5px;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .appstore-cat-badge {
+  height: 20px;
+  padding: 0 9px;
+  font-size: 10.4px;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .product-card-num {
+  font-size: 10.5px;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .product-card-title {
+  font-size: 16px;
+  line-height: 1.24;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .product-card-body {
+  font-size: 11.8px;
+  line-height: 1.5;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .product-feature-list {
+  padding-top: 10px;
+  gap: 6.5px;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .product-feature-item {
+  gap: 7.5px;
+  font-size: 11.2px;
+  line-height: 1.46;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .product-feature-check {
+  width: 5px;
+  height: 5px;
+  transform: translateY(-1.5px);
+}
+
+.brochure-page[data-layout="wp-product-cards"] .appstore-footer-strip {
+  padding: 8px 12px;
+  border-radius: 10px;
+  gap: 8px;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .appstore-footer-key {
+  font-size: 10.4px;
+}
+
+.brochure-page[data-layout="wp-product-cards"] .appstore-footer-val {
+  font-size: 11.2px;
+}
+
+/* 白皮书客户与生态伙伴墙（A4 紧凑 3×3 无框标识网格，贴合页脚不挤压插画） */
+.brochure-page .partner-wall {
+  flex-shrink: 0;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  padding-top: 10px;
+  gap: 8px;
+  border-top: 1px solid var(--rule-ink);
+}
+
+.brochure-page .partner-wall-label {
+  font-size: 9.8px;
+  letter-spacing: 0.14em;
+}
+
+.brochure-page .partner-wall-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 18px;
+}
+
+.brochure-page .partner-wall-item {
+  height: 26px;
+}
+
+.brochure-page .partner-wall-item img {
+  max-height: 23px;
+}
+
+.brochure-page:has(.partner-wall) .wp-body[data-media-pos="bottom"] .wp-media-pane {
+  min-height: 150px;
+}
+
+/* 英文版白皮书排版自适应：微调标题、导语与要点字号，保障全 13 页 A4 严格零溢出 */
+.brochure-page[data-lang="en"] .wp-cover-title {
+  font-size: 33px;
+  line-height: 1.18;
+}
+
+.brochure-page[data-lang="en"] .wp-title {
+  font-size: 21px;
+  line-height: 1.24;
+}
+
+.brochure-page[data-lang="en"] .wp-subtitle {
+  font-size: 11.4px;
+  line-height: 1.46;
+}
+
+.brochure-page[data-lang="en"] .wp-lead {
+  font-size: 10.9px;
+  line-height: 1.5;
+}
+
+.brochure-page[data-lang="en"] .wp-point-title {
+  font-size: 12.2px;
+  line-height: 1.32;
+}
+
+.brochure-page[data-lang="en"] .wp-point-body {
+  font-size: 10.4px;
+  line-height: 1.45;
+}
+
+.brochure-page[data-lang="en"] .wp-metric-val {
+  font-size: 23px;
+}
+
+.brochure-page[data-lang="en"][data-layout="wp-product-cards"] .product-card-body {
+  font-size: 11.2px;
+  line-height: 1.44;
+}
+
+.brochure-page[data-lang="en"][data-layout="wp-product-cards"] .product-feature-item {
+  font-size: 10.6px;
+  line-height: 1.4;
+}
+
 .wp-footer {
   margin-top: auto;
   padding-top: 8px;

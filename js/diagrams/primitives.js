@@ -398,22 +398,30 @@
     registerDiagrams
   };
 
-  NS.renderDiagram = function renderDiagram(diagramId) {
+  NS.renderDiagram = function renderDiagram(diagramId, lang) {
     const resolvedId = DIAGRAMS[diagramId] ? diagramId : ALIASES[diagramId] || "hero-prism";
     const rawSvg = DIAGRAMS[resolvedId].render();
     const tightVb = TIGHT_VIEWBOX[resolvedId];
-    if (!tightVb) return rawSvg;
-    return rawSvg.replace('viewBox="0 0 900 560"', `viewBox="${tightVb}"`);
+    let outSvg = tightVb ? rawSvg.replace('viewBox="0 0 900 560"', `viewBox="${tightVb}"`) : rawSvg;
+    const effectiveLang = NS.normalizeLang ? NS.normalizeLang(lang || NS._activeLang) : lang || "zh";
+    if (effectiveLang === "en" && typeof NS.localizeDiagramSvg === "function") {
+      outSvg = NS.localizeDiagramSvg(resolvedId, outSvg);
+    }
+    return outSvg;
   };
 
-  NS.getDiagramCatalog = function getDiagramCatalog() {
+  NS.getDiagramCatalog = function getDiagramCatalog(lang) {
+    const effectiveLang = NS.normalizeLang ? NS.normalizeLang(lang || NS._activeLang) : lang || "zh";
     const orderedIds = [
       ...DIAGRAM_ORDER.filter((id) => Boolean(DIAGRAMS[id])),
       ...Object.keys(DIAGRAMS).filter((id) => !DIAGRAM_ORDER.includes(id))
     ];
     return orderedIds.map((id) => ({
       id,
-      name: DIAGRAMS[id].name
+      name:
+        effectiveLang === "en" && typeof NS.getDiagramEnglishName === "function"
+          ? NS.getDiagramEnglishName(id, DIAGRAMS[id].name)
+          : DIAGRAMS[id].name
     }));
   };
 });

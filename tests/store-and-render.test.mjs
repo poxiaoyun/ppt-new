@@ -77,9 +77,10 @@ test("章节结构与本地静态素材完整性契约", () => {
   assert.equal(state.pptPages.length, 26);
   assert.equal(state.brochurePages.length, 13);
 
-  /* 单页观点聚焦不变量：product-cards 产品能力矩阵允许 ≤6 张卡片，其余叙事页严格 ≤2 个论点 */
+  /* 单页观点聚焦不变量：product-cards / wp-product-cards 产品能力矩阵允许 ≤6 张卡片，其余叙事页严格 ≤2 个论点 */
   for (const p of [...state.pptPages, ...state.brochurePages]) {
-    const maxCards = p.layout === "product-cards" ? 6 : p.layout === "cover-hero" ? 4 : 2;
+    const maxCards =
+      p.layout === "product-cards" || p.layout === "wp-product-cards" ? 6 : p.layout === "cover-hero" ? 4 : 2;
     assert.ok(p.title && p.title.trim().length > 0, `页面 ${p.id} 缺少核心观点主标题`);
     assert.ok(
       p.title.trim().length <= 28,
@@ -126,6 +127,12 @@ test("章节结构与本地静态素材完整性契约", () => {
         if (c && c.logoUrl) {
           const logoPath = path.join(ROOT, c.logoUrl);
           assert.ok(fs.existsSync(logoPath), `页面 ${p.id} 卡片 ${c.id} 引用的产品 Logo 不存在: ${c.logoUrl}`);
+        }
+      }
+      for (const pt of p.partners || []) {
+        if (pt && pt.logoUrl) {
+          const ptPath = path.join(ROOT, pt.logoUrl);
+          assert.ok(fs.existsSync(ptPath), `页面 ${p.id} 伙伴 ${pt.id} 引用的客户 Logo 不存在: ${pt.logoUrl}`);
         }
       }
     }
@@ -324,6 +331,32 @@ test("产品卡片矩阵版式渲染与整体架构防透方案契约", () => {
   assert.equal(overviewHtml.includes("content-card"), false);
   assert.equal(overviewHtml.includes("kv-pill"), false);
 
+  /* 白皮书第 4 页产品全貌卡片矩阵版式契约（2×3 六大产品卡片） */
+  const wpOverview = st.brochurePages[3];
+  assert.equal(wpOverview.id, "wp-03");
+  assert.equal(wpOverview.layout, "wp-product-cards");
+  assert.equal(wpOverview.cards.length, 6);
+  const wpOverviewHtml = PXS.renderBrochurePage(wpOverview, 4, st.brochurePages.length, st.globalConfig, {
+    isEditing: true
+  });
+  assert.ok(wpOverviewHtml.includes('data-layout="wp-product-cards"'));
+  assert.equal((wpOverviewHtml.match(/class="product-module-card"/g) || []).length, 6);
+  assert.equal((wpOverviewHtml.match(/class="appstore-logo-img"/g) || []).length, 6);
+  assert.equal((wpOverviewHtml.match(/class="appstore-footer-strip"/g) || []).length, 6);
+  assert.ok(wpOverviewHtml.includes('data-edit-path="cards.0.bullets.0"'));
+  assert.equal(wpOverviewHtml.includes("content-card"), false);
+  assert.equal(wpOverviewHtml.includes("kv-pill"), false);
+
+  /* 白皮书第 3 页公司介绍页包含 9 家客户与生态伙伴 Logo 墙 */
+  const wpCompany = st.brochurePages[2];
+  assert.equal(wpCompany.id, "wp-02");
+  assert.equal(wpCompany.partners.length, 9);
+  const wpCompanyHtml = PXS.renderBrochurePage(wpCompany, 3, st.brochurePages.length, st.globalConfig, {
+    isEditing: false
+  });
+  assert.ok(wpCompanyHtml.includes("已服务客户与生态伙伴"));
+  assert.equal((wpCompanyHtml.match(/class="partner-wall-item"/g) || []).length, 9);
+
   /* 整体架构页与 3D/平面分层架构图面向外部汇报，不泄露底层技术栈与实现细节词 */
   const archPage = store.getPage("ppt", "ppt-08");
   const archHtml = PXS.renderPPTSlide(archPage, 8, st.pptPages.length, st.globalConfig, { isEditing: false });
@@ -396,4 +429,42 @@ test("全量 26 页 PPT 与 13 页白皮书彩页渲染无噪点与视觉文案�
     const vw = Number(vbMatch[1].trim().split(/\s+/)[2]);
     assert.ok(vw >= 790 && vw <= 910, `矢量图 ${d.id} 光学视口宽度 ${vw} 超出统一标尺区间 [790, 910]`);
   }
+});
+
+test("双语切换契约：英文 26 页 PPT、13 页白皮书及 24 幅 SVG 完整无残留中文", () => {
+  const { PXS } = loadRuntime();
+  const store = PXS.createStore(undefined, "en");
+  assert.equal(store.getLang(), "en");
+
+  const enGc = store.getGlobalConfig("en");
+  const enPpt = store.getPages("ppt", "en");
+  const enWp = store.getPages("brochure", "en");
+  assert.equal(enPpt.length, 26);
+  assert.equal(enWp.length, 13);
+  assert.equal(enGc.brandName, "Poxiaoshi");
+
+  const stripComments = (s) => s.replace(/<!--[\s\S]*?-->/g, "");
+  enPpt.forEach((p, idx) => {
+    const html = stripComments(PXS.renderPPTSlide(p, idx + 1, enPpt.length, enGc, { isEditing: false, lang: "en" }));
+    assert.ok(html.includes('data-lang="en"'), `英文 PPT ${p.id} 缺少 data-lang="en"`);
+    assert.equal(/[\u4e00-\u9fff]/.test(html), false, `英文 PPT ${p.id} 残留中文可见文本`);
+  });
+
+  enWp.forEach((p, idx) => {
+    const html = stripComments(PXS.renderBrochurePage(p, idx + 1, enWp.length, enGc, { isEditing: false, lang: "en" }));
+    assert.ok(html.includes('data-lang="en"'), `英文白皮书 ${p.id} 缺少 data-lang="en"`);
+    assert.equal(/[\u4e00-\u9fff]/.test(html), false, `英文白皮书 ${p.id} 残留中文可见文本`);
+  });
+
+  for (const d of PXS.getDiagramCatalog("en")) {
+    const svg = stripComments(PXS.renderDiagram(d.id, "en"));
+    assert.equal(/[\u4e00-\u9fff]/.test(svg), false, `英文 SVG ${d.id} 残留中文可见文本`);
+  }
+
+  /* 切换语言后共享主题字段联动，独立文案互不污染 */
+  store.updateGlobal({ brandName: "Poxiaoshi Global" });
+  assert.equal(store.getGlobalConfig("en").brandName, "Poxiaoshi Global");
+  assert.equal(store.getGlobalConfig("zh").brandName, "破晓石科技");
+  store.setLang("zh");
+  assert.equal(store.getGlobalConfig().brandName, "破晓石科技");
 });

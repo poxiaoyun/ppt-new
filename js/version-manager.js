@@ -70,12 +70,15 @@
         selectEl.hidden = true;
         return;
       }
+      const lang = typeof store.getLang === "function" ? store.getLang() : "zh";
+      const prefix = typeof NS.t === "function" ? NS.t("versionPrefix", lang) : "版本：";
+      const latestSuffix = typeof NS.t === "function" ? NS.t("versionLatestSuffix", lang) : "（最新）";
       selectEl.hidden = false;
       selectEl.innerHTML = versions
         .map(
           (v) =>
-            `<option value="${esc(v.id)}" ${v.id === currentVersionId ? "selected" : ""}>版本：${esc(v.version)}${
-              v.isDefault ? "（最新）" : ""
+            `<option value="${esc(v.id)}" ${v.id === currentVersionId ? "selected" : ""}>${esc(prefix)}${esc(v.version)}${
+              v.isDefault ? esc(latestSuffix) : ""
             }</option>`
         )
         .join("");
@@ -121,6 +124,11 @@
         }
 
         await loadVersionByRef(target, true);
+        if (typeof store.subscribe === "function") {
+          store.subscribe((_state, reason) => {
+            if (reason === "lang-change") renderSelect();
+          });
+        }
         if (selectEl) {
           selectEl.addEventListener("change", async (e) => {
             try {

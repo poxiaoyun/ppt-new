@@ -122,73 +122,127 @@
     };
   }
 
-  function normalizeState(rawState) {
-    const base = NS.createDefaultState();
-    if (!rawState || typeof rawState !== "object") {
-      return base;
-    }
+  const SHARED_GLOBAL_KEYS = [
+    "logoUrl",
+    "qrCodeUrl",
+    "themePreset",
+    "customColors",
+    "showHeaderBrand",
+    "showFooterMeta",
+    "showPageNumber",
+    "website",
+    "email",
+    "phone"
+  ];
 
-    const gc = rawState.globalConfig && typeof rawState.globalConfig === "object" ? rawState.globalConfig : {};
+  function normalizeLocaleBundle(rawBundle, baseBundle) {
+    const src = rawBundle && typeof rawBundle === "object" ? rawBundle : {};
+    const gc = src.globalConfig && typeof src.globalConfig === "object" ? src.globalConfig : {};
     const cc = gc.customColors && typeof gc.customColors === "object" ? gc.customColors : {};
 
     const mergedGlobal = {
-      ...base.globalConfig,
+      ...baseBundle.globalConfig,
       ...gc,
       customColors: {
-        ...base.globalConfig.customColors,
+        ...baseBundle.globalConfig.customColors,
         ...cc
       }
     };
 
     const pptPages =
-      Array.isArray(rawState.pptPages) && rawState.pptPages.length > 0
-        ? rawState.pptPages.map((p, idx) => normalizePage(p, idx, "ppt"))
-        : base.pptPages;
+      Array.isArray(src.pptPages) && src.pptPages.length > 0
+        ? src.pptPages.map((p, idx) => normalizePage(p, idx, "ppt"))
+        : baseBundle.pptPages;
 
     const brochurePages =
-      Array.isArray(rawState.brochurePages) && rawState.brochurePages.length > 0
-        ? rawState.brochurePages.map((p, idx) => normalizePage(p, idx, "brochure"))
-        : base.brochurePages;
+      Array.isArray(src.brochurePages) && src.brochurePages.length > 0
+        ? src.brochurePages.map((p, idx) => normalizePage(p, idx, "brochure"))
+        : baseBundle.brochurePages;
 
     return {
-      schemaVersion: 1,
       globalConfig: mergedGlobal,
       pptPages,
       brochurePages
     };
   }
 
-  function createBlankPage(mode, index, id) {
+  function normalizeState(rawState) {
+    const base = NS.createDefaultState();
+    if (!rawState || typeof rawState !== "object") {
+      return base;
+    }
+
+    const zhBundle = normalizeLocaleBundle(rawState, base);
+    const rawEn = rawState.locales && typeof rawState.locales === "object" ? rawState.locales.en : null;
+    const baseEn = (base.locales && base.locales.en) || base;
+    const enBundle = normalizeLocaleBundle(rawEn, baseEn);
+
+    /* 历史单语快照补齐英文时，同步已有的品牌视觉与主题配置 */
+    if (!rawEn) {
+      for (const k of SHARED_GLOBAL_KEYS) {
+        if (zhBundle.globalConfig[k] !== undefined) {
+          enBundle.globalConfig[k] = deepClone(zhBundle.globalConfig[k]);
+        }
+      }
+    }
+
+    return {
+      schemaVersion: 2,
+      globalConfig: zhBundle.globalConfig,
+      pptPages: zhBundle.pptPages,
+      brochurePages: zhBundle.brochurePages,
+      locales: {
+        en: enBundle
+      }
+    };
+  }
+
+  function createBlankPage(mode, index, id, lang) {
     const isBrochure = mode === "brochure";
+    const isEn = lang === "en";
     return normalizePage(
       {
         id,
-        chapter: "核心功能",
-        eyebrow: isBrochure ? "NEW SECTION · 新增白皮书章节" : "CORE TOPIC · 新增专题页",
-        title: "在此输入结论式主标题（点击可直接编辑）",
-        subtitle: "补充 1~2 句支撑观点或核心业务收益描述。",
+        chapter: isEn ? "Core Capabilities" : "核心功能",
+        eyebrow: isEn
+          ? isBrochure
+            ? "NEW SECTION · WHITEPAPER TOPIC"
+            : "CORE TOPIC · NEW SLIDE"
+          : isBrochure
+          ? "NEW SECTION · 新增白皮书章节"
+          : "CORE TOPIC · 新增专题页",
+        title: isEn ? "Enter Headline Conclusion Here" : "在此输入结论式主标题（点击可直接编辑）",
+        subtitle: isEn
+          ? "Add 1–2 concise sentences explaining key business value."
+          : "补充 1~2 句支撑观点或核心业务收益描述。",
         lead: isBrochure
-          ? "在此填写白皮书精读导语段落，脱离现场演讲亦可清晰传达架构设计与业务价值。"
+          ? isEn
+            ? "Enter whitepaper lead summary so readers grasp the architecture and value independently."
+            : "在此填写白皮书精读导语段落，脱离现场演讲亦可清晰传达架构设计与业务价值。"
           : "",
         layout: isBrochure ? "wp-standard-page" : "split-feature",
         columns: 2,
         cards: [
           {
             id: uid("card"),
-            tag: "核心亮点 01",
+            tag: isEn ? "Highlight 01" : "核心亮点 01",
             tone: "blue",
-            title: "模块能力标题一",
-            body: "围绕客户痛点阐述晓石平台对应的工程能力与量化成效。",
-            kv: [{ k: "关键指标", v: "按需配置" }],
+            title: isEn ? "Capability Heading One" : "模块能力标题一",
+            body: isEn
+              ? "Describe the platform capability and measurable business impact."
+              : "围绕客户痛点阐述晓石平台对应的工程能力与量化成效。",
+            kv: [{ k: isEn ? "Metric" : "关键指标", v: isEn ? "Configurable" : "按需配置" }],
             bullets: []
           },
           {
             id: uid("card"),
-            tag: "核心亮点 02",
+            tag: isEn ? "Highlight 02" : "核心亮点 02",
             tone: "emerald",
-            title: "模块能力标题二",
-            body: "支持随时在右侧面板切换图文位置、宽度比例或上传本地产品截图。",
-            kv: [{ k: "部署特性", v: "100% 私有化闭环" }],
+            title: isEn ? "Capability Heading Two" : "模块能力标题二",
+            body: isEn
+              ? "Adjust media layout, ratio, or upload screenshots in the right panel."
+              : "支持随时在右侧面板切换图文位置、宽度比例或上传本地产品截图。",
+            kv: [{ k: isEn ? "Deployment" : "部署特性", v: isEn ? "100% On-Premises" : "100% 私有化闭环" }],
             bullets: []
           }
         ],
@@ -198,7 +252,7 @@
           sourceType: "diagram",
           diagramId: "five-portals",
           frame: "card",
-          caption: "架构与产品界面示意（可在右侧切换或上传图片）"
+          caption: isEn ? "Architecture visual (switchable in inspector)" : "架构与产品界面示意（可在右侧切换或上传图片）"
         }
       },
       index,
@@ -206,8 +260,10 @@
     );
   }
 
-  function createStore(initialState) {
+  function createStore(initialState, initialLang) {
     let state = normalizeState(initialState);
+    let activeLang = NS.normalizeLang ? NS.normalizeLang(initialLang || "zh") : "zh";
+    NS._activeLang = activeLang;
     const past = [];
     const future = [];
     const listeners = new Set();
@@ -215,6 +271,14 @@
 
     function getPagesKey(mode) {
       return mode === "brochure" ? "brochurePages" : "pptPages";
+    }
+
+    function getLocaleRoot(target, lang) {
+      const resolved = NS.normalizeLang ? NS.normalizeLang(lang || activeLang) : lang || activeLang;
+      if (resolved === "en" && target.locales && target.locales.en) {
+        return target.locales.en;
+      }
+      return target;
     }
 
     function notify(reason) {
@@ -251,23 +315,41 @@
     function commitPage(mode, pageId, mutator, reason) {
       const listKey = getPagesKey(mode);
       return commit((draft) => {
-        const page = draft[listKey].find((p) => p.id === pageId);
+        const root = getLocaleRoot(draft, activeLang);
+        const page = root[listKey].find((p) => p.id === pageId);
         if (!page) return false;
-        return mutator(page, draft);
+        return mutator(page, root, draft);
       }, reason);
     }
 
     return {
+      getLang() {
+        return activeLang;
+      },
+
+      setLang(nextLang) {
+        const normalized = NS.normalizeLang ? NS.normalizeLang(nextLang) : nextLang === "en" ? "en" : "zh";
+        if (normalized === activeLang) return false;
+        activeLang = normalized;
+        NS._activeLang = activeLang;
+        notify("lang-change");
+        return true;
+      },
+
       getState() {
         return state;
       },
 
-      getPages(mode) {
-        return state[getPagesKey(mode)];
+      getGlobalConfig(lang) {
+        return getLocaleRoot(state, lang).globalConfig;
       },
 
-      getPage(mode, pageId) {
-        return state[getPagesKey(mode)].find((p) => p.id === pageId) || null;
+      getPages(mode, lang) {
+        return getLocaleRoot(state, lang)[getPagesKey(mode)];
+      },
+
+      getPage(mode, pageId, lang) {
+        return getLocaleRoot(state, lang)[getPagesKey(mode)].find((p) => p.id === pageId) || null;
       },
 
       canUndo() {
@@ -308,6 +390,7 @@
             draft.globalConfig = normalized.globalConfig;
             draft.pptPages = normalized.pptPages;
             draft.brochurePages = normalized.brochurePages;
+            draft.locales = normalized.locales;
           },
           reason || "replace",
           skipHistory
@@ -316,14 +399,25 @@
 
       updateGlobal(patch) {
         return commit((draft) => {
+          const root = getLocaleRoot(draft, activeLang);
           const nextCustomColors = patch.customColors
-            ? { ...draft.globalConfig.customColors, ...patch.customColors }
-            : draft.globalConfig.customColors;
-          draft.globalConfig = {
-            ...draft.globalConfig,
+            ? { ...root.globalConfig.customColors, ...patch.customColors }
+            : root.globalConfig.customColors;
+          root.globalConfig = {
+            ...root.globalConfig,
             ...patch,
             customColors: nextCustomColors
           };
+          /* 同步共享视觉/主题字段到另一语言，保证切换语言主题与 Logo 一致 */
+          const otherRoot = getLocaleRoot(draft, activeLang === "en" ? "zh" : "en");
+          if (otherRoot && otherRoot !== root) {
+            for (const key of SHARED_GLOBAL_KEYS) {
+              if (Object.prototype.hasOwnProperty.call(patch, key)) {
+                otherRoot.globalConfig[key] =
+                  key === "customColors" ? deepClone(nextCustomColors) : deepClone(patch[key]);
+              }
+            }
+          }
         }, "update-global");
       },
 
@@ -343,10 +437,10 @@
         const listKey = getPagesKey(mode);
         let createdId = null;
         commit((draft) => {
-          const list = draft[listKey];
+          const list = getLocaleRoot(draft, activeLang)[listKey];
           const idx = list.findIndex((p) => p.id === afterPageId);
           createdId = uid(mode);
-          const newPage = createBlankPage(mode, list.length, createdId);
+          const newPage = createBlankPage(mode, list.length, createdId, activeLang);
           if (idx >= 0) {
             list.splice(idx + 1, 0, newPage);
           } else {
@@ -360,14 +454,14 @@
         const listKey = getPagesKey(mode);
         let clonedId = null;
         commit((draft) => {
-          const list = draft[listKey];
+          const list = getLocaleRoot(draft, activeLang)[listKey];
           const idx = list.findIndex((p) => p.id === pageId);
           if (idx < 0) return false;
           const copy = deepClone(list[idx]);
           clonedId = uid(mode);
           copy.id = clonedId;
           copy.useGlobalTitle = false;
-          copy.title = `${copy.title}（副本）`;
+          copy.title = activeLang === "en" ? `${copy.title} (Copy)` : `${copy.title}（副本）`;
           copy.cards = copy.cards.map((c) => ({ ...c, id: uid("card") }));
           copy.metrics = copy.metrics.map((m) => ({ ...m, id: uid("metric") }));
           list.splice(idx + 1, 0, copy);
@@ -379,7 +473,7 @@
       movePage(mode, pageId, delta) {
         const listKey = getPagesKey(mode);
         return commit((draft) => {
-          const list = draft[listKey];
+          const list = getLocaleRoot(draft, activeLang)[listKey];
           const idx = list.findIndex((p) => p.id === pageId);
           return reorderItem(list, idx, delta);
         }, "move-page");
@@ -388,7 +482,7 @@
       deletePage(mode, pageId) {
         const listKey = getPagesKey(mode);
         return commit((draft) => {
-          const list = draft[listKey];
+          const list = getLocaleRoot(draft, activeLang)[listKey];
           if (list.length <= 1) return false;
           const idx = list.findIndex((p) => p.id === pageId);
           if (idx < 0) return false;
@@ -400,10 +494,10 @@
       resetPageToDefault(mode, pageId) {
         const listKey = getPagesKey(mode);
         const factory = NS.createDefaultState();
-        const factoryPage = factory[listKey].find((p) => p.id === pageId);
+        const factoryPage = getLocaleRoot(factory, activeLang)[listKey].find((p) => p.id === pageId);
         if (!factoryPage) return false;
         return commit((draft) => {
-          const list = draft[listKey];
+          const list = getLocaleRoot(draft, activeLang)[listKey];
           const idx = list.findIndex((p) => p.id === pageId);
           if (idx < 0) return false;
           list[idx] = deepClone(factoryPage);
