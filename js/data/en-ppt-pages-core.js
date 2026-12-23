@@ -252,7 +252,7 @@
         },
         {
           id: "p15rb-m2",
-          value: "Full-Disk Persist",
+          value: "Full Persistence",
           label: "Lossless State Across Restarts, Sleep & GPU Resizing",
           note: "OS packages, configs & code directories stay intact"
         }

@@ -270,6 +270,7 @@ body.is-fullscreen .ppt-slide {
   font-weight: 700;
   letter-spacing: -0.016em;
   line-height: 1.18;
+  white-space: nowrap;
   color: var(--ink-strong);
 }
 
@@ -524,6 +525,12 @@ body.is-fullscreen .ppt-slide {
 
 .ppt-slide[data-lang="en"] .open-metric-value {
   font-size: 50px;
+}
+
+.ppt-slide[data-lang="en"] .open-metrics-row[data-metric-scale="compact"] .open-metric-value {
+  font-size: 32px;
+  line-height: 1.18;
+  white-space: nowrap;
 }
 
 .ppt-slide[data-lang="en"] .open-point-title {
