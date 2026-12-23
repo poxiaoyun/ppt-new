@@ -515,7 +515,7 @@ body.is-editing .brochure-page.is-selected-page {
 }
 
 .brochure-page:has(.partner-wall) .wp-media-pane .diagram-svg-host svg {
-  max-height: 235px;
+  max-height: 300px;
 }
 
 .wp-body[data-media-pos="right"] .wp-media-pane,
@@ -659,23 +659,23 @@ body.is-editing .brochure-page.is-selected-page {
   line-height: 1.66;
 }
 
-/* 专题标准页（无指标轨/无对比表/无伙伴墙，如 B06–B10）：放大出版阅读字阶与呼吸间距，使 A4 上下排布饱满均衡 */
-.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-heading {
+/* 专题标准页（无指标轨/无对比表，如 B02–B03、B06–B10）：放大出版阅读字阶与呼吸间距，使 A4 上下排布饱满均衡 */
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-heading {
   margin-bottom: 18px;
 }
 
-.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-lead {
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-lead {
   font-size: 13.6px;
   line-height: 1.78;
   margin-bottom: 18px;
   padding: 4px 0 4px 15px;
 }
 
-.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-body[data-media-pos="top"] {
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-body[data-media-pos="top"] {
   gap: 24px;
 }
 
-.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-body[data-media-pos="top"] .wp-media-pane {
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-body[data-media-pos="top"] .wp-media-pane {
   padding-top: 6px;
   padding-bottom: 16px;
 }
@@ -684,46 +684,46 @@ body.is-editing .brochure-page.is-selected-page {
   max-height: 415px;
 }
 
-.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-media-pane .media-caption {
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-media-pane .media-caption {
   margin-top: 10px;
   font-size: 10.6px;
 }
 
-.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-points {
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-points {
   gap: 28px;
 }
 
-.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-point {
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-point {
   padding: 16px 2px 6px 0;
   gap: 9px;
 }
 
-.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-point-meta {
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-point-meta {
   font-size: 11px;
 }
 
-.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-point-title {
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-point-title {
   font-size: 15.2px;
   line-height: 1.42;
 }
 
-.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-point-body {
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-point-body {
   font-size: 12.5px;
   line-height: 1.76;
 }
 
-.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-point .editorial-spec-line {
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-point .editorial-spec-line {
   margin-top: auto;
   padding-top: 10px;
   border-top: 1px dashed var(--rule-ink);
 }
 
-.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-callout {
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-callout {
   margin-top: 14px;
   padding: 9px 0 9px 14px;
 }
 
-.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-callout-text {
+.brochure-page[data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-callout-text {
   font-size: 12px;
   line-height: 1.58;
 }
@@ -985,14 +985,28 @@ body.is-editing .brochure-page.is-selected-page {
   font-size: 11.2px;
 }
 
-/* 白皮书客户与生态伙伴墙（A4 紧凑 3×3 无框标识网格，贴合页脚不挤压插画） */
+/* 白皮书客户与生态伙伴墙（A4 紧凑 3×3 无框标识网格，始终沉底紧贴页脚之上） */
 .brochure-page .partner-wall {
   flex-shrink: 0;
-  margin-top: 10px;
+  margin-top: auto;
   margin-bottom: 10px;
-  padding-top: 10px;
+  padding-top: 12px;
   gap: 8px;
   border-top: 1px solid var(--rule-ink);
+}
+
+.brochure-page:has(.partner-wall) .wp-body[data-media-pos="top"] {
+  flex: 0 1 auto;
+  gap: 18px;
+}
+
+.brochure-page:has(.partner-wall) .wp-body[data-media-pos="top"] .wp-media-pane {
+  padding-top: 2px;
+  padding-bottom: 12px;
+}
+
+.brochure-page:has(.partner-wall) .wp-footer {
+  margin-top: 0;
 }
 
 .brochure-page .partner-wall-label {
@@ -1063,13 +1077,13 @@ body.is-editing .brochure-page.is-selected-page {
 }
 
 /* 英文版标准专题页与封底页紧凑保护：防止英文长段落挤压顶部 SVG */
-.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-lead {
+.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-lead {
   font-size: 12.2px;
   line-height: 1.62;
   margin-bottom: 12px;
 }
 
-.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-body[data-media-pos="top"] {
+.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-body[data-media-pos="top"] {
   gap: 16px;
 }
 
@@ -1077,17 +1091,21 @@ body.is-editing .brochure-page.is-selected-page {
   max-height: 345px;
 }
 
-.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-point {
+.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:has(.partner-wall) .wp-media-pane .diagram-svg-host svg {
+  max-height: 270px;
+}
+
+.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-point {
   padding: 12px 2px 4px 0;
   gap: 6px;
 }
 
-.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-point-title {
+.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-point-title {
   font-size: 13.8px;
   line-height: 1.34;
 }
 
-.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)):not(:has(.partner-wall)) .wp-point-body {
+.brochure-page[data-lang="en"][data-layout="wp-standard-page"]:not(:has(.wp-metrics)):not(:has(.wp-table)) .wp-point-body {
   font-size: 11.4px;
   line-height: 1.58;
 }
