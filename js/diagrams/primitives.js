@@ -374,7 +374,7 @@
     "moha-vault-lineage": "24 6 873 455",
     "digital-twin-telemetry": "0 38 908 418",
     "regional-token-retail": "26 18 800 496",
-    "sichuan-benchmark-topology": "48 58 804 376",
+    "sichuan-benchmark-topology": "48 58 836 376",
     "runebox-workspace": "24 24 854 446",
     "gateway-monetization-loop": "24 22 854 440",
     "moha-community-hub": "28 46 846 428",

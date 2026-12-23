@@ -302,7 +302,7 @@
           for (let r = 0; r < 3; r += 1) {
             for (let c = 0; c < 6; c += 1) {
               cells.push(
-                `<rect x="${ox + c * 28}" y="${oy + r * 20}" width="21" height="13" rx="2.5" fill="${clr}" fill-opacity="${
+                `<rect x="${ox + c * 31}" y="${oy + r * 20}" width="24" height="13" rx="2.5" fill="${clr}" fill-opacity="${
                   (r + c) % 3 === 0 ? 0.82 : 0.26
                 }"/>`
               );
@@ -319,23 +319,23 @@
         ];
 
         return wrapArt(`
-          <!-- 左翼：一区 200 张昇腾 910 晶圆阵列矩阵（非圆表盘专属机柜阵列） -->
-          <line x1="72" y1="68" x2="262" y2="68" stroke="${C_PRI}" stroke-width="2.2"/>
-          <text x="72" y="92" fill="${C_PRI}" font-size="11.8" font-family="JetBrains Mono, monospace" font-weight="600">ASCEND ZONE A · 一区池化</text>
-          <text x="72" y="122" fill="${C_INK}" font-size="25" font-weight="700">200 NPU</text>
-          <text x="192" y="120" fill="${C_MUTED}" font-size="12.2">华为昇腾 910</text>
-          ${buildNpuMatrix(72, 138, C_PRI)}
+          <!-- 左翼：一区 200 张昇腾 910 晶圆阵列矩阵（与下方 01 栏及右翼严格镜像对称） -->
+          <line x1="60" y1="68" x2="240" y2="68" stroke="${C_PRI}" stroke-width="2.2"/>
+          <text x="60" y="92" fill="${C_PRI}" font-size="11.8" font-family="JetBrains Mono, monospace" font-weight="600">ASCEND ZONE A · 一区池化</text>
+          <text x="60" y="122" fill="${C_INK}" font-size="25" font-weight="700">200 NPU</text>
+          <text x="176" y="120" fill="${C_MUTED}" font-size="12.2">华为昇腾 910</text>
+          ${buildNpuMatrix(60, 138, C_PRI)}
 
-          <!-- 右翼：二区 200 张昇腾 910 晶圆阵列矩阵 -->
-          <line x1="638" y1="68" x2="828" y2="68" stroke="${C_ACC}" stroke-width="2.2"/>
-          <text x="638" y="92" fill="${C_ACC}" font-size="11.8" font-family="JetBrains Mono, monospace" font-weight="600">ASCEND ZONE B · 二区联动</text>
-          <text x="638" y="122" fill="${C_INK}" font-size="25" font-weight="700">200 NPU</text>
-          <text x="756" y="120" fill="${C_MUTED}" font-size="12.2">32 卡 PD 分离</text>
-          ${buildNpuMatrix(638, 138, C_ACC)}
+          <!-- 右翼：二区 200 张昇腾 910 晶圆阵列矩阵（与下方 04 栏及左翼严格镜像对称） -->
+          <line x1="660" y1="68" x2="840" y2="68" stroke="${C_ACC}" stroke-width="2.2"/>
+          <text x="660" y="92" fill="${C_ACC}" font-size="11.8" font-family="JetBrains Mono, monospace" font-weight="600">ASCEND ZONE B · 二区联动</text>
+          <text x="660" y="122" fill="${C_INK}" font-size="25" font-weight="700">200 NPU</text>
+          <text x="776" y="120" fill="${C_MUTED}" font-size="12.2">32 卡 PD 分离</text>
+          ${buildNpuMatrix(661, 138, C_ACC)}
 
-          <!-- 跨中心高速汇聚光束 -->
-          <line x1="252" y1="154" x2="324" y2="154" stroke="${C_PRI}" stroke-width="2.2" marker-end="url(#arrowPri)"/>
-          <line x1="648" y1="154" x2="576" y2="154" stroke="${C_ACC}" stroke-width="2.2" marker-end="url(#arrowAcc)"/>
+          <!-- 跨中心高速汇聚光束（垂直居中于晶圆矩阵，两端严格留白 15px / 8px 零穿插） -->
+          <line x1="254" y1="165" x2="322" y2="165" stroke="${C_PRI}" stroke-width="2.2" marker-end="url(#arrowPri)"/>
+          <line x1="646" y1="165" x2="578" y2="165" stroke="${C_ACC}" stroke-width="2.2" marker-end="url(#arrowAcc)"/>
 
           <!-- 中央：破晓标杆核心晶碑 -->
           <g filter="url(#artFloat)">
