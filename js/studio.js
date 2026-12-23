@@ -38,9 +38,12 @@
       exportDropdown: document.getElementById("export-dropdown"),
       btnExportMenu: document.getElementById("btn-export-menu"),
       outlineRail: document.getElementById("outline-rail"),
+      outlineBackdrop: document.getElementById("outline-backdrop"),
+      btnCloseOutlineMobile: document.getElementById("btn-close-outline-mobile"),
       outlineHeaderCount: document.getElementById("outline-header-count"),
       outlineList: document.getElementById("outline-list"),
       canvasArea: document.getElementById("canvas-area"),
+      mobileSwipeHint: document.getElementById("mobile-swipe-hint"),
       inspectorBody: document.getElementById("inspector-body"),
       inspectorTabs: document.querySelectorAll(".inspector-tab"),
       btnCloseInspector: document.getElementById("btn-close-inspector"),
@@ -71,11 +74,16 @@
     const store = NS.createStore(global.__PXS_EMBEDDED_STATE__, initialLang);
     global.__pxsStore = store;
 
+    const isMobileViewport = () =>
+      typeof global.innerWidth === "number" &&
+      (global.innerWidth <= 768 || (global.innerWidth <= 960 && typeof global.innerHeight === "number" && global.innerHeight <= 520));
+    let lastCompactMode = isMobileViewport();
+
     const ui = {
       mode: "ppt",
       isEditing: false,
       inspectorTab: "content",
-      outlineCollapsed: false,
+      outlineCollapsed: isMobileViewport(),
       activePageIds: {
         ppt: "ppt-01",
         brochure: "wp-00"
@@ -167,10 +175,12 @@
 
     /* 16:9 画布与窄视口 A4 彩页自适应缩放 */
     function updateCanvasScale() {
+      const mobile = isMobileViewport();
       if (ui.mode === "brochure") {
         const stack = els.canvasArea.querySelector(".brochure-deck-stack");
         if (!stack) return;
-        const availW = Math.max(320, els.canvasArea.clientWidth - 48);
+        const padX = mobile ? 16 : 48;
+        const availW = Math.max(240, els.canvasArea.clientWidth - padX);
         const wpScale = availW < 794 ? availW / 794 : 1;
         stack.style.zoom = wpScale < 1 ? String(wpScale) : "";
         return;
@@ -180,10 +190,10 @@
       if (!slideEl || !scalerEl) return;
 
       const isFs = document.body.classList.contains("is-fullscreen");
-      const padX = isFs ? 0 : 48;
-      const padY = isFs ? 0 : 44;
-      const availW = Math.max(320, els.canvasArea.clientWidth - padX);
-      const availH = Math.max(200, els.canvasArea.clientHeight - padY);
+      const padX = isFs ? 0 : mobile ? 16 : 48;
+      const padY = isFs ? 0 : mobile ? 20 : 44;
+      const availW = Math.max(240, els.canvasArea.clientWidth - padX);
+      const availH = Math.max(150, els.canvasArea.clientHeight - padY);
       const scale = Math.min(availW / 1920, availH / 1080);
 
       scalerEl.style.width = `${Math.round(1920 * scale)}px`;
@@ -203,16 +213,18 @@
       if (els.topbarLogo) els.topbarLogo.src = gc.logoUrl || NS.INLINE_LOGO_SVG;
       if (els.topbarBrandName) els.topbarBrandName.textContent = gc.brandName;
 
+      const compact = isMobileViewport();
       els.btnModePPT.setAttribute("aria-selected", String(ui.mode === "ppt"));
       els.btnModeBrochure.setAttribute("aria-selected", String(ui.mode === "brochure"));
-      els.btnModePPT.textContent = t("modePpt");
-      els.btnModeBrochure.textContent = t("modeBrochure");
+      els.btnModePPT.textContent = compact ? t("modePptCompact") : t("modePpt");
+      els.btnModeBrochure.textContent = compact ? t("modeBrochureCompact") : t("modeBrochure");
       if (els.btnLangZh) els.btnLangZh.setAttribute("aria-selected", String(lang === "zh"));
       if (els.btnLangEn) els.btnLangEn.setAttribute("aria-selected", String(lang === "en"));
       if (els.btnToggleOutline) {
         els.btnToggleOutline.textContent = t("outlineBtn");
         els.btnToggleOutline.setAttribute("title", t("outlineToggleTitle"));
       }
+      if (els.btnCloseOutlineMobile) els.btnCloseOutlineMobile.textContent = t("outlineCloseBtn");
       if (els.btnPrevPage) els.btnPrevPage.setAttribute("title", t("prevPageTitle"));
       if (els.btnNextPage) els.btnNextPage.setAttribute("title", t("nextPageTitle"));
       if (els.btnFullscreen) {
@@ -220,7 +232,13 @@
           ? t("exitPresentBtn")
           : t("presentBtn");
       }
-      if (els.btnPrintPdfDirect) els.btnPrintPdfDirect.textContent = t("exportPdfBtn");
+      if (els.btnPrintPdfDirect) {
+        els.btnPrintPdfDirect.textContent = compact ? t("exportPdfBtnCompact") : t("exportPdfBtn");
+      }
+      if (els.mobileSwipeHint) {
+        els.mobileSwipeHint.textContent = t("mobileSwipeHint");
+        els.mobileSwipeHint.classList.toggle("is-visible", compact && ui.mode === "ppt");
+      }
       if (els.btnToggleEdit) {
         els.btnToggleEdit.textContent = t("editModeBtn");
         els.btnToggleEdit.setAttribute("aria-pressed", String(ui.isEditing));
@@ -229,6 +247,9 @@
       if (els.btnExportMenu) els.btnExportMenu.textContent = t("exportMenuBtn");
       els.btnToggleOutline.setAttribute("aria-pressed", String(!ui.outlineCollapsed));
       els.outlineRail.classList.toggle("is-collapsed", ui.outlineCollapsed);
+      if (els.outlineBackdrop) {
+        els.outlineBackdrop.classList.toggle("is-visible", compact && !ui.outlineCollapsed);
+      }
       document.body.classList.toggle("is-editing", isAdmin && ui.isEditing);
 
       if (els.btnUndo) els.btnUndo.disabled = !store.canUndo();
@@ -484,6 +505,15 @@
         setTimeout(updateCanvasScale, 210);
       });
 
+      const closeOutlineDrawer = () => {
+        if (!ui.outlineCollapsed) {
+          ui.outlineCollapsed = true;
+          renderTopbarAndOutline();
+        }
+      };
+      if (els.outlineBackdrop) els.outlineBackdrop.addEventListener("click", closeOutlineDrawer);
+      if (els.btnCloseOutlineMobile) els.btnCloseOutlineMobile.addEventListener("click", closeOutlineDrawer);
+
       els.btnPrevPage.addEventListener("click", () => navigateStep(-1));
       els.btnNextPage.addEventListener("click", () => navigateStep(1));
 
@@ -495,8 +525,44 @@
 
       els.outlineList.addEventListener("click", (e) => {
         const item = e.target.closest("[data-jump-id]");
-        if (item) selectPage(item.getAttribute("data-jump-id"), true);
+        if (!item) return;
+        if (isMobileViewport()) ui.outlineCollapsed = true;
+        selectPage(item.getAttribute("data-jump-id"), true);
       });
+
+      /* 移动端 PPT 模式支持左右手势滑动翻页 */
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchTracking = false;
+      els.canvasArea.addEventListener(
+        "touchstart",
+        (e) => {
+          if (ui.mode !== "ppt" || ui.isEditing || !e.touches || e.touches.length !== 1) {
+            touchTracking = false;
+            return;
+          }
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+          touchTracking = true;
+        },
+        { passive: true }
+      );
+      els.canvasArea.addEventListener(
+        "touchend",
+        (e) => {
+          if (!touchTracking || ui.mode !== "ppt" || !e.changedTouches || e.changedTouches.length !== 1) {
+            touchTracking = false;
+            return;
+          }
+          touchTracking = false;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            navigateStep(dx < 0 ? 1 : -1);
+          }
+        },
+        { passive: true }
+      );
 
       if (els.btnPrintPdfDirect) {
         els.btnPrintPdfDirect.addEventListener("click", requestPdfExport);
@@ -649,7 +715,17 @@
         setTimeout(updateCanvasScale, 60);
       });
 
-      global.addEventListener("resize", () => global.requestAnimationFrame(updateCanvasScale));
+      const handleViewportResize = () => {
+        const nowCompact = isMobileViewport();
+        if (nowCompact !== lastCompactMode) {
+          lastCompactMode = nowCompact;
+          if (nowCompact) ui.outlineCollapsed = true;
+          renderTopbarAndOutline();
+        }
+        global.requestAnimationFrame(updateCanvasScale);
+      };
+      global.addEventListener("resize", handleViewportResize);
+      global.addEventListener("orientationchange", () => setTimeout(handleViewportResize, 120));
       if (typeof global.ResizeObserver === "function") {
         new global.ResizeObserver(() => global.requestAnimationFrame(updateCanvasScale)).observe(els.canvasArea);
       }

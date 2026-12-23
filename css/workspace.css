@@ -8,6 +8,7 @@
   flex-direction: column;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -492,9 +493,284 @@ body.is-privacy-shielded .app-shell {
   color: var(--ink-body);
 }
 
+.outline-backdrop,
+.outline-mobile-close,
+.mobile-swipe-hint {
+  display: none;
+}
+
 .pxs-privacy-meta {
   font-size: 12px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   color: var(--ink-muted);
   padding-bottom: 6px;
+}
+
+/* 平板与手机横屏适配（769px–960px）：紧凑顶栏零截断 */
+@media (max-width: 960px) and (min-width: 769px) {
+  .topbar-brand-title {
+    display: none;
+  }
+
+  .topbar-brand {
+    padding-right: 4px;
+    border-right: none;
+  }
+
+  .ws-btn,
+  .ws-select,
+  .page-counter-badge,
+  .segmented-control {
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .segmented-btn {
+    height: 26px;
+    min-width: 0;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .ws-btn,
+  .ws-select {
+    padding: 0 8px;
+  }
+
+  .ws-icon-btn {
+    width: 32px;
+    padding: 0;
+  }
+
+  .page-counter-badge {
+    min-width: 54px;
+    padding: 0 7px;
+  }
+
+  #chapter-jump {
+    max-width: 148px;
+  }
+
+  #btn-fullscreen {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   移动端响应式适配（<= 768px 手机竖屏 / 窄屏平板）
+   两行紧凑顶栏（同行控件等高 32px）+ 抽屉式目录 + 满宽自适应画布 + 手势翻页提示
+   ========================================================================== */
+@media (max-width: 768px) {
+  .workspace-topbar {
+    height: auto;
+    min-height: 0;
+    padding: 8px 10px;
+    gap: 6px 8px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .topbar-group {
+    gap: 6px;
+  }
+
+  .topbar-group-primary {
+    order: 1;
+    min-width: 0;
+  }
+
+  .topbar-group-actions {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .topbar-group-nav {
+    order: 3;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .topbar-brand {
+    padding-right: 2px;
+    border-right: none;
+    gap: 0;
+  }
+
+  .topbar-brand-title {
+    display: none;
+  }
+
+  .topbar-brand img {
+    width: 16px;
+    height: 22px;
+  }
+
+  .ws-btn,
+  .ws-select,
+  .page-counter-badge,
+  .segmented-control {
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .ws-btn {
+    padding: 0 9px;
+  }
+
+  .ws-select {
+    padding: 0 8px;
+  }
+
+  .ws-icon-btn {
+    width: 32px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .segmented-btn {
+    height: 26px;
+    min-width: 0;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .topbar-lang-control .segmented-btn {
+    padding: 0 7px;
+  }
+
+  .page-counter-badge {
+    min-width: 54px;
+    padding: 0 8px;
+    flex-shrink: 0;
+  }
+
+  #chapter-jump {
+    flex: 1 1 0%;
+    min-width: 0;
+    max-width: none;
+    text-overflow: ellipsis;
+  }
+
+  #version-selector {
+    max-width: 104px;
+  }
+
+  #btn-fullscreen {
+    display: none;
+  }
+
+  /* 移动端目录改用浮层侧边抽屉，避免挤压 375–430px 画布宽度 */
+  .outline-backdrop.is-visible {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.34);
+    backdrop-filter: blur(2px);
+    z-index: 90;
+  }
+
+  .outline-rail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(82vw, 300px);
+    z-index: 95;
+    box-shadow: 12px 0 32px rgba(15, 23, 42, 0.16);
+    transform: translateX(0);
+    transition: transform 0.22s ease;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .outline-rail.is-collapsed {
+    width: min(82vw, 300px);
+    border-right: none;
+    transform: translateX(-105%);
+    pointer-events: none;
+  }
+
+  .outline-mobile-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .canvas-area {
+    padding: 8px 8px calc(36px + env(safe-area-inset-bottom));
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  .canvas-area[data-mode="brochure"] {
+    padding: 10px 8px calc(28px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .mobile-swipe-hint.is-visible {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid var(--border-subtle);
+    font-size: 11px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 20;
+  }
+}
+
+@media (max-width: 374px) {
+  .workspace-topbar {
+    padding: 6px 8px;
+    gap: 5px;
+  }
+
+  .topbar-group {
+    gap: 4px;
+  }
+
+  .ws-btn {
+    padding: 0 7px;
+  }
+
+  .segmented-btn {
+    padding: 0 7px;
+  }
+}
+
+/* 手机横屏紧凑模式：最大化 16:9 PPT 观看面积 */
+@media (max-height: 500px) and (max-width: 960px) {
+  .workspace-topbar {
+    padding: 4px 10px;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .topbar-group-nav {
+    order: 2;
+    width: auto;
+    flex: 1 1 auto;
+  }
+
+  .topbar-group-actions {
+    order: 3;
+    margin-left: 0;
+  }
+
+  .canvas-area {
+    padding: 6px 8px;
+  }
+
+  .mobile-swipe-hint.is-visible {
+    display: none;
+  }
 }
