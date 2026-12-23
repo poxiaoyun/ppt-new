@@ -2,12 +2,12 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <title>RUNE AI 企业级智算平台 2.0 | 产品 PPT 与白皮书彩页</title>
   <link rel="icon" href="assets/brand/logo.svg" type="image/svg+xml"/>
   <link rel="stylesheet" href="css/tokens.css?v=20261223-82"/>
-  <link rel="stylesheet" href="css/workspace.css?v=20261223-82"/>
-  <link rel="stylesheet" href="css/editor-panels.css?v=20261223-82"/>
+  <link rel="stylesheet" href="css/workspace.css?v=20261223-87"/>
+  <link rel="stylesheet" href="css/editor-panels.css?v=20261223-87"/>
   <link rel="stylesheet" href="css/slides.css?v=20261223-83"/>
   <link rel="stylesheet" href="css/slides-layouts.css?v=20261223-82"/>
   <link rel="stylesheet" href="css/brochure.css?v=20261223-86"/>
@@ -18,7 +18,7 @@
   <div class="app-shell">
     <!-- 前台用户侧顶栏：纯只读展示与版本切换（同行控件严格统一高度 34px） -->
     <header class="workspace-topbar">
-      <div class="topbar-group">
+      <div class="topbar-group topbar-group-primary">
         <div class="topbar-brand">
           <img id="topbar-logo" src="assets/brand/logo.svg" alt="晓石 Logo"/>
           <span id="topbar-brand-name" class="topbar-brand-title">破晓石科技</span>
@@ -38,7 +38,7 @@
         </div>
       </div>
 
-      <div class="topbar-group">
+      <div class="topbar-group topbar-group-nav">
         <select id="version-selector" class="ws-select" aria-label="切换查看已发布版本" hidden></select>
         <select id="chapter-jump" class="ws-select" aria-label="按章节快速跳转"></select>
         <button type="button" id="btn-prev-page" class="ws-btn ws-icon-btn" aria-label="上一页" title="上一页 (←)">←</button>
@@ -46,8 +46,8 @@
         <button type="button" id="btn-next-page" class="ws-btn ws-icon-btn" aria-label="下一页" title="下一页 (→)">→</button>
       </div>
 
-      <div class="topbar-group">
-        <div class="segmented-control" role="tablist" aria-label="语言切换 / Language">
+      <div class="topbar-group topbar-group-actions">
+        <div class="segmented-control topbar-lang-control" role="tablist" aria-label="语言切换 / Language">
           <button type="button" id="btn-lang-zh" class="segmented-btn" role="tab" aria-selected="true">中文</button>
           <button type="button" id="btn-lang-en" class="segmented-btn" role="tab" aria-selected="false">EN</button>
         </div>
@@ -60,16 +60,19 @@
       </div>
     </header>
 
-    <!-- 主浏览区：左侧目录大纲 + 中央画布 -->
+    <!-- 主浏览区：左侧目录大纲 + 移动端遮罩 + 中央画布 -->
     <main class="workspace-main">
+      <div id="outline-backdrop" class="outline-backdrop" aria-hidden="true"></div>
       <aside id="outline-rail" class="outline-rail" aria-label="页面大纲导航">
         <div class="outline-rail-header">
           <span id="outline-header-count">PPT 共 26 页</span>
+          <button type="button" id="btn-close-outline-mobile" class="mini-btn outline-mobile-close" aria-label="收起目录">收起</button>
         </div>
         <div id="outline-list" class="outline-list"></div>
       </aside>
 
       <section id="canvas-area" class="canvas-area" data-mode="ppt" aria-label="演示与白皮书画布"></section>
+      <div id="mobile-swipe-hint" class="mobile-swipe-hint" aria-hidden="true">左右滑动翻页 · 横屏观看更清晰</div>
     </main>
   </div>
 
@@ -124,7 +127,7 @@
   <div id="ws-toast" class="ws-toast" role="status" aria-live="polite"></div>
 
   <script defer src="js/core.js?v=20261223-82"></script>
-  <script defer src="js/i18n.js?v=20261223-82"></script>
+  <script defer src="js/i18n.js?v=20261223-87"></script>
   <script defer src="js/diagrams/primitives.js?v=20261223-84"></script>
   <script defer src="js/diagrams/en-i18n.js?v=20261223-82"></script>
   <script defer src="js/diagrams/overview.js?v=20261223-82"></script>
@@ -151,6 +154,6 @@
   <script defer src="js/content-guard.js?v=20261223-82"></script>
   <script defer src="js/api-client.js?v=20261223-82"></script>
   <script defer src="js/version-manager.js?v=20261223-82"></script>
-  <script defer src="js/studio.js?v=20261223-82"></script>
+  <script defer src="js/studio.js?v=20261223-87"></script>
 </body>
 </html>

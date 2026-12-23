@@ -532,6 +532,42 @@ body.is-editing .inspector-drawer {
   text-transform: uppercase;
 }
 
+@media (max-width: 600px) {
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal-dialog,
+  .modal-dialog-sm {
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+  }
+
+  .download-qr-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .download-qr-img {
+    width: 132px;
+    height: 132px;
+  }
+
+  .login-card {
+    width: 100%;
+    padding: 22px 18px 18px;
+  }
+
+  .ws-toast {
+    left: 12px;
+    right: 12px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+}
+
 .publish-checkbox-row {
   display: flex;
   align-items: center;
