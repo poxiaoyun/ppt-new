@@ -102,6 +102,7 @@
 
   function createExporter(deps) {
     const { store, getMode, flushInlineEdit, showToast, printMount, dynamicPrintStyle } = deps;
+    const nativePrint = typeof global.print === "function" ? global.print.bind(global) : null;
     let fileHandle = null;
 
     async function saveProjectJSON(saveAsNew) {
@@ -214,8 +215,29 @@
           .join("");
       }
 
+      const cleanupAfterPrint = () => {
+        if (typeof document !== "undefined" && document.body) {
+          document.body.classList.remove("is-export-authorized");
+        }
+        if (printMount) printMount.innerHTML = "";
+        global.removeEventListener("afterprint", cleanupAfterPrint);
+      };
+
+      if (typeof document !== "undefined" && document.body) {
+        document.body.classList.add("is-export-authorized");
+      }
+      global.addEventListener("afterprint", cleanupAfterPrint);
+
       setTimeout(() => {
-        global.print();
+        try {
+          if (nativePrint) {
+            nativePrint();
+          } else if (typeof global.print === "function") {
+            global.print();
+          }
+        } finally {
+          setTimeout(cleanupAfterPrint, 1200);
+        }
       }, 120);
     }
 

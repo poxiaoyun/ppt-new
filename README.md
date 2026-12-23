@@ -107,13 +107,14 @@ node --check js/*.js js/diagrams/*.js js/data/*.js server/*.mjs scripts/*.mjs
 node --test tests/store-and-render.test.mjs tests/server-and-versions.test.mjs tests/pages-build.test.mjs
 
 # 3. 本地预演 GitHub Pages 静态构建（产物输出至 dist/，不提交 Git）
-PXS_PAGES_PASS='请替换为管理员密码' node scripts/build-pages.mjs --out dist
+PXS_PAGES_PASS='请替换为管理员密码' PXS_DOWNLOAD_CODES='PXS-XXXX-XXXX,PXS-YYYY-YYYY' node scripts/build-pages.mjs --out dist
 ```
 
-## GitHub Pages 自动部署（前台匿名查看 + 导出下载码 + 后台登录编辑）
+## GitHub Pages 自动部署（前台匿名查看 + 导出下载码 + 防绕过/防截屏保护 + 后台登录编辑）
 
-仓库内置 `.github/workflows/deploy-pages.yml`，推送至 `main` 分支或手动触发工作流时自动构建并部署至 GitHub Pages：
+仓库内置 `.github/workflows/deploy-pages.yml`，推送至 `main` 分支或手动触发工作流时自动构建并部署至 GitHub Pages（需在仓库 `Settings → Secrets and variables → Actions` 配置 `PXS_PAGES_PASS` 与 `PXS_DOWNLOAD_CODES`）：
 
 - **前台匿名展示（`/`）**：普通访客无需登录即可直接浏览全部 26 页 PPT 与 11 页白皮书彩页（含中英切换与全屏放映）。
-- **访客导出下载码门禁**：普通访客点击「导出 PDF」时弹出微信扫码提示（复用官方二维码 `assets/brand/qrcode.jpg`），验证内置 20 个下载码之一后放行导出并在当前浏览器记住状态；源码仅存加盐 SHA-256 哈希，不暴露明文码（管理后台导出免下载码）。
-- **管理员编辑入口（`/admin.html`）**：构建脚本 `scripts/build-pages.mjs` 从 GitHub Actions Secret `PXS_PAGES_PASS` 读取管理员密码，派生随机加盐 `PBKDF2-SHA256`（210,000 次迭代）校验哈希注入 `admin.html`（仓库与产物均无明文密码）；管理员登录后可进入静态本地编辑模式（编辑内容、本地存草稿、导入/导出 JSON、导出独立 HTML 与 PDF）。
+- **代码零下载码与防绕过导出**：代码仓库**不包含任何下载码明文或哈希**；构建期从 Secret `PXS_DOWNLOAD_CODES` 派生每次构建独立的随机盐 SHA-256 哈希集注入 `dist/index.html` 并在启动后收归私有闭包。`@media print` 默认锁死未授权原生打印（`Cmd/Ctrl+P` 与直接调用 `window.print()` 均导向下载码弹窗），授权打印后立即清空 `#print-mount`；同时拦截 `Cmd/Ctrl+S`、右键另存、拖拽与正文复制。
+- **温和版防截屏与防删水印**：前台画布叠加带访问时间与会话溯源 ID 的斜向半透明水印（`MutationObserver` 防 F12 删改自愈），检测到常见截图快捷键（`PrintScreen`、`Cmd+Shift+3/4/5`、`Ctrl/Meta+Shift+S`）时瞬间模糊画布并弹出安全提示，不因普通切窗口影响双屏演示。
+- **管理员编辑入口（`/admin.html`）**：构建期从 Secret `PXS_PAGES_PASS` 派生随机加盐 `PBKDF2-SHA256`（210,000 次迭代）校验哈希注入 `admin.html`（仓库与产物均无明文密码）；管理员登录后进入静态本地编辑模式，免受前台水印与下载码门禁限制。

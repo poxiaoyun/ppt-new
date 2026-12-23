@@ -1,9 +1,10 @@
 /* ==========================================================================
    GitHub Pages 静态部署构建脚本 (scripts/build-pages.mjs)
    职责：零外部依赖，构建用于 GitHub Pages 的静态展示与管理包：
-         - index.html：普通用户匿名浏览（PDF 导出受内置 20 个下载码哈希门禁保护）
-         - admin.html：管理员编辑入口，构建期将 PXS_PAGES_PASS 派生为随机加盐 PBKDF2-SHA256 哈希注入，
-                       产物中绝不含明文密码，登录后进入静态本地编辑模式
+         - index.html：普通用户匿名浏览，构建期从环境变量 PXS_DOWNLOAD_CODES 派生随机加盐
+                       SHA-256 下载码校验集注入（源码与产物均不含明文下载码）
+         - admin.html：管理员编辑入口，构建期从环境变量 PXS_PAGES_PASS 派生随机加盐
+                       PBKDF2-SHA256 哈希注入（源码与产物均不含明文密码）
    ========================================================================== */
 
 import crypto from "node:crypto";
@@ -18,6 +19,48 @@ export const DEFAULT_PBKDF2_ITERATIONS = 210000;
 const SALT_BYTES = 16;
 const KEY_BYTES = 32;
 const STATIC_ASSET_DIRS = ["css", "js", "assets"];
+
+export function normalizeDownloadCode(raw) {
+  return String(raw || "")
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "");
+}
+
+export function parseDownloadCodesList(rawInput) {
+  const list = Array.isArray(rawInput)
+    ? rawInput
+    : String(rawInput || "")
+        .split(/[\r\n,;]+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+  const unique = new Set();
+  for (const item of list) {
+    const norm = normalizeDownloadCode(item);
+    if (norm.length >= 6) {
+      unique.add(norm);
+    }
+  }
+  return Array.from(unique);
+}
+
+export function deriveDownloadGateConfig(rawCodes, options = {}) {
+  const normalizedList = parseDownloadCodesList(rawCodes);
+  if (normalizedList.length === 0) {
+    throw new Error("缺少有效下载码：请通过环境变量 PXS_DOWNLOAD_CODES 注入至少 1 个下载码后再构建");
+  }
+  const salt =
+    typeof options.salt === "string" && options.salt.trim()
+      ? options.salt.trim()
+      : crypto.randomBytes(SALT_BYTES).toString("hex");
+
+  const hashes = normalizedList.map((norm) =>
+    crypto.createHash("sha256").update(`${salt}:${norm}`).digest("hex")
+  );
+
+  return { salt, hashes };
+}
 
 export function deriveAdminAuthRecord(password, options = {}) {
   if (typeof password !== "string" || password.trim().length === 0) {
@@ -77,10 +120,19 @@ export function buildStaticPages(options = {}) {
     iterations: options.iterations
   });
 
+  const downloadGateConfig = deriveDownloadGateConfig(options.downloadCodes, {
+    salt: options.downloadSalt
+  });
+
   const indexRaw = fs.readFileSync(path.join(projectRoot, "index.html"), "utf8");
   const adminRaw = fs.readFileSync(path.join(projectRoot, "admin.html"), "utf8");
 
-  const viewerHtml = injectHeadInlineScript(indexRaw, `window.__PXS_STATIC_HOST__ = true;`);
+  const safeDownloadJson = JSON.stringify(downloadGateConfig).replace(/<\/script>/gi, "<\\/script>");
+  const viewerHtml = injectHeadInlineScript(
+    indexRaw,
+    `window.__PXS_STATIC_HOST__ = true; window.__PXS_DOWNLOAD_GATE_CONFIG__ = ${safeDownloadJson};`
+  );
+
   const safeAuthJson = JSON.stringify(authRecord).replace(/<\/script>/gi, "<\\/script>");
   const adminHtml = injectHeadInlineScript(
     adminRaw,
@@ -106,6 +158,7 @@ export function buildStaticPages(options = {}) {
     outDir,
     adminUsername: authRecord.username,
     adminIterations: authRecord.iterations,
+    downloadCodeCount: downloadGateConfig.hashes.length,
     staticDirs: STATIC_ASSET_DIRS.slice()
   };
 }
@@ -125,19 +178,26 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPat
 if (isMain) {
   const { outDir } = parseCliArgs(process.argv.slice(2));
   const password = process.env.PXS_PAGES_PASS || "";
+  const downloadCodes = process.env.PXS_DOWNLOAD_CODES || "";
   const username = process.env.PXS_ADMIN_USER || "admin";
   if (!password.trim()) {
     console.error("错误：未设置环境变量 PXS_PAGES_PASS，拒绝构建缺少管理员口令校验的 GitHub Pages 产物。");
+    process.exit(1);
+  }
+  if (!downloadCodes.trim()) {
+    console.error("错误：未设置环境变量 PXS_DOWNLOAD_CODES，拒绝构建缺少下载码校验集的 GitHub Pages 产物。");
     process.exit(1);
   }
   const result = buildStaticPages({
     projectRoot: DEFAULT_PROJECT_ROOT,
     outDir,
     password,
+    downloadCodes,
     username
   });
   console.log(
     `[build-pages] 构建完成 -> ${result.outDir} ` +
-      `(index.html 匿名浏览 + admin.html PBKDF2-SHA256 管理员登录, user: ${result.adminUsername}, dirs: ${result.staticDirs.join("/")})`
+      `(index.html 匿名浏览 + ${result.downloadCodeCount} 个下载码哈希门禁, ` +
+      `admin.html PBKDF2-SHA256 管理员登录, user: ${result.adminUsername})`
   );
 }

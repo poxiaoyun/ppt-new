@@ -72,7 +72,19 @@
       downloadSubmitBtn: "验证并导出 PDF",
       downloadErrEmpty: "请输入下载码后再继续导出。",
       downloadErrInvalid: "下载码无效，请核对后重试或扫码添加微信获取。",
-      downloadVerifiedToast: "下载码验证通过，正在打开 PDF 导出..."
+      downloadErrUnconfigured: "当前环境未配置下载码校验集，请联系破晓石顾问获取授权版本。",
+      downloadVerifiedToast: "下载码验证通过，正在打开 PDF 导出...",
+      guardPrintBlockedTitle: "未授权打印导出",
+      guardPrintBlockedDesc: "请返回页面并点击右上角「导出 PDF」按钮，输入官方下载码验证通过后再导出完整高清矢量 PDF。",
+      guardPrintBlockedToast: "请点击右上角「导出 PDF」并输入下载码后导出",
+      guardSaveBlockedToast: "受保护内容不支持直接保存网页，请通过「导出 PDF」验证下载码获取",
+      guardCopyBlockedToast: "当前展示内容受版权保护，禁止直接复制",
+      guardInspectBlockedToast: "当前页面已开启内容保护模式",
+      guardWatermarkRestoredToast: "检测到防泄密水印被篡改，已自动恢复",
+      guardScreenshotTitle: "内容受版权与保密保护",
+      guardScreenshotDesc: "检测到截屏或录屏快捷操作。本资料仅供授权交流查看，请勿截屏外传；如需离线留存，请点击右上角「导出 PDF」并添加微信获取下载码。",
+      guardDismissBtn: "我知道了，继续浏览",
+      guardClipboardNotice: "破晓石科技 RUNE AI 2.0 受保护资料，请勿截屏外传。"
     },
     en: {
       adminSuffix: "Admin Studio",
@@ -124,7 +136,19 @@
       downloadSubmitBtn: "Verify & Export PDF",
       downloadErrEmpty: "Please enter a download code.",
       downloadErrInvalid: "Invalid download code. Please check again or scan WeChat to request one.",
-      downloadVerifiedToast: "Download code verified. Opening PDF export..."
+      downloadErrUnconfigured: "Download verification is not configured in this environment. Please contact Poxiaoshi.",
+      downloadVerifiedToast: "Download code verified. Opening PDF export...",
+      guardPrintBlockedTitle: "Unauthorized Print Blocked",
+      guardPrintBlockedDesc: "Please return to the page, click 'Export PDF' in the top-right bar, and enter a valid download code to export.",
+      guardPrintBlockedToast: "Please click 'Export PDF' and enter a download code first",
+      guardSaveBlockedToast: "Direct page saving is disabled. Use 'Export PDF' with a download code.",
+      guardCopyBlockedToast: "This presentation is protected; copying is disabled.",
+      guardInspectBlockedToast: "Content protection mode is active.",
+      guardWatermarkRestoredToast: "Security watermark tampering detected and restored.",
+      guardScreenshotTitle: "Protected Content Notice",
+      guardScreenshotDesc: "Screenshot shortcut detected. This deck is for authorized viewing only. To obtain an offline PDF, click 'Export PDF' and request a download code via WeChat.",
+      guardDismissBtn: "Understood, Continue",
+      guardClipboardNotice: "Protected Poxiaoshi RUNE AI 2.0 material. Do not redistribute."
     }
   };
 
