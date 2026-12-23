@@ -271,8 +271,8 @@
               : ""
           }
         </div>
-        ${partnerWallHtml}
         ${calloutHtml}
+        ${partnerWallHtml}
         ${closingCtaHtml}
         ${footerHtml}
       </article>

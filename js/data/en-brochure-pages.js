@@ -78,7 +78,7 @@
       }
     },
 
-    /* WP02 Company Profile (Page 03) */
+    /* WP02 Company Profile (Page 03 — top-media layout aligned with Page 02, partner wall pinned at bottom) */
     {
       id: "wp-02",
       chapter: "Company Profile",
@@ -90,34 +90,22 @@
       layout: "wp-standard-page",
       columns: 2,
       accentTone: "blue",
-      metrics: [
-        {
-          id: "w02-m1",
-          value: "400 NPUs",
-          label: "Dual-DC Ascend Production Cluster · 100+ PFLOPS",
-          note: "24/7 operation, zero major incidents (H2 2025–2026 live production)"
-        },
-        {
-          id: "w02-m2",
-          value: "10B+ / mo",
-          label: "Monthly Commercial Token Throughput",
-          note: "Sichuan regional AI center live telemetry (H2 2025–2026); >97% gateway health"
-        }
-      ],
       cards: [
         {
           id: "w02-c1",
           tag: "Full-Stack & Neutral",
           tone: "blue",
           title: "In-House Core Engines Across International & Domestic Silicon",
-          body: "Scheduling, P2P preheating, private AI Hub, and model gateway are built in-house for offline air-gapped delivery, allowing flexible hardware selection in every expansion phase."
+          body: "Scheduling, P2P preheating, private AI Hub, and model gateway are built in-house for offline air-gapped delivery, allowing flexible hardware selection in every expansion phase.",
+          kv: [{ k: "Cluster Scale", v: "400-NPU Dual-DC Cluster · 100+ PFLOPS 24/7 Live" }]
         },
         {
           id: "w02-c2",
           tag: "Turnkey Vendor Delivery",
           tone: "emerald",
           title: "End-to-End Support from Rack Commissioning to Commercial Ops",
-          body: "Deployed across regional AI centers, oil & gas, metallurgy, smart cities, and top universities with full architecture planning, model tuning, and operations enablement."
+          body: "Deployed across regional AI centers, oil & gas, metallurgy, smart cities, and top universities with full architecture planning, model tuning, and operations enablement.",
+          kv: [{ k: "Production Volume", v: "10B+ Monthly Commercial Tokens · >97% Gateway Health" }]
         }
       ],
       partners: [
@@ -132,8 +120,8 @@
         { id: "w02-pt9", name: "Wanwu Zhilian", logoUrl: "assets/customers/wanwuzhilian.png" }
       ],
       media: {
-        position: "bottom",
-        ratio: 40,
+        position: "top",
+        ratio: 42,
         sourceType: "diagram",
         diagramId: "dual-cluster-pulse",
         caption: "Fig 02 | Dual-DC 400-card domestic compute pooling & 10B+ monthly commercial Token telemetry"
