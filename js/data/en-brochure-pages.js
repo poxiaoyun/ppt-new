@@ -35,7 +35,7 @@
       }
     },
 
-    /* WP01 Industry Context (Page 02) */
+    /* WP01 Industry Context (Page 02 — top-media layout aligned with Page 06) */
     {
       id: "wp-01",
       chapter: "Industry Context",
@@ -46,39 +46,32 @@
       lead: "China's AI infrastructure has moved past pure hardware acquisition. The real barrier to ROI is the gap between 88% enterprise exploration and <10% production scale. RUNE AI 2.0 replaces 7–8 stitched open-source tools with one air-gapped platform—unifying NVIDIA and domestic silicon, securing weights in copy-proof vaults, and automating GPU-hour and Token settlement.",
       layout: "wp-standard-page",
       columns: 2,
-      metrics: [
-        {
-          id: "w01-m1",
-          value: "1,590 EFLOPS",
-          label: "Total National AI Compute Capacity",
-          note: "MIIT press briefing (China AI compute scale, end-2025); domestic chips rising"
-        },
-        {
-          id: "w01-m2",
-          value: "88% vs <10%",
-          label: "Exploration Pilots vs. Scaled Production",
-          note: "McKinsey 'The State of AI' (2025): adoption vs. enterprise-wide/agent scaling"
-        }
-      ],
+      accentTone: "blue",
       cards: [
         {
           id: "w01-c1",
           tag: "Infrastructure Gap",
           tone: "blue",
           title: "Fragmented Multi-Silicon & Unprotected Model Assets",
-          body: "Mixed NVIDIA and domestic cards suffer queuing alongside idle waste; concurrent pulls of 100GB+ models choke shared storage, while fine-tuned weights lack copy protection."
+          body: "Mixed NVIDIA and domestic cards suffer queuing alongside idle waste; concurrent pulls of 100GB+ models choke shared storage, while fine-tuned weights lack copy protection.",
+          kv: [{ k: "Compute Scale", v: "1,590+ EFLOPS National Capacity · +40% Multi-Silicon Utilization" }]
         },
         {
           id: "w01-c2",
           tag: "Operations Gap",
           tone: "violet",
           title: "Ungoverned Agent Traffic & Single-Mode Monetization",
-          body: "High-frequency AI Agents lack content guardrails and failover; bare-metal leasing leaves long-tail compute idle, and manual month-end billing stalls commercial growth."
+          body: "High-frequency AI Agents lack content guardrails and failover; bare-metal leasing leaves long-tail compute idle, and manual month-end billing stalls commercial growth.",
+          kv: [{ k: "Production Gap", v: "88% Pilots vs. <10% Production · Automated GPU & Token Billing" }]
         }
       ],
+      callout: {
+        label: "Path to Production",
+        text: "RUNE AI 2.0 replaces fragmented open-source tools with one air-gapped stack—unifying heterogeneous pooling, copy-proof model vaults, gateway guardrails, and automated billing."
+      },
       media: {
-        position: "bottom",
-        ratio: 44,
+        position: "top",
+        ratio: 42,
         sourceType: "diagram",
         diagramId: "chasm-ribbon",
         caption: "Fig 01 | Conversion losses from AI exploration (88%) to production (<10%) and Poxiaoshi's solution path"

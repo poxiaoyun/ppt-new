@@ -14,10 +14,10 @@
   const NS = (global.PXSPresentation = global.PXSPresentation || {});
   const deepClone = NS.deepClone;
 
-  const DB_NAME = "pxs_presentation_studio_v67";
+  const DB_NAME = "pxs_presentation_studio_v68";
   const DB_STORE = "workspace";
-  const DRAFT_KEY = "active_workspace_v67";
-  const LS_FALLBACK_KEY = "pxs_presentation_draft_v67";
+  const DRAFT_KEY = "active_workspace_v68";
+  const LS_FALLBACK_KEY = "pxs_presentation_draft_v68";
 
   function openDraftDB() {
     return new Promise((resolve, reject) => {
