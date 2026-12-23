@@ -1,7 +1,8 @@
 /* ==========================================================================
    前台访客 PDF 导出下载码验证门禁 (download-gate.js)
-   职责：内置 20 个加盐 SHA-256 下载码哈希（源码无明文泄露），引导普通访客添加微信获取下载码，
-         校验通过后在当前浏览器持久化已验证状态并放行导出 PDF；管理后台导出免此门禁
+   职责：源码不包含任何下载码明文或哈希；仅消费部署构建期注入的加盐 SHA-256 校验配置
+         （消费后立即从全局对象销毁，仅留私有闭包），引导普通访客添加微信获取下载码，
+         验证通过后方才授权触发受保护的 PDF 导出；管理后台导出免此门禁
    ========================================================================== */
 
 (function register(global, factory) {
@@ -14,33 +15,25 @@
 
   const NS = (global.PXSPresentation = global.PXSPresentation || {});
 
-  const DOWNLOAD_CODE_SALT = "pxs-rune-download-v1-2026";
-  const STORAGE_KEY = "pxs_download_verified_hash_v1";
-
-  const DOWNLOAD_CODE_HASHES = Object.freeze([
-    "07f96b723c1a29b40dac1782da06412e74622c2b6576db8b54ca0788a2c5e97d",
-    "72f7f9bd21cd661899197e987608a88d308712a5c9c68fdd4569a646a91fd2ee",
-    "6a89d90d886c0ce253889fbe013f1f67d4a94021ca8f00e99c14bf4b7b26099f",
-    "98718005df39a5ecd061a2c42ec1e3354c069c1023dd68623d10ce71304fd436",
-    "b042e79512dcc8decbefc9b98c1de441e1e571c9a27571c74e08b7e77a5ab413",
-    "b0db40650e3b910ed8bc2b001f92557fb6374c66260f7bb92b518f8f237e3e39",
-    "028c2a66d0d2257bc14098d8be9ed2a35d03b96d0c51297930c0116e8adce746",
-    "e2a0058ebd1646c51a26c44f69d992959a35e2afefb22b2d02806e498f97e6e8",
-    "35cb874ff9f1622fe2daa7348fade5c1a3adf814991cd08d448c5d5b1dfce76c",
-    "e8dabf1b265b8bca72952c63883f3f2a9dc7d8e93f35c1a684ed03f482a2fc9a",
-    "e45df2268f16e4efc4c9a02475e56e072c2d59440495f7a3147281a083348be3",
-    "80e8988f380b743ed0fa0bc67ebf67bc943be47a887364b2345c0efe44a2e0db",
-    "81e40db633501adeeb20b1a29255ff1f8143f3d446b813de55b5978f8a850c91",
-    "18a69cce6f1495973a39ee9c823d5444186af8a896a6f06979b8e50d32d06410",
-    "9a874ad423e28453d2a0f55ae8bb8ef380885309ce64dbf185458fbd853fb8e5",
-    "4f1929af89eea174eff13f199f62a1106bbae93ee8a8581638d0c9ceec982b22",
-    "e94da3243fd5dbbca6afbc9a7fe40b933828533ea7d3f44c2db46cbb5bab693e",
-    "d49898d4cb48a571e3229a05b1228055d4d9101eba1793863e4a7d2788a64bcb",
-    "9126d5315b783051d15a0ad4a48284f922be2aba0fc19e2914dfed582fff740d",
-    "dc8eabe1f747db325d82c41c7ba2abb6d96d17d71388741c0021d6ca32c860e6"
-  ]);
-
-  const HASH_SET = new Set(DOWNLOAD_CODE_HASHES);
+  /* 启动时立即将构建期注入的校验集收归私有闭包，并从 window 移除，避免控制台直接读取 */
+  const privateConfig = (function consumeInjectedConfig() {
+    const raw = global.__PXS_DOWNLOAD_GATE_CONFIG__;
+    try {
+      delete global.__PXS_DOWNLOAD_GATE_CONFIG__;
+    } catch (_) {
+      global.__PXS_DOWNLOAD_GATE_CONFIG__ = undefined;
+    }
+    if (!raw || typeof raw !== "object") {
+      return { salt: "", hashSet: new Set() };
+    }
+    const salt = typeof raw.salt === "string" ? raw.salt.trim() : "";
+    const hashes = Array.isArray(raw.hashes)
+      ? raw.hashes
+          .map((h) => String(h || "").trim().toLowerCase())
+          .filter((h) => /^[0-9a-f]{64}$/.test(h))
+      : [];
+    return { salt, hashSet: new Set(hashes) };
+  })();
 
   function normalizeDownloadCode(raw) {
     return String(raw || "")
@@ -49,7 +42,7 @@
       .replace(/[^A-Z0-9]/g, "");
   }
 
-  /* 零依赖纯 JS SHA-256（兼容 file:// 与非 HTTPS 内网环境） */
+  /* 零依赖纯 JS SHA-256（兼容 file:// 与非 HTTPS 环境） */
   const SHA256_K = [
     0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
     0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
@@ -156,8 +149,9 @@
 
   async function hashDownloadCode(rawCode, salt) {
     const normalized = normalizeDownloadCode(rawCode);
-    if (!normalized) return "";
-    const message = `${salt || DOWNLOAD_CODE_SALT}:${normalized}`;
+    const activeSalt = typeof salt === "string" ? salt : privateConfig.salt;
+    if (!normalized || !activeSalt) return "";
+    const message = `${activeSalt}:${normalized}`;
     if (global.crypto && global.crypto.subtle && typeof global.crypto.subtle.digest === "function") {
       try {
         const digest = await global.crypto.subtle.digest("SHA-256", utf8ToBytes(message));
@@ -172,16 +166,27 @@
   }
 
   async function verifyDownloadCode(rawCode, allowedHashes, salt) {
-    const digest = await hashDownloadCode(rawCode, salt);
-    if (!digest) return { valid: false, digest: "" };
-    const set = allowedHashes instanceof Set ? allowedHashes : Array.isArray(allowedHashes) ? new Set(allowedHashes) : HASH_SET;
-    return { valid: set.has(digest), digest };
+    const activeSalt = typeof salt === "string" ? salt : privateConfig.salt;
+    const set =
+      allowedHashes instanceof Set
+        ? allowedHashes
+        : Array.isArray(allowedHashes)
+          ? new Set(allowedHashes)
+          : privateConfig.hashSet;
+    if (!activeSalt || set.size === 0) {
+      return { valid: false, configured: false, digest: "" };
+    }
+    const digest = await hashDownloadCode(rawCode, activeSalt);
+    if (!digest) return { valid: false, configured: true, digest: "" };
+    return { valid: set.has(digest), configured: true, digest };
   }
 
   function createDownloadGate(deps) {
     const { store, showToast } = deps;
     let verifiedInMemory = false;
     let pendingAction = null;
+
+    const storageKey = privateConfig.salt ? `pxs_dl_proof_${privateConfig.salt.slice(0, 10)}` : "";
 
     const modal = typeof document !== "undefined" ? document.getElementById("download-code-modal") : null;
     const form = typeof document !== "undefined" ? document.getElementById("download-code-form") : null;
@@ -197,11 +202,16 @@
     const phoneEl = typeof document !== "undefined" ? document.getElementById("download-modal-phone") : null;
     const labelEl = typeof document !== "undefined" ? document.getElementById("download-code-label") : null;
 
+    function hasConfiguredCodes() {
+      return Boolean(privateConfig.salt && privateConfig.hashSet.size > 0);
+    }
+
     function isAlreadyVerified() {
+      if (!hasConfiguredCodes()) return false;
       if (verifiedInMemory) return true;
       try {
-        const savedHash = global.localStorage && global.localStorage.getItem(STORAGE_KEY);
-        if (savedHash && HASH_SET.has(savedHash)) {
+        const saved = storageKey && global.localStorage && global.localStorage.getItem(storageKey);
+        if (saved && privateConfig.hashSet.has(saved)) {
           verifiedInMemory = true;
           return true;
         }
@@ -214,8 +224,8 @@
     function markVerified(digest) {
       verifiedInMemory = true;
       try {
-        if (global.localStorage) {
-          global.localStorage.setItem(STORAGE_KEY, digest);
+        if (storageKey && global.localStorage) {
+          global.localStorage.setItem(storageKey, digest);
         }
       } catch (_) {
         // Ignore storage errors
@@ -265,7 +275,7 @@
     function openModal(onUnlocked) {
       pendingAction = onUnlocked;
       syncModalCopy();
-      showError("");
+      showError(hasConfiguredCodes() ? "" : tr("downloadErrUnconfigured"));
       if (input) input.value = "";
       if (modal) modal.classList.add("is-open");
       if (input) {
@@ -291,6 +301,10 @@
     if (form) {
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (!hasConfiguredCodes()) {
+          showError(tr("downloadErrUnconfigured"));
+          return;
+        }
         const code = input ? input.value : "";
         if (!normalizeDownloadCode(code)) {
           showError(tr("downloadErrEmpty"));
@@ -320,22 +334,22 @@
     }
 
     function requestExport(onAllowed) {
-      if (isAlreadyVerified() || !modal) {
+      if (isAlreadyVerified()) {
         if (typeof onAllowed === "function") onAllowed();
         return;
       }
+      if (!modal) return;
       openModal(onAllowed);
     }
 
     return {
       requestExport,
       isAlreadyVerified,
+      hasConfiguredCodes,
       closeModal
     };
   }
 
-  NS.DOWNLOAD_CODE_SALT = DOWNLOAD_CODE_SALT;
-  NS.DOWNLOAD_CODE_HASHES = DOWNLOAD_CODE_HASHES;
   NS.normalizeDownloadCode = normalizeDownloadCode;
   NS.sha256HexSync = sha256HexSync;
   NS.hashDownloadCode = hashDownloadCode;

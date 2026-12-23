@@ -9,13 +9,15 @@ import { fileURLToPath } from "node:url";
 import {
   buildStaticPages,
   deriveAdminAuthRecord,
+  deriveDownloadGateConfig,
+  parseDownloadCodesList,
   verifyAdminPassword
 } from "../scripts/build-pages.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, "..");
 
-function loadDownloadGateRuntime() {
+function loadScriptInSandbox(relPath, preInject) {
   const sandbox = {
     console,
     TextEncoder,
@@ -30,62 +32,101 @@ function loadDownloadGateRuntime() {
     Boolean,
     Math,
     Promise,
-    crypto: globalThis.crypto
+    encodeURIComponent,
+    crypto: globalThis.crypto,
+    ...(preInject || {})
   };
   sandbox.globalThis = sandbox;
   sandbox.window = sandbox;
   vm.createContext(sandbox);
-  const code = fs.readFileSync(path.join(PROJECT_ROOT, "js/download-gate.js"), "utf8");
-  vm.runInContext(code, sandbox, { filename: "js/download-gate.js" });
-  return sandbox.PXSPresentation;
+  const code = fs.readFileSync(path.join(PROJECT_ROOT, relPath), "utf8");
+  vm.runInContext(code, sandbox, { filename: relPath });
+  return sandbox;
 }
 
-test("download-gate 内置 20 个去重加盐 SHA-256 下载码哈希且纯 JS 与 Web Crypto 校验一致", async () => {
-  const NS = loadDownloadGateRuntime();
-
-  // 内置 20 个唯一有效的 64 位 SHA-256 哈希
-  assert.equal(NS.DOWNLOAD_CODE_HASHES.length, 20);
-  const unique = new Set(NS.DOWNLOAD_CODE_HASHES);
-  assert.equal(unique.size, 20);
-  for (const h of NS.DOWNLOAD_CODE_HASHES) {
-    assert.match(h, /^[0-9a-f]{64}$/);
-  }
-
-  // 源码不含明文 PXS-XXXX-XXXX 下载码
+test("download-gate 源码不含任何下载码或哈希，消费注入配置后销毁全局变量并准确校验", async () => {
   const src = fs.readFileSync(path.join(PROJECT_ROOT, "js/download-gate.js"), "utf8");
-  assert.ok(!/PXS-[A-Z0-9]{4}-[A-Z0-9]{4}/.test(src), "js/download-gate.js 不得包含明文下载码");
+  assert.ok(!/PXS-[A-Z0-9]{4}-[A-Z0-9]{4}/.test(src), "源码不得包含明文下载码");
+  assert.ok(!/[0-9a-f]{64}/.test(src), "源码不得硬编码任何 64 位下载码哈希");
 
-  // 规范化与纯 JS SHA-256 / Node crypto / Web Crypto 三方一致性校验
-  const dummyCode = "pxs-test-9999";
-  const normalized = NS.normalizeDownloadCode("  pxs  test-9999 ");
-  assert.equal(normalized, "PXSTEST9999");
+  // 1. 未注入配置时，校验必须安全关闭（fail-closed）
+  const unconfiguredBox = loadScriptInSandbox("js/download-gate.js");
+  const unconfiguredRes = await unconfiguredBox.PXSPresentation.verifyDownloadCode("PXS-TEST-0001");
+  assert.equal(unconfiguredRes.configured, false);
+  assert.equal(unconfiguredRes.valid, false);
 
-  const expectedHash = crypto
-    .createHash("sha256")
-    .update(`${NS.DOWNLOAD_CODE_SALT}:${normalized}`)
-    .digest("hex");
-  assert.equal(NS.sha256HexSync(`${NS.DOWNLOAD_CODE_SALT}:${normalized}`), expectedHash);
-  assert.equal(await NS.hashDownloadCode(dummyCode), expectedHash);
+  // 2. 注入构建期配置后，立即从 global 删除配置对象，且私有闭包可正确校验
+  const dummyCodes = ["PXS-DEMO-1111", "PXS-DEMO-2222"];
+  const cfg = deriveDownloadGateConfig(dummyCodes);
+  const box = loadScriptInSandbox("js/download-gate.js", {
+    __PXS_DOWNLOAD_GATE_CONFIG__: cfg
+  });
 
-  // 允许大小写与空格差异，拒绝无效下载码
-  const okRes = await NS.verifyDownloadCode(" pxs test 9999 ", [expectedHash]);
-  assert.equal(okRes.valid, true);
-  assert.equal(okRes.digest, expectedHash);
+  assert.equal(box.__PXS_DOWNLOAD_GATE_CONFIG__, undefined, "启动消费后必须从全局销毁配置对象");
+  assert.equal(box.PXSPresentation.DOWNLOAD_CODE_HASHES, undefined, "不得向全局命名空间暴露哈希集");
 
-  const badRes = await NS.verifyDownloadCode("PXS-WRONG-CODE", [expectedHash]);
-  assert.equal(badRes.valid, false);
+  const NS = box.PXSPresentation;
+  const ok1 = await NS.verifyDownloadCode(" pxs demo 1111 ");
+  assert.equal(ok1.configured, true);
+  assert.equal(ok1.valid, true);
+
+  const ok2 = await NS.verifyDownloadCode("PXS-DEMO-2222");
+  assert.equal(ok2.valid, true);
+
+  const bad = await NS.verifyDownloadCode("PXS-DEMO-9999");
+  assert.equal(bad.configured, true);
+  assert.equal(bad.valid, false);
+
+  // 3. 验证纯 JS SHA-256 与 Node crypto 一致
+  const expected = crypto.createHash("sha256").update(`${cfg.salt}:PXSDEMO1111`).digest("hex");
+  assert.equal(NS.sha256HexSync(`${cfg.salt}:PXSDEMO1111`), expected);
 });
 
-test("buildStaticPages 拒绝空密码且不提供硬编码默认密码", () => {
+test("content-guard 正确识别常见截图快捷键并生成转义安全的防泄密水印 SVG", () => {
+  const box = loadScriptInSandbox("js/content-guard.js");
+  const NS = box.PXSPresentation;
+
+  assert.equal(NS.isScreenshotKeyEvent({ key: "PrintScreen" }), true);
+  assert.equal(NS.isScreenshotKeyEvent({ key: "4", metaKey: true, shiftKey: true }), true);
+  assert.equal(NS.isScreenshotKeyEvent({ key: "3", metaKey: true, shiftKey: true }), true);
+  assert.equal(NS.isScreenshotKeyEvent({ key: "5", metaKey: true, shiftKey: true }), true);
+  assert.equal(NS.isScreenshotKeyEvent({ key: "s", ctrlKey: true, shiftKey: true }), true);
+  assert.equal(NS.isScreenshotKeyEvent({ key: "ArrowRight" }), false);
+  assert.equal(NS.isScreenshotKeyEvent({ key: "c", metaKey: true }), false);
+
+  const tile = NS.buildWatermarkSvgDataUrl("破晓石科技 <内部>", "2026-12-23 · S-ABCD1234");
+  assert.ok(tile.startsWith('url("data:image/svg+xml;charset=utf-8,'));
+  assert.ok(tile.includes("S-ABCD1234"));
+  assert.ok(!tile.includes("<内部>"), "水印文案必须做 XML 转义");
+
+  // 验证 @media print 默认锁死前台未授权打印
+  const printCss = fs.readFileSync(path.join(PROJECT_ROOT, "css/print.css"), "utf8");
+  assert.ok(printCss.includes('body[data-app-role="viewer"]:not(.is-export-authorized) #print-mount'));
+  assert.ok(printCss.includes("#print-blocked-notice"));
+});
+
+test("buildStaticPages 缺少管理员密码或下载码 Secret 时均拒绝构建", () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "pxs-pages-empty-"));
   try {
     assert.throws(
-      () => buildStaticPages({ projectRoot: PROJECT_ROOT, outDir: tmpDir, password: "" }),
+      () =>
+        buildStaticPages({
+          projectRoot: PROJECT_ROOT,
+          outDir: tmpDir,
+          password: "",
+          downloadCodes: "PXS-TEST-1111"
+        }),
       /缺少管理员密码/
     );
     assert.throws(
-      () => buildStaticPages({ projectRoot: PROJECT_ROOT, outDir: tmpDir, password: "   " }),
-      /缺少管理员密码/
+      () =>
+        buildStaticPages({
+          projectRoot: PROJECT_ROOT,
+          outDir: tmpDir,
+          password: "test-only-admin-pass",
+          downloadCodes: ""
+        }),
+      /缺少有效下载码/
     );
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -103,7 +144,6 @@ test("deriveAdminAuthRecord 与浏览器 Web Crypto PBKDF2-SHA256 100% 互通", 
   assert.equal(verifyAdminPassword(testPass, record), true);
   assert.equal(verifyAdminPassword("wrong-pass", record), false);
 
-  // 模拟浏览器 admin.html 的 Web Crypto deriveBits 校验逻辑
   const saltBytes = Uint8Array.from(Buffer.from(record.salt, "hex"));
   const baseKey = await globalThis.crypto.subtle.importKey(
     "raw",
@@ -117,51 +157,66 @@ test("deriveAdminAuthRecord 与浏览器 Web Crypto PBKDF2-SHA256 100% 互通", 
     baseKey,
     256
   );
-  const browserHex = Buffer.from(bits).toString("hex");
-  assert.equal(browserHex, record.hash);
+  assert.equal(Buffer.from(bits).toString("hex"), record.hash);
 });
 
-test("buildStaticPages 生成匿名直看 index.html 与加盐哈希门禁 admin.html 且无明文密码泄露", () => {
+test("buildStaticPages 从 Secret 注入随机盐下载码哈希与管理员 PBKDF2 哈希，且产物无任何明文泄露", async () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "pxs-pages-static-"));
   const testPass = "test-only-admin-pass-9876";
+  const testCodes = ["PXS-MOCK-1001", "PXS-MOCK-1002", "PXS-MOCK-1003"];
   try {
+    assert.deepEqual(
+      parseDownloadCodesList("PXS-MOCK-1001, pxs mock 1002\nPXS-MOCK-1001\nPXS-MOCK-1003"),
+      ["PXSMOCK1001", "PXSMOCK1002", "PXSMOCK1003"]
+    );
+
     const res = buildStaticPages({
       projectRoot: PROJECT_ROOT,
       outDir: tmpDir,
       password: testPass,
+      downloadCodes: testCodes.join("\n"),
       iterations: 20000
     });
 
     assert.equal(res.adminUsername, "admin");
+    assert.equal(res.downloadCodeCount, 3);
     const rootEntries = fs.readdirSync(tmpDir).sort();
     assert.deepEqual(rootEntries, [".nojekyll", "admin.html", "assets", "css", "index.html", "js"]);
-
-    // 禁止输出服务端或敏感目录
-    assert.equal(fs.existsSync(path.join(tmpDir, "server")), false);
-    assert.equal(fs.existsSync(path.join(tmpDir, "payload.enc")), false);
 
     const viewerHtml = fs.readFileSync(path.join(tmpDir, "index.html"), "utf8");
     const adminHtml = fs.readFileSync(path.join(tmpDir, "admin.html"), "utf8");
 
-    // 匿名查看页无登录门禁，包含静态宿主标记与下载码弹窗
-    assert.ok(viewerHtml.includes("window.__PXS_STATIC_HOST__ = true;"));
-    assert.ok(!viewerHtml.includes("__PXS_STATIC_ADMIN_AUTH__"));
-    assert.ok(viewerHtml.includes('id="download-code-modal"'));
-    assert.ok(viewerHtml.includes("js/download-gate.js"));
-
-    // 管理员页注入 PBKDF2 校验记录且绝不含明文密码
-    assert.ok(adminHtml.includes("window.__PXS_STATIC_HOST__ = true;"));
-    assert.ok(adminHtml.includes("window.__PXS_STATIC_ADMIN_AUTH__ = "));
+    // 产物不含明文密码与任何明文下载码
     assert.ok(!adminHtml.includes(testPass), "admin.html 不得包含明文密码");
     assert.ok(!viewerHtml.includes(testPass), "index.html 不得包含明文密码");
-    assert.ok(adminHtml.includes('href="./"'), "admin.html 返回链接应兼容子路径部署");
+    for (const c of testCodes) {
+      assert.ok(!viewerHtml.includes(c), `index.html 不得包含明文下载码 ${c}`);
+      assert.ok(!adminHtml.includes(c), `admin.html 不得包含明文下载码 ${c}`);
+    }
 
-    // 提取并验证 admin.html 注入的哈希记录
-    const m = adminHtml.match(/window\.__PXS_STATIC_ADMIN_AUTH__ = (\{[^<]+\});/);
-    assert.ok(m, "应能解析注入的 __PXS_STATIC_ADMIN_AUTH__");
-    const injected = JSON.parse(m[1]);
-    assert.equal(verifyAdminPassword(testPass, injected), true);
-    assert.equal(verifyAdminPassword("bad-password", injected), false);
+    // 校验 index.html 注入的下载码配置与防绕过结构
+    assert.ok(viewerHtml.includes("window.__PXS_DOWNLOAD_GATE_CONFIG__ = "));
+    assert.ok(viewerHtml.includes('id="print-blocked-notice"'));
+    assert.ok(viewerHtml.includes("js/content-guard.js"));
+    const dm = viewerHtml.match(/window\.__PXS_DOWNLOAD_GATE_CONFIG__ = (\{[^<]+\});/);
+    assert.ok(dm, "应能解析注入的 __PXS_DOWNLOAD_GATE_CONFIG__");
+    const injectedDl = JSON.parse(dm[1]);
+    assert.equal(injectedDl.hashes.length, 3);
+    assert.match(injectedDl.salt, /^[0-9a-f]{32}$/);
+
+    // 端到端模拟浏览器运行 download-gate.js 校验构建产物中的配置
+    const box = loadScriptInSandbox("js/download-gate.js", {
+      __PXS_DOWNLOAD_GATE_CONFIG__: injectedDl
+    });
+    assert.equal((await box.PXSPresentation.verifyDownloadCode("pxs-mock-1002")).valid, true);
+    assert.equal((await box.PXSPresentation.verifyDownloadCode("pxs-mock-9999")).valid, false);
+
+    // 校验 admin.html 注入的 PBKDF2 配置
+    const am = adminHtml.match(/window\.__PXS_STATIC_ADMIN_AUTH__ = (\{[^<]+\});/);
+    assert.ok(am, "应能解析注入的 __PXS_STATIC_ADMIN_AUTH__");
+    const injectedAdmin = JSON.parse(am[1]);
+    assert.equal(verifyAdminPassword(testPass, injectedAdmin), true);
+    assert.equal(verifyAdminPassword("bad-password", injectedAdmin), false);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

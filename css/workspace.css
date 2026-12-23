@@ -405,7 +405,96 @@ body.is-login-required .app-shell {
   display: none !important;
 }
 
-/* 打印专用挂载容器在屏幕态隐藏 */
-#print-mount {
+/* 打印专用挂载容器与未授权打印提示在屏幕态隐藏 */
+#print-mount,
+#print-blocked-notice {
   display: none;
+}
+
+/* 前台只读内容防复制、防拖拽与防截屏遮罩 */
+body.is-content-protected .canvas-area,
+body.is-content-protected .outline-rail {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body.is-content-protected img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+body.is-privacy-shielded .app-shell {
+  filter: blur(22px);
+  pointer-events: none;
+  transition: filter 0.12s ease;
+}
+
+.pxs-privacy-shield {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.32);
+  backdrop-filter: blur(8px);
+  z-index: 260;
+}
+
+.pxs-privacy-shield.is-visible {
+  display: flex;
+}
+
+.pxs-privacy-card {
+  width: 420px;
+  max-width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.18);
+  padding: 28px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pxs-privacy-pulse {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pxs-privacy-pulse span:first-child {
+  width: 20px;
+  height: 4px;
+  border-radius: 999px;
+  background: #615DFF;
+}
+
+.pxs-privacy-pulse span:last-child {
+  width: 8px;
+  height: 4px;
+  border-radius: 999px;
+  background: #46D9EB;
+}
+
+.pxs-privacy-title {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+.pxs-privacy-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+.pxs-privacy-meta {
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--ink-muted);
+  padding-bottom: 6px;
 }

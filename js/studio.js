@@ -398,6 +398,22 @@
         ? NS.createDownloadGate({ store, showToast })
         : null;
 
+    function requestPdfExport() {
+      if (downloadGate) {
+        downloadGate.requestExport(() => exporter.printCurrentModePDF());
+      } else {
+        exporter.printCurrentModePDF();
+      }
+    }
+
+    if (!isAdmin && typeof NS.createContentGuard === "function") {
+      NS.createContentGuard({
+        store,
+        onRequestAuthorizedPrint: requestPdfExport,
+        showToast
+      });
+    }
+
     function renderAll(skipInspectorRebuild) {
       renderTopbarAndOutline();
       renderCanvas();
@@ -483,13 +499,7 @@
       });
 
       if (els.btnPrintPdfDirect) {
-        els.btnPrintPdfDirect.addEventListener("click", () => {
-          if (downloadGate) {
-            downloadGate.requestExport(() => exporter.printCurrentModePDF());
-          } else {
-            exporter.printCurrentModePDF();
-          }
-        });
+        els.btnPrintPdfDirect.addEventListener("click", requestPdfExport);
       }
 
       if (isAdmin && els.btnUndo) {
