@@ -103,6 +103,17 @@ docker run -d -p 8090:8090 -v $(pwd)/data:/app/data \
   -e PXS_ADMIN_USER=admin -e PXS_ADMIN_PASS='请替换为强密码' pxs-studio
 
 # 2. 运行语法静态检查与全量契约/集成回归测试
-node --check js/*.js js/diagrams/*.js js/data/*.js server/*.mjs
-node --test tests/store-and-render.test.mjs tests/server-and-versions.test.mjs
+node --check js/*.js js/diagrams/*.js js/data/*.js server/*.mjs scripts/*.mjs
+node --test tests/store-and-render.test.mjs tests/server-and-versions.test.mjs tests/pages-build.test.mjs
+
+# 3. 本地预演 GitHub Pages 静态加密构建（产物输出至 dist/，不提交 Git）
+PXS_PAGES_PASS='请替换为访问密码' node scripts/build-pages.mjs --out dist
 ```
+
+## GitHub Pages 自动部署（静态加密访问）
+
+仓库内置 `.github/workflows/deploy-pages.yml`，推送至 `main` 分支或手动触发工作流时自动构建并部署至 GitHub Pages：
+
+- 在仓库 `Settings → Secrets and variables → Actions` 配置 Secret：`PXS_PAGES_PASS`（**切勿将明文密码写入代码库或工作流文件**）。
+- 构建脚本 `scripts/build-pages.mjs` 使用零外部依赖的 `PBKDF2-SHA256`（210,000 次迭代）+ `AES-256-GCM` 将完整展示包（HTML/CSS/JS/中英双语数据/图片资源）加密为 `payload.enc`，访问者输入正确密码后在浏览器端通过 Web Crypto 解密进入展示（含中英切换、全屏放映与 PDF 导出）。
+- GitHub Pages 仅部署前台只读加密展示站点，不包含需 Node.js 后端支撑的 `/admin` 管理后台。

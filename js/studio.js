@@ -68,7 +68,7 @@
     }
 
     const initialLang = typeof NS.readInitialLangFromUrl === "function" ? NS.readInitialLangFromUrl() : "zh";
-    const store = NS.createStore(undefined, initialLang);
+    const store = NS.createStore(global.__PXS_EMBEDDED_STATE__, initialLang);
     global.__pxsStore = store;
 
     const ui = {
