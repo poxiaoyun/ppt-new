@@ -106,14 +106,14 @@ docker run -d -p 8090:8090 -v $(pwd)/data:/app/data \
 node --check js/*.js js/diagrams/*.js js/data/*.js server/*.mjs scripts/*.mjs
 node --test tests/store-and-render.test.mjs tests/server-and-versions.test.mjs tests/pages-build.test.mjs
 
-# 3. 本地预演 GitHub Pages 静态加密构建（产物输出至 dist/，不提交 Git）
-PXS_PAGES_PASS='请替换为访问密码' node scripts/build-pages.mjs --out dist
+# 3. 本地预演 GitHub Pages 静态构建（产物输出至 dist/，不提交 Git）
+PXS_PAGES_PASS='请替换为管理员密码' node scripts/build-pages.mjs --out dist
 ```
 
-## GitHub Pages 自动部署（静态加密访问）
+## GitHub Pages 自动部署（前台匿名查看 + 导出下载码 + 后台登录编辑）
 
 仓库内置 `.github/workflows/deploy-pages.yml`，推送至 `main` 分支或手动触发工作流时自动构建并部署至 GitHub Pages：
 
-- 在仓库 `Settings → Secrets and variables → Actions` 配置 Secret：`PXS_PAGES_PASS`（**切勿将明文密码写入代码库或工作流文件**）。
-- 构建脚本 `scripts/build-pages.mjs` 使用零外部依赖的 `PBKDF2-SHA256`（210,000 次迭代）+ `AES-256-GCM` 将完整展示包（HTML/CSS/JS/中英双语数据/图片资源）加密为 `payload.enc`，访问者输入正确密码后在浏览器端通过 Web Crypto 解密进入展示（含中英切换、全屏放映与 PDF 导出）。
-- GitHub Pages 仅部署前台只读加密展示站点，不包含需 Node.js 后端支撑的 `/admin` 管理后台。
+- **前台匿名展示（`/`）**：普通访客无需登录即可直接浏览全部 26 页 PPT 与 11 页白皮书彩页（含中英切换与全屏放映）。
+- **访客导出下载码门禁**：普通访客点击「导出 PDF」时弹出微信扫码提示（复用官方二维码 `assets/brand/qrcode.jpg`），验证内置 20 个下载码之一后放行导出并在当前浏览器记住状态；源码仅存加盐 SHA-256 哈希，不暴露明文码（管理后台导出免下载码）。
+- **管理员编辑入口（`/admin.html`）**：构建脚本 `scripts/build-pages.mjs` 从 GitHub Actions Secret `PXS_PAGES_PASS` 读取管理员密码，派生随机加盐 `PBKDF2-SHA256`（210,000 次迭代）校验哈希注入 `admin.html`（仓库与产物均无明文密码）；管理员登录后可进入静态本地编辑模式（编辑内容、本地存草稿、导入/导出 JSON、导出独立 HTML 与 PDF）。

@@ -16,7 +16,7 @@
   let unauthorizedHandler = null;
 
   function isBackendAvailable() {
-    if (global.__PXS_READONLY_EXPORT__) return false;
+    if (global.__PXS_READONLY_EXPORT__ || global.__PXS_STATIC_HOST__) return false;
     if (typeof location === "undefined") return false;
     return location.protocol === "http:" || location.protocol === "https:";
   }

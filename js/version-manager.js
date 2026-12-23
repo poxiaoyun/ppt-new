@@ -191,6 +191,77 @@
     let cachedVersions = [];
     let isBootstrappingDraft = false;
 
+    function getStaticAuthConfig() {
+      const cfg = global.__PXS_STATIC_ADMIN_AUTH__;
+      if (cfg && typeof cfg === "object" && cfg.salt && cfg.hash) return cfg;
+      return null;
+    }
+
+    function isStaticAdminMode() {
+      return Boolean(getStaticAuthConfig() && !NS.apiClient.isBackendAvailable());
+    }
+
+    function getStaticSessionKey() {
+      const cfg = getStaticAuthConfig();
+      const suffix = cfg && cfg.hash ? String(cfg.hash).slice(0, 12) : "default";
+      return `pxs_static_admin_session_${suffix}`;
+    }
+
+    function hexToBytes(hex) {
+      const clean = String(hex || "").trim();
+      const out = new Uint8Array(clean.length / 2);
+      for (let i = 0; i < out.length; i++) {
+        out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+      }
+      return out;
+    }
+
+    function bytesToHex(bytes) {
+      return Array.from(bytes)
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function timingSafeEqualHex(a, b) {
+      const sa = String(a || "").toLowerCase();
+      const sb = String(b || "").toLowerCase();
+      if (!sa || sa.length !== sb.length) return false;
+      let diff = 0;
+      for (let i = 0; i < sa.length; i++) {
+        diff |= sa.charCodeAt(i) ^ sb.charCodeAt(i);
+      }
+      return diff === 0;
+    }
+
+    async function verifyStaticCredentials(username, password) {
+      const cfg = getStaticAuthConfig();
+      if (!cfg) return false;
+      const expectedUser = String(cfg.username || "admin").trim();
+      if (String(username || "").trim() !== expectedUser) return false;
+      if (!global.crypto || !global.crypto.subtle) {
+        throw new Error("当前浏览器环境不支持 Web Crypto，请通过 HTTPS 访问管理后台");
+      }
+      const enc = new TextEncoder();
+      const baseKey = await global.crypto.subtle.importKey(
+        "raw",
+        enc.encode(String(password || "")),
+        "PBKDF2",
+        false,
+        ["deriveBits"]
+      );
+      const bits = await global.crypto.subtle.deriveBits(
+        {
+          name: "PBKDF2",
+          salt: hexToBytes(cfg.salt),
+          iterations: Number(cfg.iterations) || 210000,
+          hash: "SHA-256"
+        },
+        baseKey,
+        256
+      );
+      return timingSafeEqualHex(bytesToHex(new Uint8Array(bits)), cfg.hash);
+    }
+
     function setDraftStatus(text, isDirty) {
       if (!els.draftBadge) return;
       els.draftBadge.textContent = text;
@@ -381,6 +452,24 @@
           const password = els.loginPass ? els.loginPass.value : "";
           if (els.loginSubmit) els.loginSubmit.disabled = true;
           try {
+            if (isStaticAdminMode()) {
+              const ok = await verifyStaticCredentials(username, password);
+              if (!ok) {
+                throw new Error("管理员账号或密码错误");
+              }
+              try {
+                global.sessionStorage && global.sessionStorage.setItem(getStaticSessionKey(), "1");
+              } catch (_) {
+                // Ignore restricted sessionStorage
+              }
+              document.body.classList.add("is-static-admin");
+              hideLoginGate();
+              await store.loadSavedDraft().catch(() => {});
+              setDraftStatus("静态本地模式（自动存本地）", false);
+              if (typeof onAuthenticatedReady === "function") onAuthenticatedReady();
+              showToast("登录成功（静态本地编辑模式，变更保存在当前浏览器）");
+              return;
+            }
             await NS.apiClient.login(username, password);
             hideLoginGate();
             await loadServerDraftAndVersions();
@@ -511,6 +600,16 @@
       if (els.btnLogout) {
         els.btnLogout.addEventListener("click", async () => {
           flushInlineEdit();
+          if (isStaticAdminMode()) {
+            await store.saveDraftNow().catch(() => {});
+            try {
+              global.sessionStorage && global.sessionStorage.removeItem(getStaticSessionKey());
+            } catch (_) {
+              // Ignore
+            }
+            showLoginGate("您已安全退出管理后台");
+            return;
+          }
           await saveDraftToServerNow().catch(() => {});
           await NS.apiClient.logout().catch(() => {});
           showLoginGate("您已安全退出管理后台");
@@ -523,6 +622,25 @@
       NS.apiClient.setUnauthorizedHandler(() => {
         showLoginGate("登录状态已过期，请重新登录");
       });
+
+      if (isStaticAdminMode()) {
+        document.body.classList.add("is-static-admin");
+        let restored = false;
+        try {
+          restored = Boolean(global.sessionStorage && global.sessionStorage.getItem(getStaticSessionKey()) === "1");
+        } catch (_) {
+          restored = false;
+        }
+        if (restored) {
+          hideLoginGate();
+          await store.loadSavedDraft().catch(() => {});
+          setDraftStatus("静态本地模式（自动存本地）", false);
+          if (typeof onAuthenticatedReady === "function") onAuthenticatedReady();
+          return true;
+        }
+        showLoginGate("");
+        return false;
+      }
 
       if (!NS.apiClient.isBackendAvailable()) {
         hideLoginGate();

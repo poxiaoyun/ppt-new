@@ -32,7 +32,7 @@ jobs:
           node --check js/*.js js/diagrams/*.js js/data/*.js server/*.mjs scripts/*.mjs
           node --test tests/store-and-render.test.mjs tests/server-and-versions.test.mjs tests/pages-build.test.mjs
 
-      - name: Build AES-256-GCM encrypted static bundle
+      - name: Build GitHub Pages static site (public viewer + PBKDF2-gated admin)
         env:
           PXS_PAGES_PASS: ${{ secrets.PXS_PAGES_PASS }}
         run: |

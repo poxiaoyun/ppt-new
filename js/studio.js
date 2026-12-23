@@ -393,6 +393,11 @@
           })
         : null;
 
+    const downloadGate =
+      !isAdmin && typeof NS.createDownloadGate === "function"
+        ? NS.createDownloadGate({ store, showToast })
+        : null;
+
     function renderAll(skipInspectorRebuild) {
       renderTopbarAndOutline();
       renderCanvas();
@@ -478,7 +483,13 @@
       });
 
       if (els.btnPrintPdfDirect) {
-        els.btnPrintPdfDirect.addEventListener("click", () => exporter.printCurrentModePDF());
+        els.btnPrintPdfDirect.addEventListener("click", () => {
+          if (downloadGate) {
+            downloadGate.requestExport(() => exporter.printCurrentModePDF());
+          } else {
+            exporter.printCurrentModePDF();
+          }
+        });
       }
 
       if (isAdmin && els.btnUndo) {
@@ -567,7 +578,7 @@
         const EXPORT_COMMANDS = {
           "save-now": async () => {
             flushActiveInlineEdit();
-            if (adminManager && adminManager.isAuthenticated()) {
+            if (adminManager && adminManager.isAuthenticated() && NS.apiClient.isBackendAvailable()) {
               await adminManager.saveDraftToServerNow();
               showToast("已将当前编辑进度保存至服务端草稿");
               return;
@@ -642,7 +653,7 @@
         if (isAdmin && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
           e.preventDefault();
           flushActiveInlineEdit();
-          if (adminManager && adminManager.isAuthenticated()) {
+          if (adminManager && adminManager.isAuthenticated() && NS.apiClient.isBackendAvailable()) {
             adminManager.saveDraftToServerNow().then(() => showToast("已保存服务端草稿"));
           } else {
             exporter.saveProjectJSON(false);
@@ -701,7 +712,7 @@
       adminManager
         .bootstrap()
         .then((hasBackend) => {
-          if (!hasBackend && !NS.apiClient.isBackendAvailable()) {
+          if (!hasBackend && !NS.apiClient.isBackendAvailable() && adminManager.isAuthenticated()) {
             return store.loadSavedDraft();
           }
           return null;

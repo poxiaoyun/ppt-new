@@ -397,6 +397,10 @@ body.is-readonly-export .inspector-drawer {
   display: none !important;
 }
 
+body.is-static-admin .server-only-ctrl {
+  display: none !important;
+}
+
 body.is-login-required .app-shell {
   display: none !important;
 }
