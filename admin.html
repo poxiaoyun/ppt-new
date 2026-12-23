@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>RUNE AI 企业级智算平台 2.0 | 管理后台</title>
   <link rel="icon" href="assets/brand/logo.svg" type="image/svg+xml"/>
-  <link rel="stylesheet" href="css/tokens.css?v=20261222-80"/>
-  <link rel="stylesheet" href="css/workspace.css?v=20261222-80"/>
-  <link rel="stylesheet" href="css/editor-panels.css?v=20261222-80"/>
-  <link rel="stylesheet" href="css/slides.css?v=20261222-80"/>
-  <link rel="stylesheet" href="css/slides-layouts.css?v=20261222-80"/>
-  <link rel="stylesheet" href="css/brochure.css?v=20261222-80"/>
-  <link rel="stylesheet" href="css/print.css?v=20261222-80"/>
+  <link rel="stylesheet" href="css/tokens.css?v=20261223-81"/>
+  <link rel="stylesheet" href="css/workspace.css?v=20261223-81"/>
+  <link rel="stylesheet" href="css/editor-panels.css?v=20261223-81"/>
+  <link rel="stylesheet" href="css/slides.css?v=20261223-81"/>
+  <link rel="stylesheet" href="css/slides-layouts.css?v=20261223-81"/>
+  <link rel="stylesheet" href="css/brochure.css?v=20261223-81"/>
+  <link rel="stylesheet" href="css/print.css?v=20261223-81"/>
   <style id="dynamic-print-style"></style>
 </head>
 <body data-app-role="admin" class="is-login-required">
@@ -42,7 +42,7 @@
       </form>
 
       <div class="login-footer">
-        <a href="/" class="login-back-link">← 返回前台用户展示页</a>
+        <a href="./" class="login-back-link">← 返回前台用户展示页</a>
       </div>
     </div>
   </div>
@@ -95,11 +95,11 @@
           全局配置
         </button>
 
-        <button type="button" id="btn-open-versions" class="ws-btn admin-only-ctrl">
+        <button type="button" id="btn-open-versions" class="ws-btn admin-only-ctrl server-only-ctrl">
           版本管理
         </button>
 
-        <button type="button" id="btn-open-publish" class="ws-btn ws-btn-primary admin-only-ctrl">
+        <button type="button" id="btn-open-publish" class="ws-btn ws-btn-primary admin-only-ctrl server-only-ctrl">
           保存发布
         </button>
 
@@ -134,7 +134,7 @@
               <span class="dropdown-item-desc">自动适配当前模式（16:9 横版或 A4 竖版）</span>
             </button>
             <div class="dropdown-divider admin-only-ctrl"></div>
-            <a href="/" target="_blank" rel="noopener" class="dropdown-item admin-only-ctrl dropdown-link">
+            <a href="./" target="_blank" rel="noopener" class="dropdown-item admin-only-ctrl dropdown-link">
               <span>新窗口打开前台展示页</span>
               <span class="dropdown-item-desc">以用户视角查看当前已发布版本</span>
             </a>
@@ -245,34 +245,34 @@
   <div id="print-mount" aria-hidden="true"></div>
   <div id="ws-toast" class="ws-toast" role="status" aria-live="polite"></div>
 
-  <script defer src="js/core.js?v=20261222-80"></script>
-  <script defer src="js/i18n.js?v=20261222-80"></script>
-  <script defer src="js/diagrams/primitives.js?v=20261222-80"></script>
-  <script defer src="js/diagrams/en-i18n.js?v=20261222-80"></script>
-  <script defer src="js/diagrams/overview.js?v=20261222-80"></script>
-  <script defer src="js/diagrams/compute-platform.js?v=20261222-80"></script>
-  <script defer src="js/diagrams/gateway-business.js?v=20261222-80"></script>
-  <script defer src="js/diagrams/digital-twin.js?v=20261222-80"></script>
-  <script defer src="js/data/config.js?v=20261222-80"></script>
-  <script defer src="js/data/ppt-pages-intro.js?v=20261222-80"></script>
-  <script defer src="js/data/ppt-pages-core.js?v=20261222-80"></script>
-  <script defer src="js/data/ppt-pages-closing.js?v=20261222-80"></script>
-  <script defer src="js/data/brochure-pages.js?v=20261222-80"></script>
-  <script defer src="js/data/en-config.js?v=20261222-80"></script>
-  <script defer src="js/data/en-ppt-pages-intro.js?v=20261222-80"></script>
-  <script defer src="js/data/en-ppt-pages-core.js?v=20261222-80"></script>
-  <script defer src="js/data/en-ppt-pages-closing.js?v=20261222-80"></script>
-  <script defer src="js/data/en-brochure-pages.js?v=20261222-80"></script>
-  <script defer src="js/draft-storage.js?v=20261222-80"></script>
-  <script defer src="js/store.js?v=20261222-80"></script>
-  <script defer src="js/renderer-common.js?v=20261222-80"></script>
-  <script defer src="js/renderer-ppt.js?v=20261222-80"></script>
-  <script defer src="js/renderer-brochure.js?v=20261222-80"></script>
-  <script defer src="js/exporter.js?v=20261222-80"></script>
-  <script defer src="js/api-client.js?v=20261222-80"></script>
-  <script defer src="js/inspector.js?v=20261222-80"></script>
-  <script defer src="js/global-config-modal.js?v=20261222-80"></script>
-  <script defer src="js/version-manager.js?v=20261222-80"></script>
-  <script defer src="js/studio.js?v=20261222-80"></script>
+  <script defer src="js/core.js?v=20261223-81"></script>
+  <script defer src="js/i18n.js?v=20261223-81"></script>
+  <script defer src="js/diagrams/primitives.js?v=20261223-81"></script>
+  <script defer src="js/diagrams/en-i18n.js?v=20261223-81"></script>
+  <script defer src="js/diagrams/overview.js?v=20261223-81"></script>
+  <script defer src="js/diagrams/compute-platform.js?v=20261223-81"></script>
+  <script defer src="js/diagrams/gateway-business.js?v=20261223-81"></script>
+  <script defer src="js/diagrams/digital-twin.js?v=20261223-81"></script>
+  <script defer src="js/data/config.js?v=20261223-81"></script>
+  <script defer src="js/data/ppt-pages-intro.js?v=20261223-81"></script>
+  <script defer src="js/data/ppt-pages-core.js?v=20261223-81"></script>
+  <script defer src="js/data/ppt-pages-closing.js?v=20261223-81"></script>
+  <script defer src="js/data/brochure-pages.js?v=20261223-81"></script>
+  <script defer src="js/data/en-config.js?v=20261223-81"></script>
+  <script defer src="js/data/en-ppt-pages-intro.js?v=20261223-81"></script>
+  <script defer src="js/data/en-ppt-pages-core.js?v=20261223-81"></script>
+  <script defer src="js/data/en-ppt-pages-closing.js?v=20261223-81"></script>
+  <script defer src="js/data/en-brochure-pages.js?v=20261223-81"></script>
+  <script defer src="js/draft-storage.js?v=20261223-81"></script>
+  <script defer src="js/store.js?v=20261223-81"></script>
+  <script defer src="js/renderer-common.js?v=20261223-81"></script>
+  <script defer src="js/renderer-ppt.js?v=20261223-81"></script>
+  <script defer src="js/renderer-brochure.js?v=20261223-81"></script>
+  <script defer src="js/exporter.js?v=20261223-81"></script>
+  <script defer src="js/api-client.js?v=20261223-81"></script>
+  <script defer src="js/inspector.js?v=20261223-81"></script>
+  <script defer src="js/global-config-modal.js?v=20261223-81"></script>
+  <script defer src="js/version-manager.js?v=20261223-81"></script>
+  <script defer src="js/studio.js?v=20261223-81"></script>
 </body>
 </html>

@@ -479,6 +479,59 @@ body.is-editing .inspector-drawer {
   padding-top: 2px;
 }
 
+/* 前台访客导出下载码弹窗 */
+.download-gate-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.download-gate-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-body);
+}
+
+.download-qr-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-muted);
+}
+
+.download-qr-img {
+  width: 112px;
+  height: 112px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: #FFFFFF;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.download-qr-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-strong);
+}
+
+.download-qr-phone {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.download-code-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .publish-checkbox-row {
   display: flex;
   align-items: center;

@@ -60,7 +60,19 @@
       publishBtn: "保存发布",
       versionsBtn: "版本管理",
       langSwitchedToast: "已切换至中文版",
-      exportStandAloneFilename: (brand) => `${brand}-产品PPT与白皮书.html`
+      exportStandAloneFilename: (brand) => `${brand}-产品PPT与白皮书.html`,
+      downloadModalTitle: "添加微信获取下载码",
+      downloadModalDesc: "请扫描下方官方微信二维码添加破晓石顾问获取专属下载码，验证通过后即可导出高清矢量 PDF（本浏览器验证一次后免重复输入）。",
+      downloadQrHint: "微信扫码添加破晓石官方顾问",
+      downloadPhoneLine: (phone) => `商务咨询专线：${phone}`,
+      downloadCodeLabel: "请输入下载码",
+      downloadCodePlaceholder: "例如：PXS-XXXX-XXXX（不区分大小写）",
+      downloadCancelBtn: "取消",
+      downloadCloseBtn: "关闭",
+      downloadSubmitBtn: "验证并导出 PDF",
+      downloadErrEmpty: "请输入下载码后再继续导出。",
+      downloadErrInvalid: "下载码无效，请核对后重试或扫码添加微信获取。",
+      downloadVerifiedToast: "下载码验证通过，正在打开 PDF 导出..."
     },
     en: {
       adminSuffix: "Admin Studio",
@@ -100,7 +112,19 @@
       publishBtn: "Publish",
       versionsBtn: "Versions",
       langSwitchedToast: "Switched to English",
-      exportStandAloneFilename: (brand) => `${brand}-Deck-and-Whitepaper.html`
+      exportStandAloneFilename: (brand) => `${brand}-Deck-and-Whitepaper.html`,
+      downloadModalTitle: "Add WeChat to Get Download Code",
+      downloadModalDesc: "Scan the official WeChat QR code below to request a download code. Once verified, you can export the vector PDF directly without re-entering in this browser.",
+      downloadQrHint: "Scan with WeChat to contact our advisor",
+      downloadPhoneLine: (phone) => `Inquiry Hotline: ${phone}`,
+      downloadCodeLabel: "Download Code",
+      downloadCodePlaceholder: "e.g. PXS-XXXX-XXXX (case-insensitive)",
+      downloadCancelBtn: "Cancel",
+      downloadCloseBtn: "Close",
+      downloadSubmitBtn: "Verify & Export PDF",
+      downloadErrEmpty: "Please enter a download code.",
+      downloadErrInvalid: "Invalid download code. Please check again or scan WeChat to request one.",
+      downloadVerifiedToast: "Download code verified. Opening PDF export..."
     }
   };
 
